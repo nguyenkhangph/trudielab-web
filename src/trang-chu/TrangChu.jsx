@@ -153,7 +153,7 @@ export default function TrangChu() {
             <img src={`${A}khang.webp`} alt="Phạm Nguyên Khang" width="768" height="1024" loading="lazy" />
             <div>
               <h2>Phạm Nguyên Khang</h2>
-              <p className="vai">Sáng lập, phụ trách kỹ thuật</p>
+              <p className="vai">Đồng sáng lập TrudieLab, phụ trách kỹ thuật</p>
               <p>Khang học Khoa học máy tính tại Đại học Óbuda, Hungary, và có hơn 3 năm làm website, UX/UI cho khách ở Việt Nam, Singapore, Đức, Mỹ. Ở TrudieLab, Khang trực tiếp thiết kế và xây các hệ thống AI, website và soạn khóa học.</p>
               <p><Ngoai href="https://www.phamnguyenkhang.space">phamnguyenkhang.space</Ngoai></p>
               <h3>Giải thưởng</h3>
@@ -164,7 +164,7 @@ export default function TrangChu() {
             <img src={`${A}truc.webp`} alt="Trudie (Ms. Trúc)" width="640" height="1147" loading="lazy" />
             <div>
               <h2>Trudie (Ms. Trúc)</h2>
-              <p className="vai">CEO, phụ trách kinh doanh</p>
+              <p className="vai">Sáng lập và CEO TrudieLab, phụ trách kinh doanh</p>
               <p>Trúc có khoảng 10 năm kinh nghiệm trong kinh doanh, xây dựng thương hiệu và phát triển doanh nghiệp.</p>
               <h3>Kinh nghiệm</h3>
               <ul className="giai">{KINH_NGHIEM_TRUC.map(([nam, chu]) => <li key={nam}><span>{nam}</span><p>{chu}</p></li>)}</ul>

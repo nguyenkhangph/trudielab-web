@@ -213,7 +213,7 @@ export default function KhoaHoc() {
             <img src={`${TEP}khang.webp`} alt="Phạm Nguyên Khang" width="132" height="132" loading="lazy" />
             <div>
               <h2>Người soạn khóa&nbsp;học</h2>
-              <p>Phạm Nguyên Khang, kỹ sư, sáng lập TrudieLab. TrudieLab làm tự động hóa bằng AI cho doanh nghiệp Việt Nam. Khóa học gom lại những việc văn phòng và bán hàng lặp đi lặp lại nhiều nhất, viết thành từng bước để người không rành công nghệ cũng làm theo được.</p>
+              <p>Phạm Nguyên Khang, kỹ sư, đồng sáng lập TrudieLab. TrudieLab làm tự động hóa bằng AI cho doanh nghiệp Việt Nam. Khóa học gom lại những việc văn phòng và bán hàng lặp đi lặp lại nhiều nhất, viết thành từng bước để người không rành công nghệ cũng làm theo được.</p>
               <p><a href="https://www.phamnguyenkhang.space" target="_blank" rel="noreferrer">phamnguyenkhang.space</a></p>
             </div>
           </div>
