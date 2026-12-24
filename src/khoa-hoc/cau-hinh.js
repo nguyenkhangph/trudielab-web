@@ -15,3 +15,5 @@ export const NHOM = [
   { ma: 'M', ten: 'Marketing', cho: 'Lịch bài, bài đăng, kịch bản video, tin nhắn chăm khách.' },
   { ma: 'O', ten: 'Bán online', cho: 'Shopee, TikTok Shop, livestream, kho và lãi lỗ.' },
 ]
+// Hiện cạnh mã QR để người mua yên tâm về tên người nhận. Đổi tài khoản nhận tiền thì sửa dòng này.
+export const TEN_NHAN = 'Đinh Thị Ngọc Trúc, TrudieLab'

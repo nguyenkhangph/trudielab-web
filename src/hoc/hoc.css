@@ -18,6 +18,8 @@
 .cho { background: var(--vang-nhat); color: var(--navy); padding: 14px 16px; border-radius: 8px; margin: 22px 0 }
 .qr { background: var(--trang); border-radius: 12px; padding: 20px; display: grid; place-items: center; min-height: 380px; text-align: center; box-shadow: 0 1px 2px rgb(12 24 56 / .12), 0 18px 40px -18px rgb(12 24 56 / .35) }
 .qr img { width: 100%; height: auto }
+.qr .nhan { margin: 14px 0 0 }
+.tra .chep { white-space: nowrap }
 
 .phong { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 48px; align-items: start; padding-block: 32px 96px; width: min(1320px, 100% - 40px) }
 .phong aside { position: sticky; top: 92px; max-height: calc(100vh - 108px); overflow-y: auto; padding-right: 8px }

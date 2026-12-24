@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import BAI from '../khoa-hoc/bai.json'
-import { EMAIL, NHOM, NGAY_MO_BAN, ZALO } from '../khoa-hoc/cau-hinh.js'
+import { EMAIL, NHOM, NGAY_MO_BAN, TEN_NHAN, ZALO } from '../khoa-hoc/cau-hinh.js'
 import { goi, laXemThu, tien, TRANG } from '../chung/goi.js'
 import { BieuMau } from '../chung/DangNhap.jsx'
 
@@ -66,7 +66,7 @@ function ThanhToan({ taiLai, biKhoa }) {
         {hoiLau && <p>Đã chuyển khoản mà chưa thấy mở? Gửi ảnh giao dịch và mã {d.ma} tới <a href={`mailto:${EMAIL}`}>{EMAIL}</a>, TrudieLab sẽ mở tay.</p>}
         {laXemThu && <button className="nut chinh" onClick={() => goi('gia-lap-tra-tien', {}).then(taiLai)}>Bản xem thử: giả lập đã chuyển tiền</button>}
       </div>
-      <div className="qr">{d.qr ? <img src={d.qr} width="340" height="340" alt={`Mã QR chuyển ${tien(d.soTien)}, nội dung ${d.ma}`} /> : <p>Mã QR thật hiện ở đây sau khi nối tài khoản ngân hàng</p>}</div>
+      <div className="qr">{d.qr ? <img src={d.qr} width="340" height="340" alt={`Mã QR chuyển ${tien(d.soTien)}, nội dung ${d.ma}`} /> : <p>Mã QR thật hiện ở đây sau khi nối tài khoản ngân hàng</p>}<p className="nhan">Tài khoản nhận: <b>{TEN_NHAN}</b></p></div>
     </main>
   )
 }
