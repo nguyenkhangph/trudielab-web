@@ -14,6 +14,7 @@ export default function ChuanBi({ kho, cai, tai }) {
       if (nd) { setTt('Đang nạp nội dung bài'); await goi('quan-ly/nap-bai', { bai: JSON.parse(await nd.text()) }) }
       for (const [i, f] of zip.entries()) { setTt(`Đang nạp bộ mẫu ${i + 1} trên ${zip.length}`); await goi('quan-ly/nap-tep', { ten: f.name, b64: await doc64(f) }) }
       await tai()
+      if (!nd && kho.bai < 30) setLoi('Bộ mẫu đã lên, còn thiếu nội dung bài. Chọn thư mục mẹ Du_lieu_khoa_hoc (không phải thư mục tep), hoặc bấm "Chọn file noi_dung.json".')
     } catch (x) { setLoi(x.message) } finally { setTt('') }
   }
   const noi = async () => {
@@ -22,7 +23,7 @@ export default function ChuanBi({ kho, cai, tai }) {
     catch (x) { setLoi(x.message) } finally { setTt('') }
   }
   const VIEC = [
-    [kho.bai >= 30 && kho.tep >= 31, 'Nạp bài học và bộ mẫu', `Đang có ${kho.bai} bài, ${kho.tep} file.`, <label key="n" className="chep">Chọn thư mục Du_lieu_khoa_hoc<input type="file" webkitdirectory="" multiple hidden onChange={nap} disabled={!!tt} /></label>],
+    [kho.bai >= 30 && kho.tep >= 31, 'Nạp bài học và bộ mẫu', `Đang có ${kho.bai} trên 30 bài, ${kho.tep} trên 31 file bộ mẫu.`, kho.tep >= 31 && kho.bai < 30 ? <label key="j" className="chep">Chọn file noi_dung.json<input type="file" accept=".json" hidden onChange={nap} disabled={!!tt} /></label> : <label key="n" className="chep">Chọn thư mục Du_lieu_khoa_hoc<input type="file" webkitdirectory="" multiple hidden onChange={nap} disabled={!!tt} /></label>],
     [cai.bunny && kho.video >= 30, 'Gắn video', cai.bunny ? `Đã gắn ${kho.video} trên 30 video.` : 'Cần đặt BUNNY_LIBRARY_ID và BUNNY_TOKEN_KEY trên Vercel.', cai.bunnyApi && kho.bai > 0 && <button key="v" className="chep" onClick={noi} disabled={!!tt}>Lấy video từ Bunny</button>],
     [cai.nganHang, 'Tài khoản nhận tiền', cai.nganHang ? 'Đã đặt.' : 'Cần đặt NGAN_HANG, SO_TAI_KHOAN, CHU_TAI_KHOAN trên Vercel.'],
     [cai.sepay, 'Tự xác nhận chuyển khoản', cai.sepay ? 'Đã đặt mã SePay.' : 'Cần đặt SEPAY_WEBHOOK_SECRET trên Vercel.'],
