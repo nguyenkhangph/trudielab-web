@@ -58,9 +58,9 @@ export const KINH_NGHIEM_TRUC = [
   ['Hiện tại', 'Phát triển hệ thống kiến thức, sản phẩm Digital Marketing và hệ sinh thái giải pháp AI Automation toàn diện cho cá nhân, người đi làm và doanh nghiệp.'],
 ]
 export const VAI_TRO_TRUC = [
-  'Business Strategy & Development',
-  'Client Discovery & Solution Design',
-  'Brand & Commercial Strategy',
-  'AI Business Application',
-  'Education & Product Development',
+  'Chiến lược và phát triển kinh doanh',
+  'Tìm hiểu nhu cầu khách hàng và thiết kế giải pháp',
+  'Chiến lược thương hiệu và thương mại',
+  'Ứng dụng AI vào kinh doanh',
+  'Đào tạo và phát triển sản phẩm',
 ]
