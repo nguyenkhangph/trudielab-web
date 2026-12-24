@@ -4,7 +4,7 @@ export const HE_THONG = [
     vande: 'Mỗi ngày 50 tin hỏi giá và 30 đến 40 đơn. Sale tự tra tồn kho, tính khối lượng, phí cắt, chiết khấu rồi soạn phiếu bằng tay.',
     cach: 'AI đọc tin nhắn và lấy tồn kho từ phần mềm ERP. Giá do công thức tính, không để AI tự tính. Báo giá nào cũng chờ sale bấm duyệt.',
     kq: 'Bớt 3 đến 6 giờ tra giá và soạn phiếu mỗi ngày. Khách chốt là có phiếu cho xưởng.' },
-  { ma: '80l', ten: 'Lọc tin nhắn thuê phòng', khach: 'Môi giới phòng trọ Hà Nội', giay: 40, chay: true,
+  { ma: '80l', ten: 'Lọc tin nhắn thuê phòng', khach: 'Môi giới phòng trọ Hà Nội', giay: 40,
     vande: 'Môi giới trực tin nhắn cả ngày, phần lớn là câu hỏi lặp lại từ khách thuê và chủ nhà.',
     cach: 'AI phân biệt khách thuê với chủ nhà, hỏi đủ khu vực, ngân sách, tiện ích và ngày vào, rồi chuyển người.',
     kq: 'Môi giới chỉ nhận những cuộc trò chuyện đã đủ thông tin.' },

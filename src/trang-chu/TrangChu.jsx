@@ -31,7 +31,7 @@ function HeThong() {
     <div className="chonbai">
       <ul className="ds">{HE_THONG.map((x) => (
         <li key={x.ma} className={x.ma === chon ? 'dang' : ''}>
-          <button type="button" aria-pressed={x.ma === chon} onClick={() => doi(x.ma)}><span>{x.ten}<small>{x.khach}</small></span>{x.chay && <em>Đang chạy</em>}</button>
+          <button type="button" aria-pressed={x.ma === chon} onClick={() => doi(x.ma)}><span>{x.ten}<small>{x.khach}</small></span></button>
         </li>))}
       </ul>
       <div ref={khung} className="ht">
