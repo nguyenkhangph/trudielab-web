@@ -38,13 +38,13 @@ h4 { font-size: 16px; font-weight: 600 }
 .dau nav a:hover { text-decoration: underline; text-decoration-color: var(--vang); text-decoration-thickness: 2px }
 
 .mo { display: grid; grid-template-columns: 5fr 7fr; gap: 24px; align-items: center; padding-block: 24px 56px }
-.ban3d { margin-right: max(-90px, calc((1200px - 100vw) / 2 + 20px)) }
+.ban3d { --ra: clamp(-90px, calc((1200px - 100vw) / 2 + 20px), 0px); margin-right: var(--ra) }
 .san { position: relative; aspect-ratio: 3 / 2 }
 .san img, .san canvas { position: absolute; inset: 0; width: 100%; height: 100% }
 .san canvas { opacity: 0; transition: opacity .35s; touch-action: pan-y }
 .san img { transition: opacity .35s; object-fit: contain }
 .san.co canvas { opacity: 1 } .san.co img { opacity: 0 }
-.nhan-to { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin: 4px 90px 0 40px; min-height: 66px; line-height: 1.4 }
+.nhan-to { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin: 4px calc(-1 * var(--ra)) 0 40px; min-height: 66px; line-height: 1.4 }
 .nhan-to b { color: var(--navy); font-weight: 600 } .nhan-to .nut { flex: none; min-height: 46px }
 .mot-bai { display: grid; grid-template-columns: 4fr 8fr; gap: 56px; align-items: center; padding-block: 40px 96px }
 .mot-bai p { margin-top: 16px }
