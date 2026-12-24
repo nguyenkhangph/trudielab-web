@@ -50,7 +50,7 @@ export default function BaoCao() {
       <section>
         <h2>Bán hàng</h2>
         <div className="cuon"><table className="so"><thead><tr><th></th><th>Hôm nay</th><th>7 ngày</th><th>30 ngày</th><th>Từ đầu</th></tr></thead><tbody>
-          {[['Doanh thu', ky.doanhThu, tien], ['Đơn đã trả', ky.daTra], ['Đăng ký mới', ky.dangKy], ['Đơn hoàn tiền', ky.hoan]].map(([t, v, f = String]) => <tr key={t}><th scope="row">{t}</th>{v.map((x, i) => <td key={i}>{f(x)}</td>)}</tr>)}
+          {[['Doanh thu', ky.doanhThu, (n) => <><span className="du">{tien(n)}</span><span className="gon-so">{gonTien(n).replace('triệu', 'tr')}</span></>], ['Đơn đã trả', ky.daTra], ['Đăng ký mới', ky.dangKy], ['Đơn hoàn tiền', ky.hoan]].map(([t, v, f = String]) => <tr key={t}><th scope="row">{t}</th>{v.map((x, i) => <td key={i}>{f(x)}</td>)}</tr>)}
         </tbody></table></div>
         <div className="hai-bieu">
           <Cot ten="Doanh thu mỗi ngày" ds={b.ngay} lay={(x) => x.tien} chu={tien} gon={gonTien} />

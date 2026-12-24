@@ -48,4 +48,5 @@
   .hai-bieu, .ba-cot, .chi-tiet { grid-template-columns: minmax(0, 1fr) }
   .pheu li { grid-template-columns: 1fr 48px 48px; gap: 4px 10px } .pheu div { grid-column: 1 / -1; grid-row: 2 }
 }
-@media (max-width: 560px) { .ql .so th, .ql .so td { padding: 10px 5px; font-size: 13px } .ql .so tbody th { white-space: normal } .ql .so th:first-child { padding-left: 10px } }
+.gon-so { display: none }
+@media (max-width: 560px) { .du { display: none } .gon-so { display: inline } .ql .so th, .ql .so td { padding: 10px 6px; font-size: 14.5px } .ql .so tbody th { white-space: normal } .ql .so th:first-child { padding-left: 10px } }
