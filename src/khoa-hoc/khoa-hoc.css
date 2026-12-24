@@ -182,7 +182,7 @@ footer .nho { margin-left: auto }
   .hang .nut { flex: 1 1 100% }
   .dong-kq { flex-direction: column; align-items: stretch }
   .hai-doan { grid-template-columns: 1fr; gap: 18px }
-  .nguoi { grid-template-columns: 84px 1fr; gap: 18px }
+  .nguoi { grid-template-columns: 84px minmax(0, 1fr); gap: 18px } .nguoi a { overflow-wrap: anywhere }
   .form { padding: 22px 18px }
   .anh .phieu { width: 72% } .anh .excel { width: 88% }
 }
