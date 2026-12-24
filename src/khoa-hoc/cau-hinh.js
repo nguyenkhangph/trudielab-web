@@ -1,7 +1,7 @@
 // Sửa chữ hiển thị trên trang bán ở đây.
 // Giá thật để tính tiền nằm ở biến GIA_SOM, GIA_THUONG, SO_SUAT, MO_BAN trên máy chủ (.env.example): sửa thì sửa cả hai nơi.
 export const GIA_SOM = '690.000đ'
-export const GIA_THUONG = '990.000đ'
+export const GIA_THUONG = '1.290.000đ'
 // Giá gạch đi luôn là GIA_THUONG, tức giá sẽ thu thật sau khi hết suất. Không gạch một mức chưa từng thu.
 const soTien = (x) => Number(x.replace(/\D/g, ''))
 export const GIAM = (soTien(GIA_THUONG) - soTien(GIA_SOM)).toLocaleString('vi-VN') + 'đ'

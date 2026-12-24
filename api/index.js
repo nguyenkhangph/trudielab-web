@@ -7,7 +7,7 @@ import { coThu, guiBao, guiThu } from '../may-chu/thu.js'
 import { baoCao, chiTiet, homQua } from '../may-chu/bao-cao.js'
 
 const GIA_SOM = Number(process.env.GIA_SOM || 690000)
-const GIA_THUONG = Number(process.env.GIA_THUONG || 990000)
+const GIA_THUONG = Number(process.env.GIA_THUONG || 1290000)
 const SO_SUAT = Number(process.env.SO_SUAT || 100)
 const moBan = () => new Date(process.env.MO_BAN || '2026-12-24T00:00:00+07:00')
 
