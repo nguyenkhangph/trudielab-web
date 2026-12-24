@@ -80,5 +80,5 @@ export function diaChiVideo(videoId) {
   const { BUNNY_LIBRARY_ID: tv, BUNNY_TOKEN_KEY: khoa } = process.env
   if (!videoId || !tv || !khoa) return null
   const han = Math.floor(Date.now() / 1000) + 4 * 3600
-  return `https://iframe.mediadelivery.net/embed/${tv}/${videoId}?token=${bam(khoa + videoId + han)}&expires=${han}&autoplay=false&preload=true`
+  return `https://player.mediadelivery.net/embed/${tv}/${videoId}?token=${bam(khoa + videoId + han)}&expires=${han}&autoplay=false&preload=true`
 }

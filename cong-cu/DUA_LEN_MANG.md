@@ -16,7 +16,7 @@ Vào `/quan-ly/`, đăng nhập, bấm "Chọn thư mục Du_lieu_khoa_hoc". Tra
 
 ## 3. Bunny Stream (chứa video)
 - Tạo Video Library, kéo thả 30 file trong `Du_lieu_khoa_hoc/video` lên, giữ nguyên tên N1.mp4, S1.mp4...
-- Security: bật "Embed view token authentication", thêm `www.trudielab.com` vào Allowed domains.
+- Security: tắt "Enable direct play", bật "Embed view token authentication" và "CDN token authentication", thêm `www.trudielab.com` vào Allowed domains.
 - Thêm vào Vercel: `BUNNY_LIBRARY_ID`, `BUNNY_TOKEN_KEY`, `BUNNY_API_KEY`, rồi Redeploy.
 - Ở `/quan-ly/` bấm "Lấy video từ Bunny".
 
