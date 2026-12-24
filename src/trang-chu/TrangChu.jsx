@@ -161,9 +161,9 @@ export default function TrangChu() {
             </div>
           </div>
           <div className="khang truc">
-            <img src={`${A}truc.webp`} alt="Trudie (Trúc Dinh)" width="640" height="1147" loading="lazy" />
+            <img src={`${A}truc.webp`} alt="Trudie (Ms. Trúc)" width="640" height="1147" loading="lazy" />
             <div>
-              <h2>Trudie (Trúc Dinh)</h2>
+              <h2>Trudie (Ms. Trúc)</h2>
               <p className="vai">CEO, phụ trách kinh doanh</p>
               <p>Trúc có khoảng 10 năm kinh nghiệm trong kinh doanh, xây dựng thương hiệu và phát triển doanh nghiệp.</p>
               <h3>Kinh nghiệm</h3>

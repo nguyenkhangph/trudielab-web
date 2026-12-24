@@ -113,7 +113,7 @@
 .giai p { margin: 0; display: grid; font-size: 16px } .giai b { font-weight: 600; color: var(--navy); font-size: 17px }
 .truc { margin-top: 88px; padding-top: 88px; border-top: 1px solid var(--ke) }
 .truc > img { aspect-ratio: 3/4; object-fit: cover; object-position: 50% 12% }
-.truc .giai li { grid-template-columns: 128px 1fr } .truc .giai li span { white-space: nowrap } .truc .giai p { font-size: 17px }
+.truc .giai li { grid-template-columns: 136px 1fr } .truc .giai li span { white-space: nowrap } .truc .giai p { font-size: 17px }
 .vai-tro { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px }
 .vai-tro li { padding: 11px 0; border-top: 1px solid var(--ke); font-weight: 600; font-size: 17px; color: var(--navy) }
 
