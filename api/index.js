@@ -66,6 +66,8 @@ async function vaoQuanLy(mk) {
 const DUONG = {
   // Trang bán hỏi trước: phần tài khoản đã chạy chưa
   'GET san-sang': async () => tra({ dangKy: !!process.env.DATABASE_URL, thanhToan: coThanhToan() }),
+  // Mở /api/kiem-tra để biết cơ sở dữ liệu đọc được và mật khẩu quản lý đủ dài
+  'GET kiem-tra': async () => tra({ coSoDuLieu: !!(await mot('select count(*) as so from bai_hoc')), quanLy: coQuanLy() }),
   'POST dang-ky': async (req, b) => {
     const ten = chu(b.ten, 100), email = chu(b.email, 200).toLowerCase(), zalo = chu(b.zalo, 20), mk = String(b.matKhau ?? '')
     if (!ten) throw new Loi(400, 'Anh chị điền họ tên.')
