@@ -35,9 +35,11 @@ async function giaHienTai() {
   const { n } = await mot("select count(*)::int n from don_hang where trang_thai='da_tra'")
   return n < SO_SUAT ? GIA_SOM : GIA_THUONG
 }
-async function layDon(nguoiId) {
+// Email thử thanh toán (biến EMAIL_THU): được mua trước ngày mở bán với giá 2.000đ. Bỏ biến là tắt.
+const laThu = (n) => !!process.env.EMAIL_THU && n.email === process.env.EMAIL_THU.trim().toLowerCase()
+async function layDon(nguoiId, giaThu) {
   // Đơn chưa trả giữ giá 24 giờ, sau đó cập nhật theo giá hiện tại (mã đơn không đổi)
-  const gia = await giaHienTai()
+  const gia = giaThu || await giaHienTai()
   const cu = await mot("select *, tao_luc < now() - interval '24 hours' as cu from don_hang where nguoi_id=$1 and trang_thai='cho' order by id desc limit 1", [nguoiId])
   if (cu) {
     if (!cu.cu || Number(cu.so_tien) === gia) return cu
@@ -136,10 +138,10 @@ const DUONG = {
     const n = await canNguoi(req)
     if (n.khoa) throw new Loi(403, 'Tài khoản này đang bị khóa. Nhắn TrudieLab để được hỗ trợ.')
     if (n.mo_khoa_luc) return tra({ daTra: true })
-    if (Date.now() < moBan()) return tra({ chuaMoBan: true, moBan: moBan() })
+    if (Date.now() < moBan() && !laThu(n)) return tra({ chuaMoBan: true, moBan: moBan() })
     const { SO_TAI_KHOAN: tk, NGAN_HANG: nh, CHU_TAI_KHOAN: chuTk } = process.env
     if (!tk || !nh) throw new Loi(503, 'Phần thanh toán chưa sẵn sàng. Nhắn TrudieLab để được hỗ trợ.')
-    const d = await layDon(n.id)
+    const d = await layDon(n.id, laThu(n) ? 2000 : 0)
     return tra({
       ma: d.ma, soTien: Number(d.so_tien), nganHang: nh, soTaiKhoan: tk, chuTaiKhoan: chuTk || '',
       qr: 'https://vietqr.app/img?' + new URLSearchParams({ acc: tk, bank: nh, amount: d.so_tien, des: d.ma, template: 'qronly' }),
