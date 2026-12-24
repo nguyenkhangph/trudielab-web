@@ -11,7 +11,7 @@ export async function goi(duong, than) {
   const s = doc(), [d, q] = duong.split('?'), ma = new URLSearchParams(q).get('ma')
   if (d === 'dang-ky' || d === 'dang-nhap') { ghi({ ...s, nguoi: { ten: than.ten || 'Người xem thử', email: than.email } }); return { ok: true } }
   if (d === 'dang-xuat') { ghi({ nguoi: null, daMua: false, tienDo: {} }); return { ok: true } }
-  if (d === 'san-sang') return { dangKy: true, thanhToan: true }
+  if (d === 'san-sang') return { dangKy: true, thanhToan: true, gia: 690000, suatCon: 100 }
   if (d === 'toi') return { ...s, conHoanTien: s.daMua }
   if (d === 'don-hang') return s.daMua ? { daTra: true } : { ma: 'TL123456', soTien: 690000, nganHang: 'Ngân hàng mẫu', soTaiKhoan: '0000 0000 00', chuTaiKhoan: 'TEN CHU TAI KHOAN', qr: null }
   if (d === 'gia-lap-tra-tien') { ghi({ ...s, daMua: true }); return { ok: true } }

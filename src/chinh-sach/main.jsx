@@ -1,0 +1,55 @@
+/* eslint-disable react-refresh/only-export-components */
+import { createRoot } from 'react-dom/client'
+import '../chung/phong-chu.js'
+import '../khoa-hoc/khoa-hoc.css'
+import './chinh-sach.css'
+import { EMAIL, GIA_SOM, GIA_THUONG, LINK_ZALO, SDT, SO_SUAT } from '../khoa-hoc/cau-hinh.js'
+
+const Zalo = () => <a href={LINK_ZALO} target="_blank" rel="noreferrer">Zalo {SDT}</a>
+const ChinhSach = () => (
+  <>
+    <header className="dau"><div className="rong"><a href="/" aria-label="Về trang chủ TrudieLab"><span className="logo">TrudieLab<i>.</i></span></a><nav aria-label="Trong trang"><a href="#hoan-tien">Hoàn tiền</a><a href="#bao-mat">Bảo mật</a></nav><a className="vao" href="/khoa-hoc/">Khóa học</a></div></header>
+    <main className="rong doc">
+      <h1>Điều khoản và chính sách bảo mật</h1>
+      <p className="nho">Áp dụng từ ngày 24/12/2026, cho khóa học AI cho người đi làm trên trudielab.com.</p>
+
+      <h2>Mua khóa học</h2>
+      <ul>
+        <li>Học phí {GIA_SOM} cho {SO_SUAT} người mua đầu tiên, sau đó {GIA_THUONG}. Trả một lần, không thu phí hằng tháng.</li>
+        <li>Đơn chưa thanh toán được giữ giá trong 24 giờ.</li>
+        <li>Khóa học tự mở khi tiền vào tài khoản. Nếu chuyển thiếu hoặc sai nội dung, nhắn <Zalo /> kèm ảnh giao dịch để được mở tay.</li>
+        <li>Được cập nhật bài học miễn phí trong 12 tháng khi phần mềm Claude thay đổi giao diện.</li>
+        <li>Phí dùng phần mềm Claude, nếu có, trả cho công ty Anthropic và không nằm trong học phí.</li>
+      </ul>
+
+      <h2 id="hoan-tien">Hoàn tiền</h2>
+      <p>TrudieLab hoàn lại toàn bộ học phí khi đủ cả ba điều kiện:</p>
+      <ul><li>Trong 7 ngày kể từ lúc thanh toán.</li><li>Đã mở không quá 5 bài.</li><li>Chưa tải file nào của bộ mẫu.</li></ul>
+      <p>Nhắn <Zalo /> hoặc gửi email tới <a href={`mailto:${EMAIL}`}>{EMAIL}</a> kèm mã đơn.</p>
+
+      <h2>Dùng tài khoản</h2>
+      <ul>
+        <li>Mỗi tài khoản dành cho một người học, đăng nhập được trên 3 thiết bị cùng lúc.</li>
+        <li>Không chia sẻ tài khoản, không đăng lại hoặc bán lại video và bộ mẫu. Tài khoản vi phạm có thể bị khóa.</li>
+        <li>Bộ mẫu được dùng thoải mái cho công việc của bản thân và nơi làm việc.</li>
+        <li>AI có thể trả lời sai. Anh chị luôn kiểm tra lại số liệu, hợp đồng và nội dung trước khi gửi đi.</li>
+      </ul>
+
+      <h2 id="bao-mat">Thông tin TrudieLab lưu</h2>
+      <ul>
+        <li><b>Khi đăng ký:</b> họ tên, email, số Zalo, công việc nếu có điền. Mật khẩu được mã hóa, TrudieLab không đọc được.</li>
+        <li><b>Khi thanh toán:</b> số tiền, nội dung chuyển khoản và thời gian do ngân hàng báo về. Web không hỏi số thẻ hay mật khẩu ngân hàng.</li>
+        <li><b>Khi học:</b> bài đã mở, bài đã xong, lượt tải file. Dùng để hiện tiến độ và xét hoàn tiền.</li>
+        <li><b>Khi truy cập:</b> địa chỉ mạng (IP), để chặn đăng nhập dò mật khẩu.</li>
+      </ul>
+      <p>Thông tin chỉ dùng để mở khóa học, hỗ trợ người học và xử lý thanh toán. TrudieLab không bán thông tin này cho bên khác.</p>
+      <p>Web chạy nhờ các dịch vụ: Vercel (máy chủ), Neon (dữ liệu), Bunny (video), SePay (báo tiền vào). Các bên này chỉ xử lý phần cần cho dịch vụ của họ, và có thể đặt máy chủ ngoài Việt Nam. Web dùng cookie để giữ đăng nhập.</p>
+      <p>Muốn xem, sửa hoặc xóa thông tin của mình, anh chị nhắn <Zalo /> hoặc gửi email tới <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+
+      <h2>Liên hệ</h2>
+      <p>TrudieLab, <Zalo />, email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Khi điều khoản thay đổi, bản mới được đăng ở trang này kèm ngày áp dụng.</p>
+    </main>
+    <footer className="rong"><span className="logo">TrudieLab<i>.</i></span><a href="/khoa-hoc/">Khóa học</a><a href="/hoc/">Vào học</a><p className="nho">© 2026 TrudieLab</p></footer>
+  </>
+)
+createRoot(document.getElementById('root')).render(<ChinhSach />)

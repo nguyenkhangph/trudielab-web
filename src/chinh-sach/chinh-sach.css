@@ -1,0 +1,4 @@
+.doc { max-width: 760px; padding-block: 56px 88px }
+.doc h1 { font-size: clamp(32px, 4vw, 46px) } .doc h1 + p { margin-top: 14px }
+.doc h2 { font-size: 27px; margin: 44px 0 12px } .doc p + p { margin-top: 14px }
+.doc ul { padding-left: 22px } .doc li { padding: 5px 0 } .doc ul + p { margin-top: 12px }

@@ -3,10 +3,11 @@
 export const GIA_SOM = '690.000đ'
 export const GIA_THUONG = '990.000đ'
 export const SO_SUAT = 100
-export const NGAY_MO_BAN = '1/1/2027'
 export const EMAIL = 'trudielab.ai@gmail.com'
 // Số Zalo hỗ trợ học viên, ví dụ '0912345678'. Để trống thì trang chưa hiện nút Zalo.
 export const ZALO = '0398568035'
+export const LINK_ZALO = `https://zalo.me/${ZALO}`
+export const SDT = ZALO.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3')
 
 export const NHOM = [
   { ma: 'N', ten: 'Nền tảng', cho: 'Sáu bài học trước, dành cho mọi vị trí.' },

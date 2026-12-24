@@ -1,8 +1,8 @@
 // Nội dung trang chủ. Sửa chữ, thêm dự án ở đây.
 export const HE_THONG = [
   { ma: 'nh', ten: 'Báo giá qua Zalo', khach: 'Công ty thương mại vật tư', giay: 49,
-    vande: 'Mỗi ngày 50 tin hỏi giá và 30 đến 40 đơn. Sale tự tra tồn kho, tính khối lượng, phí cắt, chiết khấu rồi soạn phiếu bằng tay.',
-    cach: 'AI đọc tin nhắn và lấy tồn kho từ phần mềm ERP. Giá do công thức tính, không để AI tự tính. Báo giá nào cũng chờ sale bấm duyệt.',
+    vande: 'Mỗi ngày 50 tin hỏi giá và 30 đến 40 đơn. Nhân viên tự tra tồn kho, tính khối lượng, phí cắt, chiết khấu rồi soạn phiếu bằng tay.',
+    cach: 'AI đọc tin nhắn và lấy tồn kho từ phần mềm quản lý. Giá do công thức tính, không để AI tự tính. Báo giá nào cũng chờ nhân viên bấm duyệt.',
     kq: 'Bớt 3 đến 6 giờ tra giá và soạn phiếu mỗi ngày. Khách chốt là có phiếu cho xưởng.' },
   { ma: '80l', ten: 'Lọc tin nhắn thuê phòng', khach: 'Môi giới phòng trọ Hà Nội', giay: 40,
     vande: 'Môi giới trực tin nhắn cả ngày, phần lớn là câu hỏi lặp lại từ khách thuê và chủ nhà.',
@@ -13,7 +13,7 @@ export const HE_THONG = [
     cach: 'Bảy bước nối tiếp trên một lịch phòng chung: trả lời khách, tra phòng trống, nhắc cọc. Hoàn hay đổi lịch đều do nhân viên duyệt.',
     kq: 'Khách chốt ngày được ưu tiên trước, lịch nhắc cọc không phụ thuộc trí nhớ.' },
   { ma: 'ielts', ten: 'Tuyển sinh lớp IELTS', khach: 'Trung tâm luyện thi', giay: 45,
-    vande: 'Giáo viên đọc từng form, nhắn từng người, dễ bỏ sót học viên còn phân vân.',
+    vande: 'Giáo viên đọc từng phiếu đăng ký, nhắn từng người, dễ bỏ sót học viên còn phân vân.',
     cach: 'Sáu AI dùng chung một bảng học viên: chấm điểm nhu cầu, nhắn Zalo người đã sẵn sàng, chăm sóc 7 ngày với người còn cân nhắc.',
     kq: 'Không phải phân loại bằng tay. Buổi học thử nào giáo viên cũng có sẵn hồ sơ.' },
   { ma: 'ug', ten: 'Nội dung và quảng cáo', khach: 'Tư vấn du học', giay: 39,
@@ -22,7 +22,7 @@ export const HE_THONG = [
     kq: 'Đội marketing tập trung duyệt và quyết định, dựa trên khách nào thật sự ký hợp đồng.' },
   { ma: 'lph', ten: 'Chăm khách cửa hàng', khach: 'Shop cầu lông', giay: 42,
     vande: 'Chủ shop trả lời giá từng người. Khách cũ đi nơi khác căng lại vợt.',
-    cach: 'Gom khách từ hội nhóm, chuẩn hóa số điện thoại, soạn sẵn gợi ý trước cuộc gọi, nhắc thay cước sau 45 ngày.',
+    cach: 'Gom khách từ hội nhóm, sắp lại số điện thoại, soạn sẵn gợi ý trước cuộc gọi, nhắc thay cước sau 45 ngày.',
     kq: 'Có lịch liên hệ lại rõ ràng cho từng khách, từ lúc hỏi giá tới sau khi mua.' },
 ]
 export const WEB = [

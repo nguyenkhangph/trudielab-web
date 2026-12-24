@@ -18,6 +18,7 @@ export default defineConfig({
         khoahoc: 'khoa-hoc/index.html',
         hoc: 'hoc/index.html',
         quanly: 'quan-ly/index.html',
+        chinhsach: 'chinh-sach/index.html',
       },
     },
   },

@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import BAI from './bai.json'
-import { GIA_SOM, GIA_THUONG, SO_SUAT, NGAY_MO_BAN, EMAIL, NHOM } from './cau-hinh.js'
-import { goi, TRANG } from '../chung/goi.js'
+import { GIA_SOM, GIA_THUONG, SO_SUAT, EMAIL, LINK_ZALO, NHOM, SDT } from './cau-hinh.js'
+import { goi, tien, TRANG } from '../chung/goi.js'
 import Ban3D from './Ban3D.jsx'
 import Soi from '../chung/Soi.jsx'
+import HoTro from '../chung/HoTro.jsx'
 import { BieuMau } from '../chung/DangNhap.jsx'
 
 const TEP = import.meta.env.BASE_URL + 'khoa-hoc/'
@@ -106,36 +107,41 @@ function GiuCho() {
       <label>Số Zalo<input type="tel" inputMode="tel" autoComplete="tel" pattern="[0-9 +.]{9,15}" title="Số điện thoại từ 9 đến 15 chữ số" {...o('zalo')} /></label>
       <label>Công việc hiện tại<input {...o('viec')} /></label>
       <button className="nut chinh">Đăng ký giá {GIA_SOM}</button>
-      <p className="nho">Chưa phải trả tiền. TrudieLab nhắn lại khi mở bán ngày {NGAY_MO_BAN}.</p>
+      <p className="nho">Chưa phải trả tiền. TrudieLab nhắn lại qua Zalo để hướng dẫn vào học.</p>
     </form>
   )
 }
 
-function DangKy() {
-  const [mo, setMo] = useState(null) // null: đang hỏi máy chủ
-  useEffect(() => { goi('san-sang').then((x) => setMo(!!x.dangKy)).catch(() => setMo(false)) }, [])
+function DangKy({ mo }) {
   if (mo === false) return <GiuCho />
   return (
     <BieuMau kieu="dang-ky" tieuDe="Tạo tài khoản học" nut="Tạo tài khoản và tiếp tục"
       xong={() => { window.location.href = TRANG.hoc }}
-      cuoi={<p className="nho">Bước sau là chuyển khoản bằng mã QR, khóa học tự mở khi tiền vào. Đã có tài khoản thì <a href={TRANG.hoc}>đăng nhập</a>. Thông tin chỉ dùng cho khóa học này.</p>} />
+      cuoi={<>
+        <p>Bước này chưa trả tiền. Đã có tài khoản thì <a href={TRANG.hoc}>đăng nhập</a>.</p>
+        <p className="nho">Bấm tạo tài khoản là anh chị đồng ý với <a href="/chinh-sach/">điều khoản và chính sách bảo mật</a>.</p>
+      </>} />
   )
 }
 
 const HOI = [
+  ['Claude là gì, khác ChatGPT chỗ nào?', 'Claude là trợ lý AI của công ty Anthropic, dùng giống ChatGPT: gõ tiếng Việt như nhắn tin, nó trả lời và soạn giúp. Nhiều câu lệnh trong khóa chép sang ChatGPT hay Gemini cũng dùng được, nhưng video quay trên Claude nên nút bấm sẽ khác.'],
   ['Tôi chưa dùng AI bao giờ, có theo được không?', 'Được. Bài đầu tiên hướng dẫn từ lúc mở tài khoản. Mỗi bài quay thẳng màn hình Claude tiếng Việt, làm từng bước một, có phụ đề.'],
-  ['Có phải trả tiền cho Claude không?', 'Bắt đầu bằng gói miễn phí được, nhưng gói này giới hạn lượng dùng. Dùng nhiều mỗi ngày thì gói Pro thoải mái hơn, giá 20 USD một tháng (kiểm tra ngày 24/12/2026). Tiền này trả cho Anthropic, không nằm trong học phí.'],
+  ['Có phải trả tiền cho Claude không?', 'Claude là phần mềm AI dùng trong khóa. Bắt đầu bằng gói miễn phí được, nhưng gói này giới hạn lượng dùng. Dùng nhiều mỗi ngày thì gói Pro thoải mái hơn, giá 20 USD một tháng (kiểm tra ngày 24/12/2026). Tiền này trả cho Anthropic, không nằm trong học phí.'],
   ['Mất bao lâu để học?', 'Cả 30 bài dài khoảng 2 giờ 10 phút, mỗi bài từ gần 4 đến 5 phút. Không cần xem hết: học 6 bài Nền tảng, rồi chọn nhóm đúng việc của mình.'],
   ['Học bằng điện thoại được không?', 'Xem video và chép câu lệnh trên điện thoại được. Với các bài làm file Word, Excel thì nên dùng máy tính.'],
   ['Đưa dữ liệu công ty lên AI có an toàn không?', 'Bài 1 hướng dẫn tắt chia sẻ dữ liệu và che thông tin trước khi gửi. Các bài sau dùng mã khách thay cho tên thật. Nếu công ty có quy định riêng về AI, hãy theo quy định đó.'],
   ['Số liệu trong video có thật không?', 'Tên công ty, tên khách và số liệu đều là ví dụ dựng cho bài học. Phần Claude trả lời là quay thật trên màn hình, có cắt bớt thời gian chờ.'],
-  ['Khi nào được hoàn tiền?', `Khi đủ cả ba điều kiện: trong 7 ngày từ lúc thanh toán, đã mở không quá 5 bài, và chưa tải file nào của bộ mẫu. Gửi email tới ${EMAIL} kèm mã đơn, TrudieLab chuyển khoản lại toàn bộ học phí.`],
+  ['Khi nào được hoàn tiền?', `Khi đủ cả ba điều kiện: trong 7 ngày từ lúc thanh toán, đã mở không quá 5 bài, và chưa tải file nào của bộ mẫu. Nhắn Zalo ${SDT} hoặc gửi email tới ${EMAIL} kèm mã đơn, TrudieLab chuyển khoản lại toàn bộ học phí.`],
   ['Cần hỏi thêm khi học thì làm sao?', 'Người đã mua được tư vấn, hỏi đáp miễn phí qua Zalo về các bài trong khóa.'],
   ['Người dẫn trong video là ai?', 'Người dẫn và giọng đọc được tạo bằng AI. Nội dung và các bước trong bài do TrudieLab soạn và kiểm tra.'],
   ['Trả tiền xong thì vào học ở đâu?', 'Khi tiền vào, trang tự chuyển sang phần học. Lần sau mở lại trang này, bấm Vào học rồi đăng nhập bằng email và mật khẩu đã đặt. Dùng được trên 3 thiết bị cùng lúc.'],
 ]
 
 export default function KhoaHoc() {
+  const [mo, setMo] = useState(null), [ban, setBan] = useState({}) // mo null: đang hỏi máy chủ
+  useEffect(() => { goi('san-sang').then((x) => { setMo(!!x.dangKy); setBan(x) }).catch(() => setMo(false)) }, [])
+  const gia = ban.gia ? tien(ban.gia) : GIA_SOM, hetSuat = ban.suatCon === 0, sapHet = ban.suatCon > 0 && ban.suatCon <= SO_SUAT * .8
   return (
     <>
       <header className="dau">
@@ -147,7 +153,7 @@ export default function KhoaHoc() {
             <a href="#hoi-dap">Hỏi đáp</a>
           </nav>
           <a className="vao" href={TRANG.hoc}>Vào học</a>
-          <a className="nut chinh gon" href="#dang-ky">Đăng ký {GIA_SOM}</a>
+          <a className="nut chinh gon" href="#dang-ky">Đăng ký {gia}</a>
         </div>
       </header>
 
@@ -156,13 +162,13 @@ export default function KhoaHoc() {
           <Soi sang cao={.5} />
           <div className="mo rong">
           <div>
-            <h1>Học dùng Claude bằng chính việc đang làm</h1>
-            <p className="lon">30 video ngắn bằng tiếng Việt cho người đi làm. Mỗi bài khoảng 4 đến 5 phút, làm xong một việc: gửi báo giá, trả lời khách, viết công văn, đối chiếu công nợ, tính giá bán.</p>
+            <h1>Học dùng AI bằng chính việc đang làm</h1>
+            <p className="lon">30 video ngắn bằng tiếng Việt, mỗi bài 4 đến 5 phút và làm xong một việc: gửi báo giá, trả lời khách, viết công văn, đối chiếu công nợ, tính giá bán. Không cần rành công nghệ, chỉ gõ tiếng Việt như nhắn tin.</p>
             <div className="hang">
-              <a className="nut chinh" href="#dang-ky">Đăng ký {GIA_SOM}</a>
+              <a className="nut chinh" href="#dang-ky">Đăng ký {gia}</a>
               <a className="nut phu" href="#bai-hoc">Xem 30 bài học</a>
             </div>
-            <p className="nho">Mở bán ngày {NGAY_MO_BAN}. Hoàn tiền trong 7 ngày theo <a href="#hoan-tien">điều kiện</a>.</p>
+            <p className="suat"><b>{hetSuat ? `Học phí ${GIA_THUONG}, trả một lần.` : sapHet ? `Giá ${gia} chỉ còn ${ban.suatCon} suất.` : `Giá ${gia} cho ${SO_SUAT} người đầu tiên.`}</b> Chuyển khoản xong vào học ngay. Hoàn tiền trong 7 ngày theo <a href="#hoan-tien">điều kiện</a>.</p>
           </div>
           <Ban3D />
           </div>
@@ -218,17 +224,18 @@ export default function KhoaHoc() {
           <div className="rong">
             <div>
               <h2>Học phí trả một lần</h2>
-              <p className="so">{GIA_SOM}</p>
-              <p className="lon">Cho {SO_SUAT} người mua đầu tiên. Sau đó là {GIA_THUONG}.</p>
+              <p className="so">{gia}</p>
+              {!hetSuat && <p className="lon">Cho {SO_SUAT} người mua đầu tiên{sapHet ? `, còn ${ban.suatCon} suất` : ''}. Sau đó là {GIA_THUONG}.</p>}
+              <ol className="cach-mua"><li>Điền thông tin</li><li>Quét mã QR chuyển khoản</li><li>Khóa học tự mở</li></ol>
               <ul>
                 <li>30 video bài học, có phụ đề</li>
                 <li>Trọn bộ mẫu Word, Excel và câu lệnh</li>
                 <li>Cập nhật miễn phí 12 tháng khi Claude đổi giao diện</li>
-                <li>Tư vấn, hỏi đáp miễn phí qua Zalo</li>
+                <li>Hỏi đáp miễn phí qua Zalo {SDT}</li>
                 <li id="hoan-tien">Hoàn tiền trong 7 ngày, nếu mở chưa quá 5 bài và chưa tải bộ mẫu</li>
               </ul>
             </div>
-            <DangKy />
+            <DangKy mo={mo} />
           </div>
         </section>
 
@@ -242,9 +249,12 @@ export default function KhoaHoc() {
 
       <footer className="rong">
         <Logo />
+        <p><a href={LINK_ZALO} target="_blank" rel="noreferrer">Zalo {SDT}</a></p>
         <p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+        <p><a href="/chinh-sach/">Điều khoản và bảo mật</a></p>
         <p className="nho">Khóa học độc lập, không liên kết với Anthropic. Claude là thương hiệu của Anthropic.</p>
       </footer>
+      <HoTro an="#dang-ky" nutChinh={<a className="nut chinh" href="#dang-ky">Đăng ký {gia}</a>} />
     </>
   )
 }

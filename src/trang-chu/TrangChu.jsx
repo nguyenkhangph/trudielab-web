@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import BaoGia from './BaoGia.jsx'
 import Soi from '../chung/Soi.jsx'
 import { GIAI, HE_THONG, WEB } from './du-lieu.js'
-import { EMAIL, GIA_SOM, GIA_THUONG, NGAY_MO_BAN, SO_SUAT, ZALO } from '../khoa-hoc/cau-hinh.js'
+import HoTro from '../chung/HoTro.jsx'
+import { EMAIL, GIA_SOM, GIA_THUONG, LINK_ZALO, SDT, SO_SUAT } from '../khoa-hoc/cau-hinh.js'
 
-const A = '/trang-chu/', Z = `https://zalo.me/${ZALO}`, SDT = ZALO.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3')
+const A = '/trang-chu/', Z = LINK_ZALO
 const Logo = () => <span className="logo">TrudieLab<i>.</i></span>
 const Ngoai = (p) => <a target="_blank" rel="noreferrer" {...p} />
 
@@ -36,7 +37,7 @@ function HeThong() {
       </ul>
       <div ref={khung} className="ht">
         <div className="khung"><VideoDemo key={h.ma} h={h} /></div>
-        <p className="nho">Video demo {h.giay} giây, dùng dữ liệu giả lập để giữ kín thông tin khách hàng.</p>
+        <p className="nho">Video demo {h.giay} giây, dùng số liệu ví dụ để giữ kín thông tin khách hàng.</p>
         <dl className="ba" key={h.ma}>
           <div><dt>Trước đó</dt><dd>{h.vande}</dd></div>
           <div><dt>Cách làm</dt><dd>{h.cach}</dd></div>
@@ -56,7 +57,7 @@ function Website() {
       </ul>
       <div className="hang">
         {!het && <button type="button" className="nut phu" onClick={() => setHet(true)}>Xem thêm {WEB.length - 8} website</button>}
-        <Ngoai className="nut phu" href="https://www.phamnguyenkhang.space/uxui">Các dự án UX/UI khác</Ngoai>
+        <Ngoai className="nut phu" href="https://www.phamnguyenkhang.space/uxui">Các dự án thiết kế khác</Ngoai>
       </div>
     </>
   )
@@ -83,7 +84,7 @@ export default function TrangChu() {
           <nav aria-label="Trong trang">
             <a href="#he-thong">Hệ thống AI</a>
             <a href="#website">Website</a>
-            <a href="#nguoi-lam">Người làm</a>
+            <a href="#nguoi-lam">Về chúng tôi</a>
           </nav>
           <a className="vao" href="/khoa-hoc/">Khóa học</a>
           <Ngoai className="nut chinh gon" href={Z}>Nhắn Zalo</Ngoai>
@@ -96,7 +97,7 @@ export default function TrangChu() {
           <div className="rong mo-dau">
           <div>
             <h1><span>AI làm phần lặp lại.</span> <span>Bạn giữ quyền duyệt.</span></h1>
-            <p className="lon">TrudieLab xây hệ thống AI, làm website và dạy dùng AI cho doanh nghiệp vừa và nhỏ.</p>
+            <p className="lon">TrudieLab xây hệ thống AI, làm website và dạy dùng AI cho doanh nghiệp vừa và nhỏ. Ví dụ bên dưới: AI đọc tin nhắn, tra kho, soạn sẵn báo giá. Bạn xem lại rồi bấm gửi.</p>
             <div className="hang">
               <Ngoai className="nut sang" href={Z}>Kể việc của bạn qua Zalo</Ngoai>
               <a className="nut vien" href="#he-thong">Xem việc đã làm</a>
@@ -106,21 +107,21 @@ export default function TrangChu() {
           </div>
           <div className="rong thu" role="region" aria-label="Báo giá chạy thử">
           <BaoGia />
-          <p className="nho">Bạn thử đổi chiết khấu rồi bấm duyệt. Số liệu là giả lập, luồng này lấy từ hệ thống báo giá bên dưới.</p>
+          <p className="nho">Bạn thử đổi chiết khấu rồi bấm duyệt. Số liệu ở đây là ví dụ.</p>
           </div>
         </section>
 
         <section className="nen" id="he-thong">
           <div className="rong">
             <h2>Hệ thống AI cho từng việc cụ thể</h2>
-            <p className="dan">Trước khi xây, hai bên thống nhất luồng xử lý trên sơ đồ. Những bước chi tiền, hoàn tiền hay gửi báo giá đều có người duyệt.</p>
+            <p className="dan">Trước khi làm, hai bên thống nhất từng bước: việc nào AI làm, việc nào người làm. Chi tiền, hoàn tiền hay gửi báo giá đều có người duyệt.</p>
             <HeThong />
           </div>
         </section>
 
         <section className="rong khoi" id="website">
           <h2>Website cho doanh nghiệp trong và ngoài nước</h2>
-          <p className="dan">Thiết kế và xây dựng trên WordPress, Shopify, Webflow hoặc viết riêng. Bấm vào ảnh để mở trang đang chạy.</p>
+          <p className="dan">Trang giới thiệu công ty, bán hàng, nhà hàng, bất động sản. Bấm vào ảnh để mở trang đang chạy.</p>
           <Website />
         </section>
 
@@ -130,7 +131,7 @@ export default function TrangChu() {
             <div>
               <h2 id="day-h">Khóa học: AI cho người đi làm</h2>
               <p>30 video ngắn, mỗi bài làm xong một việc như báo giá, công văn, đối chiếu công nợ, bài đăng, tính giá bán. Có phiếu bài học, câu lệnh và file mẫu để làm theo.</p>
-              <p>{GIA_SOM} cho {SO_SUAT} người đầu, sau đó {GIA_THUONG}. Mở bán ngày {NGAY_MO_BAN}.</p>
+              <p>{GIA_SOM} cho {SO_SUAT} người đầu, sau đó {GIA_THUONG}. Đang mở bán, chuyển khoản xong vào học ngay.</p>
               <div className="hang"><a className="nut sang" href="/khoa-hoc/">Xem khóa học và 2 bài miễn phí</a></div>
             </div>
             <a href="/khoa-hoc/" tabIndex={-1} aria-hidden="true"><img src="/khoa-hoc/ban-gon.webp" alt="" loading="lazy" /></a>
@@ -141,8 +142,8 @@ export default function TrangChu() {
           <h2>Cách làm việc</h2>
           <ol>
             <li><b>Nghe việc</b><p>Bạn kể việc đang tốn thời gian nhất, gửi vài ví dụ thật đã che thông tin riêng.</p></li>
-            <li><b>Vẽ luồng</b><p>Thống nhất từng bước trên sơ đồ: AI làm gì, ai duyệt, dữ liệu nằm ở đâu.</p></li>
-            <li><b>Chạy thử</b><p>Dùng dữ liệu giả lập trước, rồi thử trên một phần việc thật để đo kết quả.</p></li>
+            <li><b>Thống nhất cách làm</b><p>Vẽ ra từng bước: AI làm gì, ai duyệt, dữ liệu nằm ở đâu.</p></li>
+            <li><b>Chạy thử</b><p>Dùng số liệu ví dụ trước, rồi thử trên một phần việc thật để đo kết quả.</p></li>
             <li><b>Bàn giao</b><p>Hướng dẫn người trong đội dùng và sửa những chỗ cơ bản.</p></li>
           </ol>
         </section>
@@ -180,9 +181,10 @@ export default function TrangChu() {
 
       <footer className="rong">
         <Logo />
-        <a href="/khoa-hoc/">Khóa học</a><a href="/hoc/">Vào học</a>
+        <a href="/khoa-hoc/">Khóa học</a><a href="/hoc/">Vào học</a><a href="/chinh-sach/">Điều khoản và bảo mật</a>
         <p className="nho">© 2026 TrudieLab</p>
       </footer>
+      <HoTro />
     </>
   )
 }

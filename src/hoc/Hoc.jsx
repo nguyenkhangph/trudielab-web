@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import BAI from '../khoa-hoc/bai.json'
 import Soi from '../chung/Soi.jsx'
-import { EMAIL, NHOM, NGAY_MO_BAN, TEN_NHAN, ZALO } from '../khoa-hoc/cau-hinh.js'
+import HoTro from '../chung/HoTro.jsx'
+import { EMAIL, LINK_ZALO, NHOM, SDT, TEN_NHAN, ZALO } from '../khoa-hoc/cau-hinh.js'
 import { goi, laXemThu, tien, TRANG } from '../chung/goi.js'
 import { BieuMau } from '../chung/DangNhap.jsx'
 
@@ -16,6 +17,30 @@ function NutChep({ chu, nhan = 'Chép' }) {
   return <button type="button" className="chep" onClick={chep} aria-live="polite">{tt || nhan}</button>
 }
 
+const Zalo = ({ children }) => <a href={LINK_ZALO} target="_blank" rel="noreferrer">{children}</a>
+
+// Lưu ảnh mã QR để chọn trong ứng dụng ngân hàng, dành cho người trả tiền bằng chính điện thoại đang xem
+function LuuQR({ ma }) {
+  const [tt, setTt] = useState('')
+  const luu = async () => {
+    try {
+      const r = await fetch('/api/qr')
+      if (!r.ok) throw new Error()
+      const anh = await r.blob(), tep = new File([anh], `TrudieLab-${ma}.png`, { type: 'image/png' })
+      if (navigator.canShare?.({ files: [tep] })) await navigator.share({ files: [tep] })
+      else { const a = document.createElement('a'); a.href = URL.createObjectURL(anh); a.download = tep.name; a.click(); setTt('Đã lưu ảnh mã QR') }
+    } catch (e) { if (e.name !== 'AbortError') setTt('Máy chưa cho lưu. Anh chị chụp màn hình mã QR nhé.') }
+  }
+  return (
+    <div className="tra-dt">
+      <h2>Đang dùng điện thoại này để trả tiền?</h2>
+      <ol><li>Bấm Lưu ảnh mã QR, hoặc chụp màn hình mã.</li><li>Mở ứng dụng ngân hàng, chọn quét mã QR, rồi chọn ảnh vừa lưu.</li><li>Chuyển xong thì quay lại trang này.</li></ol>
+      <button type="button" className="nut phu" onClick={luu}>Lưu ảnh mã QR</button>
+      {tt && <p role="status">{tt}</p>}
+    </div>
+  )
+}
+
 function CuaVao({ taiLai }) {
   const ma = /^#dat-lai-([\w-]{20,})$/.exec(window.location.hash)?.[1]
   const [kieu, setKieu] = useState(ma ? 'dat-lai' : 'dang-nhap')
@@ -24,7 +49,7 @@ function CuaVao({ taiLai }) {
     <main className="cua">
       {kieu === 'dat-lai' && <BieuMau key="r" kieu="dat-lai" ma={ma} tieuDe="Đặt mật khẩu mới" nut="Lưu và vào học" {...chung} />}
       {kieu === 'dang-nhap' && <BieuMau key="n" kieu="dang-nhap" tieuDe="Đăng nhập để học" nut="Đăng nhập" {...chung}
-        cuoi={<p className="nho">Chưa có tài khoản? <button type="button" className="chu-nut" onClick={() => setKieu('dang-ky')}>Tạo tài khoản</button>. Quên mật khẩu thì nhắn <a href={`mailto:${EMAIL}`}>{EMAIL}</a> để nhận đường dẫn đặt lại.</p>} />}
+        cuoi={<p className="nho">Chưa có tài khoản? <button type="button" className="chu-nut" onClick={() => setKieu('dang-ky')}>Tạo tài khoản</button>. Quên mật khẩu thì <Zalo>nhắn Zalo {SDT}</Zalo> để đặt lại.</p>} />}
       {kieu === 'dang-ky' && <BieuMau key="k" kieu="dang-ky" tieuDe="Tạo tài khoản học" nut="Tạo tài khoản và tiếp tục" {...chung}
         cuoi={<p className="nho">Đã có tài khoản? <button type="button" className="chu-nut" onClick={() => setKieu('dang-nhap')}>Đăng nhập</button></p>} />}
     </main>
@@ -33,7 +58,7 @@ function CuaVao({ taiLai }) {
 
 function ThanhToan({ taiLai, biKhoa }) {
   const [d, setD] = useState(null), [loi, setLoi] = useState('')
-  const [hoiLau, setHoiLau] = useState(false)
+  const [hoiLau, setHoiLau] = useState(false), [kiem, setKiem] = useState('')
   useEffect(() => {
     if (biKhoa) return
     goi('don-hang', {}).then((x) => x.daTra ? taiLai() : setD(x)).catch((e) => setLoi(e.message))
@@ -46,13 +71,13 @@ function ThanhToan({ taiLai, biKhoa }) {
     return () => { clearInterval(t); clearTimeout(l) }
   }, [d, taiLai])
 
-  if (biKhoa) return <main className="cua"><div className="form"><h3>Tài khoản đang bị khóa</h3><p>Nhắn <a href={`mailto:${EMAIL}`}>{EMAIL}</a> để được hỗ trợ.</p></div></main>
-  if (loi) return <main className="cua"><div className="form"><h3>Chưa tạo được đơn</h3><p>{loi}</p><p>Email hỗ trợ: <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p></div></main>
+  if (biKhoa) return <main className="cua"><div className="form"><h3>Tài khoản đang bị khóa</h3><p><Zalo>Nhắn Zalo {SDT}</Zalo> để được hỗ trợ.</p></div></main>
+  if (loi) return <main className="cua"><div className="form"><h3>Chưa tạo được đơn</h3><p>{loi}</p><p>Cần hỗ trợ thì <Zalo>nhắn Zalo {SDT}</Zalo>.</p></div></main>
   if (!d) return <main className="cua"><p role="status">Đang tạo mã thanh toán</p></main>
   if (d.chuaMoBan) return (
     <main className="cua"><div className="form">
       <h3>Tài khoản đã sẵn sàng</h3>
-      <p>Khóa học mở bán ngày {NGAY_MO_BAN}. Hôm đó anh chị quay lại trang này, đăng nhập và chuyển khoản là vào học ngay.</p>
+      <p>Khóa học tạm chưa nhận thanh toán. <Zalo>Nhắn Zalo {SDT}</Zalo> để TrudieLab báo khi mở lại.</p>
       <a className="nut phu" href={TRANG.ban}>Xem lại 30 bài học</a>
     </div></main>
   )
@@ -61,13 +86,15 @@ function ThanhToan({ taiLai, biKhoa }) {
     <main className="rong tra">
       <div>
         <h1>Quét mã để mở khóa học</h1>
-        <p className="lon">Mở ứng dụng ngân hàng, quét mã QR. Số tiền và nội dung đã điền sẵn, đừng sửa nội dung để hệ thống nhận ra đơn của anh chị.</p>
+        <p className="lon">Mở ứng dụng ngân hàng và quét mã. Số tiền và nội dung đã điền sẵn. Anh chị giữ nguyên nội dung chuyển khoản, vì hệ thống dựa vào đó để mở khóa học.</p>
         <table><tbody>{dong.filter((x) => x[1]).map(([n, g, c]) => <tr key={n}><th scope="row">{n}</th><td>{g}</td><td>{c && <NutChep chu={c === 1 ? g : c} />}</td></tr>)}</tbody></table>
         <p className="cho" role="status">Đang chờ tiền vào. Trang tự chuyển sang phần học, không cần tải lại.</p>
-        {hoiLau && <p>Đã chuyển khoản mà chưa thấy mở? Gửi ảnh giao dịch và mã {d.ma} tới <a href={`mailto:${EMAIL}`}>{EMAIL}</a>, TrudieLab sẽ mở tay.</p>}
+        {!laXemThu && <button type="button" className="nut phu" onClick={() => { setKiem('Đang kiểm tra'); goi('toi').then((x) => x.daMua ? taiLai() : setKiem('Tiền chưa vào. Thường mất dưới 1 phút, anh chị đợi thêm chút nhé.')).catch((e) => setKiem(e.message)) }}>Tôi đã chuyển khoản</button>}
+        {kiem && <p role="status" className="kiem">{kiem}</p>}
+        {hoiLau && <p>Đã chuyển mà vẫn chưa mở? <Zalo>Gửi ảnh giao dịch qua Zalo {SDT}</Zalo> kèm mã {d.ma}, TrudieLab mở giúp ngay khi thấy tin.</p>}
         {laXemThu && <button className="nut chinh" onClick={() => goi('gia-lap-tra-tien', {}).then(taiLai)}>Bản xem thử: giả lập đã chuyển tiền</button>}
       </div>
-      <div className="qr">{d.qr ? <img src={d.qr} width="340" height="340" alt={`Mã QR chuyển ${tien(d.soTien)}, nội dung ${d.ma}`} /> : <p>Mã QR thật hiện ở đây sau khi nối tài khoản ngân hàng</p>}<p className="nhan">Tài khoản nhận: <b>{TEN_NHAN}</b></p></div>
+      <div className="qr">{d.qr ? <img src={d.qr} width="340" height="340" alt={`Mã QR chuyển ${tien(d.soTien)}, nội dung ${d.ma}`} /> : <p>Mã QR thật hiện ở đây sau khi nối tài khoản ngân hàng</p>}<p className="nhan">Tài khoản nhận: <b>{TEN_NHAN}</b></p>{d.qr && <LuuQR ma={d.ma} />}</div>
     </main>
   )
 }
@@ -177,12 +204,13 @@ export default function Hoc() {
         {t?.nguoi && <div className="ai"><span>{t.nguoi.ten}</span>{t.quanLy && <a href="/quan-ly/">Quản lý</a>}<button className="chu-nut" onClick={ra}>Đăng xuất</button></div>}
       </div></header>
       {!t?.daMua && <div className="nen-soi"><Soi sang cao={.55} /></div>}
-      {chua ? <main className="cua"><div className="form"><h3>Phần học mở ngày {NGAY_MO_BAN}</h3><p>Hiện chưa đăng nhập được. Anh chị đăng ký ở trang giới thiệu, TrudieLab sẽ nhắn khi mở.</p><a className="nut chinh" href={TRANG.ban + '#dang-ky'}>Tới trang đăng ký</a></div></main>
+      {chua ? <main className="cua"><div className="form"><h3>Phần học đang tạm nghỉ</h3><p>Anh chị quay lại sau ít phút, hoặc <Zalo>nhắn Zalo {SDT}</Zalo>.</p><a className="nut chinh" href={TRANG.ban + '#dang-ky'}>Tới trang đăng ký</a></div></main>
         : loi ? <main className="cua"><div className="form"><h3>Chưa mở được trang</h3><p>{loi}</p><button className="nut chinh" onClick={taiLai}>Thử lại</button></div></main>
         : !t ? <main className="cua"><p role="status">Đang mở</p></main>
           : !t.nguoi ? <CuaVao taiLai={taiLai} />
             : !t.daMua ? <ThanhToan taiLai={taiLai} biKhoa={t.biKhoa} />
               : <PhongHoc tienDo={t.tienDo} conHoanTien={t.conHoanTien} />}
+      {!t?.daMua && <HoTro ngay />}
     </>
   )
 }

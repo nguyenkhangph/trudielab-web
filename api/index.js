@@ -7,7 +7,7 @@ import {
 const GIA_SOM = Number(process.env.GIA_SOM || 690000)
 const GIA_THUONG = Number(process.env.GIA_THUONG || 990000)
 const SO_SUAT = Number(process.env.SO_SUAT || 100)
-const moBan = () => new Date(process.env.MO_BAN || '2027-01-01T00:00:00+07:00')
+const moBan = () => new Date(process.env.MO_BAN || '2026-12-24T00:00:00+07:00')
 
 // Điều kiện hoàn tiền: trong 7 ngày, mở không quá 5 bài, chưa tải file nào (d là đơn hàng)
 const CON_HOAN = `(d.tra_luc > now() - interval '7 days'
@@ -65,9 +65,19 @@ async function vaoQuanLy(mk) {
   return new Response('{"ok":true,"quanLy":true}', { headers: d })
 }
 
+const anhQR = (d) => 'https://vietqr.app/img?' + new URLSearchParams({ acc: process.env.SO_TAI_KHOAN, bank: process.env.NGAN_HANG, amount: d.so_tien, des: d.ma, template: 'qronly' })
+
 const DUONG = {
   // Trang bán hỏi trước: phần tài khoản đã chạy chưa
-  'GET san-sang': async () => tra({ dangKy: !!process.env.DATABASE_URL, thanhToan: coThanhToan() }),
+  'GET san-sang': async () => {
+    const kq = { dangKy: !!process.env.DATABASE_URL, thanhToan: coThanhToan() }
+    // Giá và số suất thật để trang bán hiện đúng; lỗi thì trang dùng giá ghi sẵn
+    if (kq.dangKy) try {
+      const { n } = await mot("select count(*)::int n from don_hang where trang_thai='da_tra'")
+      Object.assign(kq, { gia: n < SO_SUAT ? GIA_SOM : GIA_THUONG, suatCon: Math.max(0, SO_SUAT - n) })
+    } catch (e) { console.error('san-sang', e.message) }
+    return tra(kq)
+  },
   // Mở /api/kiem-tra để biết các phần đã nối đúng chưa. Chỉ trả đúng sai và số lượng, không trả khóa.
   'GET kiem-tra': async (req) => {
     if (!await conDuocThu('kt:' + ip(req), 20)) throw new Loi(429, 'Thử quá nhiều lần. Đợi 15 phút rồi thử lại.')
@@ -144,8 +154,17 @@ const DUONG = {
     const d = await layDon(n.id, laThu(n) ? 2000 : 0)
     return tra({
       ma: d.ma, soTien: Number(d.so_tien), nganHang: nh, soTaiKhoan: tk, chuTaiKhoan: chuTk || '',
-      qr: 'https://vietqr.app/img?' + new URLSearchParams({ acc: tk, bank: nh, amount: d.so_tien, des: d.ma, template: 'qronly' }),
+      qr: anhQR(d),
     })
+  },
+  // Cùng ảnh mã QR nhưng đi qua máy chủ này, để điện thoại lưu được ảnh
+  'GET qr': async (req) => {
+    const n = await canNguoi(req)
+    const d = await mot("select * from don_hang where nguoi_id=$1 and trang_thai='cho' order by id desc limit 1", [n.id])
+    if (!d) throw new Loi(404, 'Không có đơn đang chờ.')
+    const r = await fetch(anhQR(d))
+    if (!r.ok) throw new Loi(502, 'Chưa lấy được ảnh mã QR.')
+    return new Response(await r.arrayBuffer(), { headers: { 'Content-Type': r.headers.get('content-type') || 'image/png', 'Content-Disposition': `attachment; filename="TrudieLab-${d.ma}.png"`, 'Cache-Control': 'no-store' } })
   },
   'GET bai': async (req, _, u) => {
     const n = await canDaMua(req), ma = chu(u.searchParams.get('ma'), 4)
