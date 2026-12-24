@@ -115,8 +115,6 @@
 .truc img { width: 150px; height: 180px; object-fit: cover; object-position: 50% 14%; border-radius: 10px }
 .truc p { margin-top: 10px }
 
-.tu-lam { display: grid; grid-template-columns: 7fr 5fr; gap: 56px; align-items: center }
-.tu-lam p { margin: 14px 0 24px }
 .lien-he { position: relative; overflow: hidden; background: radial-gradient(60% 90% at 80% 60%, #1a2b5e, transparent), var(--navy-sau); color: #d9deea; padding-block: 128px }
 .lien-he h2 { font-size: clamp(32px, 5vw, 64px); max-width: 22ch; line-height: 1.1 }
 .lien-he p { margin-top: 14px; max-width: 60ch; font-size: 19px }
@@ -131,7 +129,7 @@ footer > a { padding: 8px 0 }
   .ba { grid-template-columns: 1fr; gap: 16px }
 }
 @media (max-width: 960px) {
-  .mo-dau, .day .rong, .khang, .tu-lam { grid-template-columns: minmax(0, 1fr); gap: 28px }
+  .mo-dau, .day .rong, .khang { grid-template-columns: minmax(0, 1fr); gap: 28px }
   .mo-dau { padding-block: 40px 0; gap: 0 } [data-roi] { height: 210px }
   .khang > img { max-width: 420px; position: static }
   .day, .lien-he { padding-block: 72px }

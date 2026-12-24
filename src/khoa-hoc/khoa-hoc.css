@@ -151,7 +151,7 @@ summary { transition: padding .3s var(--em) } summary:hover { padding-left: 8px 
   .mo-khoa .mo > div:first-child > :nth-child(2) { animation-delay: .1s } .mo-khoa .mo > div:first-child > :nth-child(3) { animation-delay: .2s } .mo-khoa .mo > div:first-child > :nth-child(4) { animation-delay: .3s }
   .ngoai > .chitiet, .ba, .trong > .chitiet { animation: doi .4s var(--em) }
   @supports (animation-timeline: view()) {
-    .mot-bai .khung, .anh .phieu, .anh .excel, .day img, .tu-lam .khung { animation: phong linear both; animation-timeline: view(); animation-range: entry 0% cover 34% }
+    .mot-bai .khung, .anh .phieu, .anh .excel, .day img { animation: phong linear both; animation-timeline: view(); animation-range: entry 0% cover 34% }
     .anh .excel { animation-range: entry 0% cover 46% }
   }
 }

@@ -165,17 +165,6 @@ export default function TrangChu() {
           </div>
         </section>
 
-        <section className="nen">
-          <div className="rong tu-lam">
-            <div className="khung"><img src={`${A}hearthmarket.webp`} alt="Màn hình Hearthmarket: ngôi làng pixel với các dân làng là AI" loading="lazy" width="1280" height="720" /></div>
-            <div>
-              <h2>Hearthmarket, sản phẩm tự làm</h2>
-              <p>Một ngôi làng pixel có nền kinh tế tự vận hành. Mỗi dân làng là một AI có tài khoản riêng và tự mua bán. Đây là nơi chúng tôi thử cách nhiều AI làm việc cùng nhau.</p>
-              <div className="hang"><Ngoai className="nut phu" href="https://www.hearthmarket.space/">Chơi thử</Ngoai></div>
-            </div>
-          </div>
-        </section>
-
         <section className="lien-he" id="lien-he">
           <Soi cao={.5} />
           <div className="rong">
