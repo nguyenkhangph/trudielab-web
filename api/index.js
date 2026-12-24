@@ -66,8 +66,29 @@ async function vaoQuanLy(mk) {
 const DUONG = {
   // Trang bán hỏi trước: phần tài khoản đã chạy chưa
   'GET san-sang': async () => tra({ dangKy: !!process.env.DATABASE_URL, thanhToan: coThanhToan() }),
-  // Mở /api/kiem-tra để biết cơ sở dữ liệu đọc được và mật khẩu quản lý đủ dài
-  'GET kiem-tra': async () => tra({ coSoDuLieu: !!(await mot('select count(*) as so from bai_hoc')), quanLy: coQuanLy() }),
+  // Mở /api/kiem-tra để biết các phần đã nối đúng chưa. Chỉ trả đúng sai và số lượng, không trả khóa.
+  'GET kiem-tra': async (req) => {
+    if (!await conDuocThu('kt:' + ip(req), 20)) throw new Loi(429, 'Thử quá nhiều lần. Đợi 15 phút rồi thử lại.')
+    const { BUNNY_LIBRARY_ID: tv, BUNNY_API_KEY: khoa } = process.env
+    const b = await mot('select count(*)::int as bai, count(video_id)::int as video from bai_hoc')
+    const t = await mot('select count(*)::int as tep from tep')
+    const kq = { bai: b.bai, tep: t.tep, daGanVideo: b.video, quanLy: coQuanLy(), khoaApiBunny: false, videoTrenBunny: 0, videoSanSang: 0, khoaTokenBunny: false }
+    if (tv && khoa) {
+      const r = await fetch(`https://video.bunnycdn.com/library/${encodeURIComponent(tv)}/videos?itemsPerPage=100`, { headers: { AccessKey: khoa, accept: 'application/json' } })
+      kq.khoaApiBunny = r.ok
+      const ds = r.ok ? (await r.json()).items || [] : []
+      kq.videoTrenBunny = ds.length
+      kq.videoSanSang = ds.filter((v) => v.status === 4).length
+      const dc = ds[0] && diaChiVideo(ds[0].guid)
+      if (dc) {
+        const h = { headers: { Referer: 'https://www.trudielab.com/' } }
+        const dung = (await fetch(dc, h)).status, sai = (await fetch(dc.replace(/token=./, 'token=x'), h)).status
+        kq.khoaTokenBunny = dung === 200 && sai !== 200
+        kq.maTraVe = [dung, sai]
+      }
+    }
+    return tra(kq)
+  },
   'POST dang-ky': async (req, b) => {
     const ten = chu(b.ten, 100), email = chu(b.email, 200).toLowerCase(), zalo = chu(b.zalo, 20), mk = String(b.matKhau ?? '')
     if (!ten) throw new Loi(400, 'Anh chị điền họ tên.')
