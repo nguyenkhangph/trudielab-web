@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import BAI from './bai.json'
-import { GIA_SOM, GIA_THUONG, SO_SUAT, EMAIL, LINK_ZALO, NHOM, SDT } from './cau-hinh.js'
+import { GIA_SOM, GIA_THUONG, GIAM, SO_SUAT, EMAIL, LINK_ZALO, NHOM, SDT } from './cau-hinh.js'
 import { goi, tien, TRANG } from '../chung/goi.js'
 import Ban3D from './Ban3D.jsx'
 import Soi from '../chung/Soi.jsx'
@@ -168,7 +168,8 @@ export default function KhoaHoc() {
               <a className="nut chinh" href="#dang-ky">Đăng ký {gia}</a>
               <a className="nut phu" href="#bai-hoc">Xem 30 bài học</a>
             </div>
-            <p className="suat"><b>{hetSuat ? `Học phí ${GIA_THUONG}, trả một lần.` : sapHet ? `Giá ${gia} chỉ còn ${ban.suatCon} suất.` : `Giá ${gia} cho ${SO_SUAT} người đầu tiên.`}</b> Chuyển khoản xong vào học ngay. Hoàn tiền trong 7 ngày theo <a href="#hoan-tien">điều kiện</a>.</p>
+            {!hetSuat && <p className="gia-dau"><s aria-label={`Giá thường ${GIA_THUONG}`}>{GIA_THUONG}</s><b>{gia}</b><em>Giảm {GIAM}</em></p>}
+            <p className="suat"><b>{hetSuat ? `Học phí ${GIA_THUONG}, trả một lần.` : sapHet ? `Giá giảm chỉ còn ${ban.suatCon} suất.` : `Giá giảm cho ${SO_SUAT} người đầu tiên.`}</b> Chuyển khoản xong vào học ngay. Hoàn tiền trong 7 ngày theo <a href="#hoan-tien">điều kiện</a>.</p>
           </div>
           <Ban3D />
           </div>
@@ -224,8 +225,9 @@ export default function KhoaHoc() {
           <div className="rong">
             <div>
               <h2>Học phí trả một lần</h2>
+              {!hetSuat && <p className="gia-cu"><s aria-label={`Giá thường ${GIA_THUONG}`}>{GIA_THUONG}</s><em>Giảm {GIAM}</em></p>}
               <p className="so">{gia}</p>
-              {!hetSuat && <p className="lon">Cho {SO_SUAT} người mua đầu tiên{sapHet ? `, còn ${ban.suatCon} suất` : ''}. Sau đó là {GIA_THUONG}.</p>}
+              {!hetSuat && <p className="lon">Cho {SO_SUAT} người mua đầu tiên{sapHet ? `, còn ${ban.suatCon} suất` : ''}. Sau đó là giá thường {GIA_THUONG}.</p>}
               <ol className="cach-mua"><li>Điền thông tin</li><li>Quét mã QR chuyển khoản</li><li>Khóa học tự mở</li></ol>
               <ul>
                 <li>30 video bài học, có phụ đề</li>

@@ -2,6 +2,9 @@
 // Giá thật để tính tiền nằm ở biến GIA_SOM, GIA_THUONG, SO_SUAT, MO_BAN trên máy chủ (.env.example): sửa thì sửa cả hai nơi.
 export const GIA_SOM = '690.000đ'
 export const GIA_THUONG = '990.000đ'
+// Giá gạch đi luôn là GIA_THUONG, tức giá sẽ thu thật sau khi hết suất. Không gạch một mức chưa từng thu.
+const soTien = (x) => Number(x.replace(/\D/g, ''))
+export const GIAM = (soTien(GIA_THUONG) - soTien(GIA_SOM)).toLocaleString('vi-VN') + 'đ'
 export const SO_SUAT = 100
 export const EMAIL = 'trudielab.ai@gmail.com'
 // Số Zalo hỗ trợ học viên, ví dụ '0912345678'. Để trống thì trang chưa hiện nút Zalo.

@@ -131,7 +131,7 @@ export default function TrangChu() {
             <div>
               <h2 id="day-h">Khóa học: AI cho người đi làm</h2>
               <p>30 video ngắn, mỗi bài làm xong một việc như báo giá, công văn, đối chiếu công nợ, bài đăng, tính giá bán. Có phiếu bài học, câu lệnh và file mẫu để làm theo.</p>
-              <p>{GIA_SOM} cho {SO_SUAT} người đầu, sau đó {GIA_THUONG}. Đang mở bán, chuyển khoản xong vào học ngay.</p>
+              <p><s>{GIA_THUONG}</s> <b>{GIA_SOM}</b> cho {SO_SUAT} người đầu tiên. Đang mở bán, chuyển khoản xong vào học ngay.</p>
               <div className="hang"><a className="nut sang" href="/khoa-hoc/">Xem khóa học và 2 bài miễn phí</a></div>
             </div>
             <a href="/khoa-hoc/" tabIndex={-1} aria-hidden="true"><img src="/khoa-hoc/ban-gon.webp" alt="" loading="lazy" /></a>

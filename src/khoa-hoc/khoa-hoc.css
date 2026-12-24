@@ -55,6 +55,11 @@ h4 { font-size: 17.5px; font-weight: 600 }
 .mot-bai { display: grid; grid-template-columns: 4fr 8fr; gap: 56px; align-items: center; padding-block: 40px 96px }
 .mot-bai p { margin-top: 16px }
 .mo .lon { margin: 22px 0 30px }
+.gia-dau, .gia-cu { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; font-variant-numeric: tabular-nums }
+.gia-dau { margin-top: 24px } .gia-dau s { font-size: 22px; color: var(--mo) } .gia-dau b { font-size: 34px; line-height: 1.2; color: var(--navy); letter-spacing: -.02em }
+.gia-cu { margin-top: 20px } .gia-cu s { font-size: 28px; color: #aab3ca } .gia-cu + .so { margin-top: 2px }
+:is(.gia-dau, .gia-cu) em { align-self: center; padding: 3px 12px; border-radius: 6px; background: var(--vang-nhat); color: var(--navy); font-style: normal; font-weight: 600; font-size: 16px }
+.gia-dau + .suat { margin-top: 8px }
 .suat { margin-top: 20px; font-size: 17px } .suat b { color: var(--navy); font-weight: 600 }
 .cach-mua { list-style: none; counter-reset: m; display: flex; flex-wrap: wrap; gap: 10px 26px; padding: 0; margin-top: 24px; color: #fff; font-weight: 500 }
 .cach-mua li { counter-increment: m; display: flex; align-items: center; gap: 10px }
