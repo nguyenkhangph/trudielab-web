@@ -26,7 +26,7 @@ Vào `/quan-ly/`, đăng nhập, bấm "Chọn thư mục Du_lieu_khoa_hoc". Tra
 - Thêm vào Vercel: `NGAN_HANG`, `SO_TAI_KHOAN`, `CHU_TAI_KHOAN`, `SEPAY_WEBHOOK_SECRET`, rồi Redeploy.
 
 ## 5. Mua thử
-Đặt tạm `MO_BAN` về hôm nay và `GIA_SOM=2000`, Redeploy, tự mua bằng một email khác. Xong thì xóa hai biến đó và Redeploy.
+Đặt `EMAIL_THU` là một email riêng, Redeploy, rồi đăng ký bằng đúng email đó: chỉ email này mua được giá 2.000đ, kể cả trước ngày mở bán. Xong thì xóa biến và Redeploy, vào `/quan-ly/` bấm Khóa, chọn "Khóa, đã hoàn tiền" để trả lại suất. Nên thử lại mỗi khi đổi ngân hàng hoặc webhook.
 
 ## Trang cần nhớ
 `/khoa-hoc/` trang bán, `/hoc/` trang học, `/quan-ly/` quản lý đơn. Số Zalo hỗ trợ điền ở `src/khoa-hoc/cau-hinh.js`.
