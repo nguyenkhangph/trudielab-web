@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import BaoGia from './BaoGia.jsx'
 import Soi from '../chung/Soi.jsx'
-import { GIAI, HE_THONG, WEB } from './du-lieu.js'
+import { GIAI, HE_THONG, KINH_NGHIEM_TRUC, VAI_TRO_TRUC, WEB } from './du-lieu.js'
 import HoTro from '../chung/HoTro.jsx'
 import { EMAIL, GIA_SOM, GIA_THUONG, LINK_ZALO, SDT, SO_SUAT } from '../khoa-hoc/cau-hinh.js'
 
@@ -160,9 +160,17 @@ export default function TrangChu() {
               <ul className="giai">{GIAI.map(([nam, ten, chu, url]) => <li key={nam + ten}><span>{nam}</span><p><b>{url ? <Ngoai href={url}>{ten}</Ngoai> : ten}</b>{chu}</p></li>)}</ul>
             </div>
           </div>
-          <div className="truc">
-            <img src={`${A}truc.webp`} alt="Trudie (Trúc)" width="640" height="1147" loading="lazy" />
-            <div><h3>Trudie (Trúc)</h3><p className="vai">CEO, phụ trách kinh doanh</p><p>Trúc làm việc với khách hàng về mục tiêu, gói dịch vụ và hình ảnh thương hiệu, để phần kỹ thuật giải đúng bài toán kinh doanh.</p></div>
+          <div className="khang truc">
+            <img src={`${A}truc.webp`} alt="Trudie (Trúc Dinh)" width="640" height="1147" loading="lazy" />
+            <div>
+              <h2>Trudie (Trúc Dinh)</h2>
+              <p className="vai">CEO, phụ trách kinh doanh</p>
+              <p>Trúc có khoảng 10 năm kinh nghiệm trong kinh doanh, xây dựng thương hiệu và phát triển doanh nghiệp.</p>
+              <h3>Kinh nghiệm</h3>
+              <ul className="giai">{KINH_NGHIEM_TRUC.map(([nam, chu]) => <li key={nam}><span>{nam}</span><p>{chu}</p></li>)}</ul>
+              <h3>Vai trò tại TrudieLab</h3>
+              <ul className="vai-tro">{VAI_TRO_TRUC.map((v) => <li key={v}>{v}</li>)}</ul>
+            </div>
           </div>
         </section>
 

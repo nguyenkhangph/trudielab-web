@@ -111,9 +111,11 @@
 .giai li { display: grid; grid-template-columns: 64px 1fr; padding: 11px 0; border-top: 1px solid var(--ke) }
 .giai li span { font-variant-numeric: tabular-nums; color: var(--mo) }
 .giai p { margin: 0; display: grid; font-size: 16px } .giai b { font-weight: 600; color: var(--navy); font-size: 17px }
-.truc { display: grid; grid-template-columns: 150px minmax(0, 60ch); gap: 28px; align-items: center; margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--ke) }
-.truc img { width: 150px; height: 180px; object-fit: cover; object-position: 50% 14%; border-radius: 10px }
-.truc p { margin-top: 10px }
+.truc { margin-top: 88px; padding-top: 88px; border-top: 1px solid var(--ke) }
+.truc > img { aspect-ratio: 3/4; object-fit: cover; object-position: 50% 12% }
+.truc .giai li { grid-template-columns: 128px 1fr } .truc .giai li span { white-space: nowrap } .truc .giai p { font-size: 17px }
+.vai-tro { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px }
+.vai-tro li { padding: 11px 0; border-top: 1px solid var(--ke); font-weight: 600; font-size: 17px; color: var(--navy) }
 
 .lien-he { position: relative; overflow: hidden; background: radial-gradient(60% 90% at 80% 60%, #1a2b5e, transparent), var(--navy-sau); color: #d9deea; padding-block: 128px }
 .lien-he h2 { font-size: clamp(32px, 5vw, 64px); max-width: 22ch; line-height: 1.1 }
@@ -143,7 +145,7 @@ footer > a { padding: 8px 0 }
   .phieu-gia { padding: 18px 16px } .phieu-gia .tong td { font-size: 21px } .ck button { min-width: 42px !important } .ck { display: flex; margin: 4px 0 0 } .ck button { min-height: 40px; min-width: 48px }
   .web li, .web li:nth-child(-n+2) { grid-column: 1 / -1 } .web { gap: 26px }
   .cach-lam ol { grid-template-columns: 1fr; gap: 28px }
-  .truc { grid-template-columns: 96px 1fr; gap: 18px; align-items: start } .truc img { width: 96px; height: 118px }
+  .truc { margin-top: 56px; padding-top: 56px } .truc .giai li { grid-template-columns: 1fr; gap: 2px } .vai-tro { grid-template-columns: 1fr }
   .lien-he dd a { font-size: 21px }
 }
 @media (prefers-reduced-motion: reduce) { .viec li.dang i, .nut.duyet:not(:disabled) { animation: none } }

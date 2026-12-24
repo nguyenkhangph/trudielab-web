@@ -50,3 +50,17 @@ export const GIAI = [
   ['2022', 'NASA Space Apps, Cộng hòa Séc', 'Vào chung kết quốc gia'],
   ['2021', 'NASA Space Apps, Pháp', 'Vào chung kết quốc gia'],
 ]
+export const KINH_NGHIEM_TRUC = [
+  ['2018–2020', 'Xây dựng và kinh doanh thương hiệu thời trang nội y trực tuyến.'],
+  ['2020–2024', 'Kinh doanh thực phẩm bổ sung bảo vệ sức khỏe và mỹ phẩm.'],
+  ['2020–2025', 'Đào tạo cá nhân và nhóm về kỹ năng bán hàng, kỹ năng lãnh đạo.'],
+  ['2025–2026', 'Cố vấn doanh nghiệp trong chuyển đổi số và ứng dụng AI, thuộc lĩnh vực vận tải và F&B.'],
+  ['Hiện tại', 'Phát triển hệ thống kiến thức, sản phẩm Digital Marketing và hệ sinh thái giải pháp AI Automation toàn diện cho cá nhân, người đi làm và doanh nghiệp.'],
+]
+export const VAI_TRO_TRUC = [
+  'Business Strategy & Development',
+  'Client Discovery & Solution Design',
+  'Brand & Commercial Strategy',
+  'AI Business Application',
+  'Education & Product Development',
+]
