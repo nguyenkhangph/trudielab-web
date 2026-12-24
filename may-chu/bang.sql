@@ -1,0 +1,48 @@
+create table if not exists nguoi_hoc (
+  id bigint generated always as identity primary key,
+  ten text not null, email text not null unique, zalo text not null, viec text not null default '',
+  mat_khau text not null,
+  mo_khoa_luc timestamptz,            -- null = chưa mua
+  khoa boolean not null default false, -- true = đã hoàn tiền hoặc bị chặn
+  ma_dat_lai text, dat_lai_het_han timestamptz,
+  tao_luc timestamptz not null default now()
+);
+create table if not exists phien (
+  ma_bam text primary key,
+  nguoi_id bigint not null references nguoi_hoc(id) on delete cascade,
+  het_han timestamptz not null, tao_luc timestamptz not null default now()
+);
+create table if not exists don_hang (
+  id bigint generated always as identity primary key,
+  ma text not null unique,
+  nguoi_id bigint not null references nguoi_hoc(id),
+  so_tien bigint not null,
+  trang_thai text not null default 'cho' check (trang_thai in ('cho','da_tra','da_hoan')),
+  tao_luc timestamptz not null default now(), tra_luc timestamptz
+);
+create table if not exists giao_dich (
+  sepay_id bigint primary key,
+  so_tien bigint not null, noi_dung text not null, don_id bigint references don_hang(id),
+  ket_qua text not null,               -- khop, thieu_tien, da_tra_roi, khong_khop
+  goc jsonb not null, tao_luc timestamptz not null default now()
+);
+create table if not exists bai_hoc (
+  ma text primary key, noi_dung jsonb not null, video_id text
+);
+create table if not exists tep (
+  ma text primary key, ten text not null, du_lieu bytea not null
+);
+create table if not exists tien_do (
+  nguoi_id bigint not null references nguoi_hoc(id) on delete cascade,
+  ma text not null, xem_luc timestamptz not null default now(), xong boolean not null default false,
+  primary key (nguoi_id, ma)
+);
+create table if not exists luot_tai (
+  nguoi_id bigint not null references nguoi_hoc(id) on delete cascade,
+  ma text not null, luc timestamptz not null default now()
+);
+create table if not exists dem_thu (
+  khoa text not null, luc timestamptz not null default now()
+);
+create index if not exists dem_thu_i on dem_thu (khoa, luc);
+create index if not exists don_hang_i on don_hang (nguoi_id);

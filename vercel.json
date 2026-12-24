@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["sin1"],
+  "functions": { "api/index.js": { "maxDuration": 30, "includeFiles": "may-chu/**" } },
+  "rewrites": [{ "source": "/api/:duong*", "destination": "/api" }]
+}

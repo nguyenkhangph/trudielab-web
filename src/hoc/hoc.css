@@ -1,0 +1,64 @@
+.cua { width: min(480px, 100% - 40px); margin: 64px auto 96px }
+.cua .form, .bang-ql { box-shadow: 0 1px 2px rgb(12 24 56 / .12), 0 18px 40px -18px rgb(12 24 56 / .3) }
+.chu-nut { border: 0; background: none; padding: 0; color: var(--navy); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer }
+.ai { margin-left: auto; display: flex; align-items: center; gap: 18px; font-size: 16px; min-width: 0 }
+.ai span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.ai button { min-height: 44px; flex: none }
+.chep { flex: none; min-height: 40px; padding: 4px 14px; border: 1.5px solid var(--ke); border-radius: 7px; background: var(--trang); color: var(--navy); font-size: 15px; font-weight: 600; cursor: pointer }
+.chep:hover { border-color: var(--navy) }
+
+.tra { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 72px; align-items: center; padding-block: 64px 96px }
+.tra h1 { font-size: clamp(30px, 3.6vw, 44px) }
+.tra .lon { margin: 16px 0 24px; max-width: 58ch }
+.tra table { width: 100%; border-collapse: collapse }
+.tra tr { border-top: 1px solid var(--ke) }
+.tra th { text-align: left; font-weight: 400; color: var(--mo); padding: 12px 16px 12px 0; white-space: nowrap }
+.tra td { font-weight: 600; color: var(--navy); padding: 9px 0; overflow-wrap: anywhere }
+.tra td:last-child { text-align: right; height: 58px }
+.cho { background: var(--vang-nhat); color: var(--navy); padding: 14px 16px; border-radius: 8px; margin: 22px 0 }
+.qr { background: var(--trang); border-radius: 12px; padding: 20px; display: grid; place-items: center; min-height: 380px; text-align: center; box-shadow: 0 1px 2px rgb(12 24 56 / .12), 0 18px 40px -18px rgb(12 24 56 / .35) }
+.qr img { width: 100%; height: auto }
+
+.phong { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 48px; align-items: start; padding-block: 32px 96px; width: min(1320px, 100% - 40px) }
+.phong aside { position: sticky; top: 92px; max-height: calc(100vh - 108px); overflow-y: auto; padding-right: 8px }
+.vach { height: 8px; border-radius: 4px; background: var(--nen2); margin: 8px 0 10px; overflow: hidden }
+.vach i { display: block; height: 100%; background: var(--vang) }
+.ca-bo { display: inline-block; padding: 8px 0; font-weight: 600; font-size: 16px }
+.mo-ds { display: none }
+aside h2 { font-size: 16px; letter-spacing: 0; margin: 20px 0 6px }
+aside ul { list-style: none; padding: 0 }
+aside li button { display: grid; grid-template-columns: 20px 1fr auto; gap: 10px; align-items: center; width: 100%; min-height: 46px; padding: 7px 10px; border: 0; border-radius: 7px; background: none; text-align: left; font-size: 15.5px; line-height: 1.35; cursor: pointer }
+aside li button:hover { background: var(--nen2) }
+aside [aria-current] { background: var(--navy) !important; color: var(--trang) }
+aside small { color: var(--mo); font-size: 14px; font-variant-numeric: tabular-nums }
+aside [aria-current] small { color: #c6cde0 }
+aside li i { width: 20px; height: 20px; border: 2px solid #98a1b5; border-radius: 50%; position: relative }
+aside li i.da { background: var(--vang); border-color: var(--vang) }
+aside li i.da::after { content: ''; position: absolute; left: 5px; top: 1.5px; width: 4px; height: 8px; border: solid var(--navy); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) }
+article .khung iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0 }
+.cho-video { aspect-ratio: 16/9; display: grid; place-items: center; color: var(--mo) }
+.dau-bai { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin: 26px 0 0; flex-wrap: wrap }
+.dau-bai h1 { font-size: clamp(25px, 2.6vw, 34px); flex: 1 1 320px }
+article section { margin-top: 44px }
+article h2 { font-size: 24px }
+article section > p { margin-top: 8px; max-width: 70ch }
+.tieu { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap }
+.lenh { background: var(--trang); border: 1px solid var(--ke); border-radius: 10px; margin-top: 14px }
+.lenh > div { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px 14px 12px 20px; border-bottom: 1px solid var(--ke) }
+.lenh h3 { font-size: 17px }
+.lenh pre { font: inherit; font-size: 16px; white-space: pre-wrap; overflow-wrap: anywhere; padding: 16px 20px 20px }
+article dl { margin-top: 14px }
+.tap { background: var(--vang-nhat); border-radius: 10px; padding: 24px 26px }
+
+@media (max-width: 960px) {
+  .tra { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 36px 64px }
+  .qr { order: -1; min-height: 0; width: min(340px, 100%); min-height: 240px; margin-inline: auto }
+  .phong { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 18px }
+  .phong aside { position: static; max-height: none; padding: 0 }
+  .mo-ds { display: flex; width: 100% }
+  aside nav { display: none } aside nav.mo-ra { display: block }
+}
+@media (max-width: 560px) { .dau-bai .hang { width: 100% } .cua { margin-top: 28px } .lenh > div { padding-left: 16px } .lenh pre { padding: 14px 16px 18px } .tieu .nut { width: 100% } }
+.dau-hoc .rong { width: min(1320px, 100% - 40px) }
+.tra { width: min(1320px, 100% - 40px) }
+.ho-tro { margin-bottom: 10px }

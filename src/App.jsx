@@ -135,6 +135,7 @@ const App = () => {
             <div className="hidden md:flex items-center space-x-10">
               <button onClick={() => navigateTo('about')} className={`text-xs tracking-widest uppercase font-semibold transition-colors ${currentPage === 'about' ? 'text-[#C5A059]' : 'text-[#0C1838]/60 hover:text-[#0C1838]'}`}>Giới Thiệu</button>
               <button onClick={() => navigateTo('experience')} className={`text-xs tracking-widest uppercase font-semibold transition-colors ${currentPage === 'experience' ? 'text-[#C5A059]' : 'text-[#0C1838]/60 hover:text-[#0C1838]'}`}>Hồ Sơ Năng Lực</button>
+              <a href="/khoa-hoc/" className="text-xs tracking-widest uppercase font-semibold transition-colors text-[#0C1838]/60 hover:text-[#0C1838]">Khóa Học</a>
               <button onClick={() => navigateTo('contact')} className="px-6 py-3 bg-[#0C1838] text-white text-xs font-semibold tracking-widest uppercase hover:bg-[#C5A059] transition-colors shadow-lg hover:shadow-xl hover:-translate-y-0.5 duration-300">
                 Thẩm Định Hệ Thống
               </button>
@@ -153,6 +154,7 @@ const App = () => {
             <div className="flex flex-col px-6 py-6 space-y-4">
               <button onClick={() => navigateTo('about')} className={`text-left text-sm tracking-widest uppercase font-bold transition-colors py-2 ${currentPage === 'about' ? 'text-[#C5A059]' : 'text-[#0C1838]'}`}>Giới Thiệu</button>
               <button onClick={() => navigateTo('experience')} className={`text-left text-sm tracking-widest uppercase font-bold transition-colors py-2 ${currentPage === 'experience' ? 'text-[#C5A059]' : 'text-[#0C1838]'}`}>Hồ Sơ Năng Lực</button>
+              <a href="/khoa-hoc/" className="text-left text-sm tracking-widest uppercase font-bold transition-colors py-2 text-[#0C1838]">Khóa Học</a>
               <button onClick={() => navigateTo('contact')} className="w-full py-4 bg-[#0C1838] text-white text-xs font-bold tracking-widest uppercase hover:bg-[#C5A059] transition-colors mt-2">
                 Thẩm Định Hệ Thống
               </button>

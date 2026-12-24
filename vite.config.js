@@ -7,4 +7,18 @@ export default defineConfig({
     tailwindcss(),
     react()
   ],
+  // Chạy trên máy: API ở cổng 3001 (cong-cu/may-chu-thu.mjs)
+  server: { proxy: { '/api': { target: 'http://localhost:3001', changeOrigin: false } } },
+  preview: { proxy: { '/api': { target: 'http://localhost:3001', changeOrigin: false } } },
+  build: {
+    rollupOptions: {
+      // Mỗi trang một file: trang chủ, trang bán, trang học, trang quản lý
+      input: {
+        main: 'index.html',
+        khoahoc: 'khoa-hoc/index.html',
+        hoc: 'hoc/index.html',
+        quanly: 'quan-ly/index.html',
+      },
+    },
+  },
 })

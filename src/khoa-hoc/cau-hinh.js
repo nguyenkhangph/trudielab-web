@@ -1,0 +1,17 @@
+// Sửa chữ hiển thị trên trang bán ở đây.
+// Giá thật để tính tiền nằm ở biến GIA_SOM, GIA_THUONG, SO_SUAT, MO_BAN trên máy chủ (.env.example): sửa thì sửa cả hai nơi.
+export const GIA_SOM = '690.000đ'
+export const GIA_THUONG = '990.000đ'
+export const SO_SUAT = 100
+export const NGAY_MO_BAN = '1/1/2027'
+export const EMAIL = 'trudielab.ai@gmail.com'
+// Số Zalo hỗ trợ học viên, ví dụ '0912345678'. Để trống thì trang chưa hiện nút Zalo.
+export const ZALO = ''
+
+export const NHOM = [
+  { ma: 'N', ten: 'Nền tảng', cho: 'Sáu bài học trước, dành cho mọi vị trí.' },
+  { ma: 'S', ten: 'Bán hàng và CSKH', cho: 'Báo giá, trả lời khách, xử lý từ chối, chăm khách cũ.' },
+  { ma: 'V', ten: 'Văn phòng', cho: 'Hành chính, kế toán, nhân sự.' },
+  { ma: 'M', ten: 'Marketing', cho: 'Lịch bài, bài đăng, kịch bản video, tin nhắn chăm khách.' },
+  { ma: 'O', ten: 'Bán online', cho: 'Shopee, TikTok Shop, livestream, kho và lãi lỗ.' },
+]

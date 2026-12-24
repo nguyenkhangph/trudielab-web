@@ -1,0 +1,514 @@
+[
+ {
+  "ma": "N1",
+  "ten": "Bắt đầu với Claude an toàn",
+  "giay": 230,
+  "kq": "Một trợ lý AI trò chuyện bằng tiếng Việt",
+  "cb": [
+   "Mở tài khoản",
+   "Làm quen màn hình",
+   "Giao một việc thật"
+  ],
+  "nc": [
+   "Chọn gói phù hợp",
+   "Tắt chia sẻ dữ liệu",
+   "Che thông tin trước khi gửi"
+  ],
+  "mau": false
+ },
+ {
+  "ma": "N2",
+  "ten": "Viết yêu cầu đúng ngay lần đầu",
+  "giay": 224,
+  "kq": "Cùng một việc, hai câu hỏi, hai kết quả",
+  "cb": [
+   "Vai trò",
+   "Bối cảnh",
+   "Việc cần làm",
+   "Định dạng"
+  ],
+  "nc": [
+   "Cho xem ví dụ mẫu",
+   "Để AI hỏi lại",
+   "Lưu thành câu lệnh mẫu"
+  ],
+  "mau": false
+ },
+ {
+  "ma": "N3",
+  "ten": "Đưa file vào: PDF, Excel, ảnh chụp",
+  "giay": 225,
+  "kq": "Điều khoản cần lưu ý, ghi rõ điều và trang",
+  "cb": [
+   "Đưa file vào",
+   "Nói rõ mình là bên nào",
+   "Yêu cầu ghi số trang",
+   "Mở bản gốc đối chiếu"
+  ],
+  "nc": [
+   "Hỏi bằng tình huống",
+   "Soạn đề nghị sửa đổi",
+   "Đọc ảnh hóa đơn"
+  ],
+  "mau": false
+ },
+ {
+  "ma": "N4",
+  "ten": "Dự án: trợ lý riêng từng việc",
+  "giay": 232,
+  "kq": "Hỏi một câu ngắn, trả lời đúng chính sách",
+  "cb": [
+   "Tạo Dự án theo đầu việc",
+   "Viết hướng dẫn",
+   "Đưa tài liệu vào"
+  ],
+  "nc": [
+   "Buộc ghi nguồn",
+   "Thử bằng câu hỏi khó",
+   "Luôn thay file cũ"
+  ],
+  "mau": false
+ },
+ {
+  "ma": "N5",
+  "ten": "Kiểm tra kết quả trước khi gửi",
+  "giay": 246,
+  "kq": "Ba chỗ sai trong một bản báo giá",
+  "cb": [
+   "Mở cuộc trò chuyện mới",
+   "Giao vai người kiểm tra",
+   "Tự bấm lại con số cuối"
+  ],
+  "nc": [
+   "Hỏi nguồn từng câu",
+   "Cho phép nói không chắc",
+   "Danh sách năm điểm"
+  ],
+  "mau": false
+ },
+ {
+  "ma": "N6",
+  "ten": "Xuất ra Word, Excel, slide để gửi ngay",
+  "giay": 234,
+  "kq": "File Word hoàn chỉnh từ mấy dòng ghi chú",
+  "cb": [
+   "Dán nguyên ghi chú",
+   "Nói rõ khung của file",
+   "Tải về và kiểm tra"
+  ],
+  "nc": [
+   "Excel dùng công thức",
+   "Slide mỗi trang một ý",
+   "Theo mẫu của công ty"
+  ],
+  "mau": false
+ },
+ {
+  "ma": "S1",
+  "ten": "Email báo giá trong 2 phút",
+  "giay": 284,
+  "kq": "Email báo giá xong sau khoảng 2 phút",
+  "cb": [
+   "Mở cuộc trò chuyện mới",
+   "Ghi thông tin thô: vai trò, người nhận, giọng văn",
+   "Gửi, đọc kỹ và chỉnh"
+  ],
+  "nc": [
+   "Dựng Dự án “Báo giá chuẩn”",
+   "Lấy giá từ file",
+   "Xuất báo giá thành file"
+  ],
+  "mau": true
+ },
+ {
+  "ma": "S2",
+  "ten": "Trả lời khách qua Zalo, Facebook",
+  "giay": 230,
+  "kq": "Bốn câu, nhận lỗi rõ và hẹn giờ cụ thể",
+  "cb": [
+   "Dán tin của khách",
+   "Ghi đúng sự thật",
+   "Rút gọn cho giống tin nhắn"
+  ],
+  "nc": [
+   "Bộ trả lời mẫu",
+   "Xếp mức độ căng",
+   "Quy tắc chuyển quản lý"
+  ],
+  "mau": false
+ },
+ {
+  "ma": "S3",
+  "ten": "Xử lý từ chối: “đắt quá”, “để anh suy nghĩ”",
+  "giay": 234,
+  "kq": "Ba cách trả lời, mỗi cách một kiểu khách",
+  "cb": [
+   "Kể rõ tình huống",
+   "Đưa điểm mạnh có thật",
+   "Xin ba cách trả lời"
+  ],
+  "nc": [
+   "Đóng vai luyện tập",
+   "Nhờ chấm điểm thẳng",
+   "Lập sổ tay chung"
+  ],
+  "mau": false
+ },
+ {
+  "ma": "S4",
+  "ten": "Chăm sóc khách cũ, nhắc mua lại",
+  "giay": 232,
+  "kq": "Mỗi khách một tin riêng, từ một file Excel",
+  "cb": [
+   "File khách dùng mã",
+   "Chia ba nhóm",
+   "Mỗi nhóm một mẫu tin"
+  ],
+  "nc": [
+   "Tính kỳ mua lại",
+   "Tạo tin trong Excel",
+   "Lịch chăm sóc cả quý"
+  ],
+  "mau": false
+ },
+ {
+  "ma": "S5",
+  "ten": "Từ ghi chép gặp khách ra việc cần làm",
+  "giay": 226,
+  "kq": "Danh sách việc và email gửi khách trong ngày",
+  "cb": [
+   "Dán nguyên ghi chú",
+   "Tách việc và hạn chót",
+   "Email tóm tắt trong ngày"
+  ],
+  "nc": [
+   "Dùng bản ghi âm",
+   "Theo dõi lời đã hứa",
+   "Chuẩn bị buổi gặp tới"
+  ],
+  "mau": false
+ },
+ {
+  "ma": "S6",
+  "ten": "Phân loại khách tiềm năng từ Excel",
+  "giay": 231,
+  "kq": "200 khách đã chấm điểm, có lý do từng người",
+  "cb": [
+   "Tự đặt tiêu chí",
+   "Để Claude chấm điểm",
+   "Kiểm tra 5 dòng bằng tay"
+  ],
+  "nc": [
+   "Kịch bản gọi 60 giây",
+   "Phiếu ghi kết quả",
+   "Chỉnh tiêu chí mỗi tuần"
+  ],
+  "mau": true
+ },
+ {
+  "ma": "V1",
+  "ten": "Công văn, tờ trình, thông báo nội bộ",
+  "giay": 222,
+  "kq": "Thông báo nghỉ Tết bằng file Word, đúng mẫu công ty",
+  "cb": [
+   "Gom thông tin vài dòng",
+   "Đưa file mẫu của công ty",
+   "Soát ngày trước khi trình ký"
+  ],
+  "nc": [
+   "Tờ trình có bảng kinh phí",
+   "Công văn nói rõ việc cần làm",
+   "Bản ngắn gửi Zalo"
+  ],
+  "mau": false
+ },
+ {
+  "ma": "V2",
+  "ten": "Tóm tắt cuộc họp và phân việc",
+  "giay": 237,
+  "kq": "Biên bản một trang, việc nào cũng có tên và hạn",
+  "cb": [
+   "Ghi: ai nói, nói gì, chốt gì",
+   "Tách thành ba phần",
+   "Hỏi lại những chỗ chưa rõ"
+  ],
+  "nc": [
+   "Nhắn riêng từng người",
+   "Cập nhật tình trạng mỗi tuần",
+   "Chương trình họp 30 phút"
+  ],
+  "mau": true
+ },
+ {
+  "ma": "V3",
+  "ten": "Excel: công thức, làm sạch dữ liệu, báo cáo",
+  "giay": 242,
+  "kq": "24 nhân viên, chỗ đáng ngờ tô vàng",
+  "cb": [
+   "Xem lại file gốc",
+   "Nói rõ cột và công thức",
+   "Kiểm tra chỗ đáng ngờ"
+  ],
+  "nc": [
+   "Hỏi công thức",
+   "Sửa lỗi công thức",
+   "Báo cáo năm dòng"
+  ],
+  "mau": false
+ },
+ {
+  "ma": "V4",
+  "ten": "Kế toán: đối chiếu chứng từ, hóa đơn",
+  "giay": 269,
+  "kq": "Công nợ khớp với sao kê",
+  "cb": [
+   "Chuẩn bị hai file",
+   "Nói rõ bốn nhóm",
+   "Xem chỗ lệch, cộng thử"
+  ],
+  "nc": [
+   "Đọc hóa đơn từ ảnh",
+   "Nhắc nợ lịch sự",
+   "Soát chi phí trước khi nộp"
+  ],
+  "mau": false
+ },
+ {
+  "ma": "V5",
+  "ten": "Nhân sự: lọc CV, câu hỏi phỏng vấn",
+  "giay": 282,
+  "kq": "6 hồ sơ, có dẫn chứng cho từng người",
+  "cb": [
+   "Viết rõ yêu cầu bắt buộc",
+   "Gửi hồ sơ đã ẩn thông tin",
+   "Đọc kết quả kèm dẫn chứng"
+  ],
+  "nc": [
+   "Câu hỏi riêng từng người",
+   "Phiếu chấm chung",
+   "Thư trả lời lịch sự"
+  ],
+  "mau": true
+ },
+ {
+  "ma": "V6",
+  "ten": "Quy trình cho nhân viên mới",
+  "giay": 277,
+  "kq": "Quy trình một trang, có ô đánh dấu",
+  "cb": [
+   "Ghi lại lời kể",
+   "Để Claude hỏi chỗ thiếu",
+   "Xuất một trang để in"
+  ],
+  "nc": [
+   "Đóng vai người mới",
+   "Sổ hỏi đáp",
+   "Kế hoạch năm ngày đầu"
+  ],
+  "mau": false
+ },
+ {
+  "ma": "M1",
+  "ten": "Kế hoạch nội dung cho cả tháng",
+  "giay": 275,
+  "kq": "Lịch 12 bài cho cả tháng",
+  "cb": [
+   "Ghi thông tin công ty",
+   "Chia bốn chủ đề",
+   "Lập lịch 12 bài"
+  ],
+  "nc": [
+   "Đọc số liệu tháng trước",
+   "Thêm chuyện khách thật",
+   "Một bài thành ba bản"
+  ],
+  "mau": true
+ },
+ {
+  "ma": "M2",
+  "ten": "Bài Facebook đúng giọng mình",
+  "giay": 263,
+  "kq": "Cùng một ý, hai giọng khác nhau",
+  "cb": [
+   "Chọn ba bài mình viết",
+   "Rút ra giọng văn",
+   "Viết bài theo giọng đó"
+  ],
+  "nc": [
+   "Sửa câu sáo rỗng",
+   "Ba câu mở đầu",
+   "Trả lời bình luận"
+  ],
+  "mau": false
+ },
+ {
+  "ma": "M3",
+  "ten": "Kịch bản video ngắn",
+  "giay": 271,
+  "kq": "Phiếu quay một trang, video 30 giây",
+  "cb": [
+   "Ghi chú một ý",
+   "Viết kịch bản bốn cột",
+   "Kiểm tra cho kịp giờ"
+  ],
+  "nc": [
+   "Quay không lộ mặt",
+   "Ba video một buổi",
+   "Viết phần đăng kèm"
+  ],
+  "mau": false
+ },
+ {
+  "ma": "M4",
+  "ten": "Email và Zalo OA",
+  "giay": 301,
+  "kq": "Mỗi khách một tin, đúng tên, đúng máy",
+  "cb": [
+   "Lập danh sách khách",
+   "Chia nhóm theo việc họ cần",
+   "Viết tin cho từng nhóm"
+  ],
+  "nc": [
+   "Tiêu đề khiến khách muốn mở",
+   "Chuỗi tin chăm khách",
+   "Đọc kết quả sau khi gửi"
+  ],
+  "mau": false
+ },
+ {
+  "ma": "M5",
+  "ten": "Nghiên cứu đối thủ",
+  "giay": 297,
+  "kq": "Bảng theo dõi bốn bên bán",
+  "cb": [
+   "Ghi lại thông tin đối thủ",
+   "So sánh cho đúng",
+   "Chọn việc cần làm"
+  ],
+  "nc": [
+   "Đọc đánh giá xấu",
+   "Trả lời khi khách chê đắt",
+   "Tách số liệu với phỏng đoán"
+  ],
+  "mau": false
+ },
+ {
+  "ma": "M6",
+  "ten": "Nội dung trang bán hàng",
+  "giay": 296,
+  "kq": "Trang bán hàng xem trên điện thoại",
+  "cb": [
+   "Tìm chỗ làm khách thoát ra",
+   "Viết lại theo năm phần",
+   "Dựng bản xem thử"
+  ],
+  "nc": [
+   "Câu đầu cho từng kiểu khách",
+   "Trả lời câu khách hay hỏi",
+   "Nhờ Claude đóng vai khách"
+  ],
+  "mau": false
+ },
+ {
+  "ma": "O1",
+  "ten": "Mô tả sản phẩm Shopee, TikTok Shop",
+  "giay": 285,
+  "kq": "Một file để chép lên hai sàn",
+  "cb": [
+   "Gom thông tin có thật",
+   "Viết tên dễ tìm",
+   "Viết mô tả năm phần"
+  ],
+  "nc": [
+   "Chọn năm ảnh cần chụp",
+   "Soát câu nói quá",
+   "Tìm thông tin còn thiếu"
+  ],
+  "mau": false
+ },
+ {
+  "ma": "O2",
+  "ten": "Trả lời đánh giá xấu",
+  "giay": 287,
+  "kq": "Bảng theo dõi mười đánh giá xấu",
+  "cb": [
+   "Gom đánh giá xấu",
+   "Biết lỗi do ai",
+   "Viết câu trả lời"
+  ],
+  "nc": [
+   "Hỏi lại khi khách chê chung",
+   "Nhắn riêng cho khách",
+   "Sửa lỗi lặp lại"
+  ],
+  "mau": false
+ },
+ {
+  "ma": "O3",
+  "ten": "Kịch bản livestream",
+  "giay": 289,
+  "kq": "Phiếu live để cạnh máy",
+  "cb": [
+   "Chuẩn bị bảng hàng",
+   "Chia khung sáu mươi phút",
+   "Viết lời nói từng món"
+  ],
+  "nc": [
+   "Đáp nhanh bình luận",
+   "Lấp lúc vắng khách",
+   "Xem lại sau buổi live"
+  ],
+  "mau": false
+ },
+ {
+  "ma": "O4",
+  "ten": "Tính giá bán, lãi lỗ, phí sàn",
+  "giay": 284,
+  "kq": "Bảng tính giá tự chạy (phí sàn ví dụ)",
+  "cb": [
+   "Ghi đủ chi phí",
+   "Tính lãi mỗi đơn",
+   "Tìm giá thấp nhất nên bán"
+  ],
+  "nc": [
+   "Thử giảm giá trước khi chạy",
+   "Tính cả đơn hoàn",
+   "Cứu món lãi quá ít"
+  ],
+  "mau": true
+ },
+ {
+  "ma": "O5",
+  "ten": "Quản lý đơn và tồn kho",
+  "giay": 280,
+  "kq": "Bảng theo dõi kho mỗi tuần",
+  "cb": [
+   "Ghi hàng trong kho",
+   "Xem món nào sắp hết",
+   "Tính số cần nhập"
+  ],
+  "nc": [
+   "Chọn đơn làm trước",
+   "Báo khách trước khi khách hỏi",
+   "Bán bớt hàng tồn"
+  ],
+  "mau": true
+ },
+ {
+  "ma": "O6",
+  "ten": "Chăm sóc sau bán",
+  "giay": 291,
+  "kq": "Lịch chăm sóc khách tự tính ngày",
+  "cb": [
+   "Ghi khách đã nhận hàng",
+   "Chia việc theo số ngày",
+   "Viết ba tin nhắn mẫu"
+  ],
+  "nc": [
+   "Xin đánh giá cho khéo",
+   "Lo khách chưa vừa ý",
+   "Mời mua lại"
+  ],
+  "mau": true
+ }
+]
