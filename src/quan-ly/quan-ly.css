@@ -17,3 +17,35 @@
 .chuan-bi i.da::after { content: ''; position: absolute; left: 6px; top: 2px; width: 4px; height: 9px; border: solid var(--navy); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) }
 .chuan-bi label { display: inline-flex; align-items: center }
 .ql .cho { margin: 14px 0 0 }
+.muc { display: flex; gap: 4px; margin-top: 36px; border-bottom: 1px solid var(--ke) }
+.muc button { min-height: 50px; padding: 8px 18px; border: 0; border-bottom: 3px solid transparent; background: none; font-weight: 600; color: var(--mo); cursor: pointer }
+.muc button[aria-pressed=true] { color: var(--navy); border-color: var(--vang) }
+.ql a.chep { text-decoration: none; display: inline-flex; align-items: center }
+.ql table.so { margin: 0 }
+.ql .so td, .ql .so thead th:not(:first-child) { text-align: right } .ql .so td { font-size: 18px; font-variant-numeric: tabular-nums; color: var(--navy) }
+.ql .so tbody th { background: none; font-weight: 500; color: var(--chu) } .ql .so tbody tr:first-child td { font-weight: 700 }
+.hai-bieu { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px }
+.bieu { background: var(--trang); border: 1px solid var(--ke); border-radius: 10px; padding: 18px 20px }
+.bieu figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; font-weight: 600; color: var(--navy); font-size: 17px }
+.bieu figcaption span { font-weight: 400; color: var(--mo); font-size: 16px; font-variant-numeric: tabular-nums }
+.cot-ngay { display: flex; height: 150px; margin-top: 16px; border-bottom: 1px solid #98a1b5 }
+.cot-ngay button { flex: 1 1 0; min-width: 0; display: flex; align-items: flex-end; padding: 0 1px; border: 0; background: none; cursor: pointer }
+.cot-ngay i { width: 100%; max-width: 24px; margin-inline: auto; border-radius: 4px 4px 0 0; background: #35508f }
+.cot-ngay button:is(:hover, :focus-visible) { background: var(--nen2) } .cot-ngay button:is(:hover, :focus-visible) i { background: var(--navy) }
+.truc-ngay { display: flex; justify-content: space-between; margin-top: 6px; font-size: 14.5px; color: var(--mo) }
+.pheu { list-style: none; padding: 0; margin: 16px 0 10px }
+.pheu li { display: grid; grid-template-columns: 230px 1fr 56px 52px; gap: 16px; align-items: center; padding: 9px 0 }
+.pheu div, .thanh div { height: 14px; background: var(--nen2); border-radius: 4px; overflow: hidden } .pheu i, .thanh i { display: block; height: 100%; background: #35508f; border-radius: 0 4px 4px 0 }
+.pheu b { text-align: right; color: var(--navy); font-variant-numeric: tabular-nums } .pheu small { font-size: 16px; font-variant-numeric: tabular-nums }
+.ba-cot { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 16px; align-items: start }
+.can-nhan { background: var(--trang); border: 1px solid var(--ke); border-radius: 10px; padding: 18px 20px } .can-nhan h3 { font-size: 18px } .can-nhan p { font-size: 16px; color: var(--mo); margin-top: 4px }
+.can-nhan ul, .chi-tiet ul { list-style: none; padding: 0 } .can-nhan ul { margin-top: 10px }
+.can-nhan li { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 0; border-top: 1px solid var(--ke) } .can-nhan li div { flex: 1 1 100% } .can-nhan li small { display: block; font-size: 15px }
+.ql .bai-bc th[scope=colgroup] { background: none; padding-top: 20px } .ql .bai-bc td:first-child { white-space: normal; min-width: 200px } .ql .bai-bc td, .ql .bai-bc th { padding-block: 9px }
+.thanh { display: grid; grid-template-columns: 40px minmax(70px, 220px); gap: 10px; align-items: center } .thanh b { text-align: right; color: var(--navy); font-variant-numeric: tabular-nums } .thanh div { height: 10px }
+.chi-tiet { display: grid; grid-template-columns: 3fr 2fr; gap: 32px; white-space: normal } .chi-tiet li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 7px 0; border-top: 1px solid var(--ke) } .chi-tiet h4 { margin-bottom: 6px }
+@media (max-width: 900px) {
+  .hai-bieu, .ba-cot, .chi-tiet { grid-template-columns: minmax(0, 1fr) }
+  .pheu li { grid-template-columns: 1fr 48px 48px; gap: 4px 10px } .pheu div { grid-column: 1 / -1; grid-row: 2 }
+}
+@media (max-width: 560px) { .ql .so th, .ql .so td { padding: 10px 5px; font-size: 13px } .ql .so tbody th { white-space: normal } .ql .so th:first-child { padding-left: 10px } }

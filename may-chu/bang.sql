@@ -48,3 +48,8 @@ create index if not exists dem_thu_i on dem_thu (khoa, luc);
 create index if not exists don_hang_i on don_hang (nguoi_id);
 -- Lúc gửi thư xác nhận gần nhất, null = chưa gửi được
 alter table nguoi_hoc add column if not exists thu_luc timestamptz;
+-- Phục vụ báo cáo
+alter table nguoi_hoc add column if not exists hoat_dong_luc timestamptz;
+alter table tien_do add column if not exists xong_luc timestamptz;
+alter table don_hang add column if not exists hoan_luc timestamptz;
+create table if not exists bao_cao_ngay (ngay date primary key, gui_luc timestamptz not null default now());

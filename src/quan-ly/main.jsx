@@ -1,22 +1,49 @@
 /* eslint-disable react-refresh/only-export-components */
-import { useCallback, useEffect, useState } from 'react'
+import { Fragment, useCallback, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import '../chung/phong-chu.js'
 import '../khoa-hoc/khoa-hoc.css'
 import '../hoc/hoc.css'
 import './quan-ly.css'
 import ChuanBi from './ChuanBi.jsx'
+import BaoCao from './BaoCao.jsx'
+import BAI from '../khoa-hoc/bai.json'
 import { goi, tien } from '../chung/goi.js'
 
 const ngay = (x) => x ? new Date(x).toLocaleString('vi-VN', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : ''
 const LYDO = { thieu_tien: 'Chuyển thiếu tiền', da_tra_roi: 'Trả hai lần', khong_khop: 'Không thấy mã đơn' }
 const trangThai = (n) => n.khoa ? (n.trang_thai === 'da_hoan' ? 'Đã hoàn tiền' : 'Đã khóa') : n.mo_khoa_luc ? 'Đang học' : n.ma_don ? 'Chờ trả tiền' : 'Mới đăng ký'
 
+const TEN_BAI = Object.fromEntries(BAI.map((x) => [x.ma, x.ten]))
+
+// Mở bằng Excel được; chặn ô bắt đầu bằng = + - @ để Excel không hiểu nhầm thành công thức
+function taiCSV(ds) {
+  const o = (x) => { const c = String(x ?? ''); return `"${(/^[=+\-@\t\r]/.test(c) ? "'" : '') + c.replace(/"/g, '""')}"` }
+  const luc = (x) => x ? new Date(x).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' }) : ''
+  const hang = [['Họ tên', 'Email', 'Zalo', 'Công việc', 'Trạng thái', 'Mã đơn', 'Số tiền', 'Đăng ký lúc', 'Trả tiền lúc', 'Bài đã mở', 'Bài đã xong', 'Lượt tải file', 'Học gần nhất'],
+    ...ds.map((n) => [n.ten, n.email, n.zalo, n.viec, trangThai(n), n.ma_don, n.so_tien, luc(n.tao_luc), luc(n.tra_luc), n.so_bai_xem, n.so_bai_xong, n.luot_tai, luc(n.hoat_dong_luc)])]
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + hang.map((h) => h.map(o).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }))
+  a.download = `Nguoi_hoc_TrudieLab_${new Date().toLocaleDateString('sv')}.csv`; a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000)
+}
+
+function ChiTiet({ x }) {
+  if (x.loi) return <p className="loi">{x.loi}</p>
+  if (!x.d) return <p>Đang mở</p>
+  return <div className="chi-tiet">
+    <div><h4>Bài đã mở</h4>{x.d.bai.length ? <ul>{x.d.bai.map((b) => <li key={b.ma}><span>{TEN_BAI[b.ma] || b.ma}</span><small>Mở {ngay(b.xem_luc)}{b.xong ? `, xong ${ngay(b.xong_luc)}` : ', chưa đánh dấu xong'}</small></li>)}</ul> : <p>Chưa mở bài nào.</p>}</div>
+    <div><h4>File đã tải</h4>{x.d.tai.length ? <ul>{x.d.tai.map((b) => <li key={b.ma}><span>{b.ma === 'TatCa' ? 'Cả bộ mẫu' : TEN_BAI[b.ma] || b.ma}</span><small>{b.lan} lần, gần nhất {ngay(b.luc)}</small></li>)}</ul> : <p>Chưa tải file nào.</p>}</div>
+  </div>
+}
+
 function QuanLy() {
   const [d, setD] = useState(null), [can, setCan] = useState(false), [mk, setMk] = useState(''), [em, setEm] = useState(''), [loi, setLoi] = useState('')
   const [tim, setTim] = useState(''), [hoiLai, setHoiLai] = useState(null), [link, setLink] = useState(null), [bao, setBao] = useState('')
+  const [muc, setMuc] = useState('bao-cao'), [xem, setXem] = useState(null)
   const tai = useCallback(() => goi('quan-ly').then((x) => { setD(x); setCan(false) }).catch((e) => { if (e.ma === 401) setCan(true); else setLoi(e.message) }), [])
   useEffect(() => { tai() }, [tai])
+  const moXem = async (id) => { if (xem?.id === id) return setXem(null); setXem({ id }); try { const x = await goi('quan-ly/nguoi?id=' + id); setXem({ id, d: x }) } catch (e) { setXem({ id, loi: e.message }) } }
   const lam = async (duong, than) => { setLoi(''); setBao(''); try { const r = await goi('quan-ly/' + duong, than); setHoiLai(null); await tai(); return r } catch (e) { setLoi(e.message) } }
 
   if (can) return (
@@ -34,22 +61,24 @@ function QuanLy() {
     <main className="rong ql">
       <div className="tieu"><h1>Quản lý khóa học</h1><a className="nut phu" href="/hoc/">Vào phòng học</a></div>
       <p className="lon">{d.soDon} người đã mua, thu {tien(d.doanhThu)}. Giá đang bán {tien(d.gia)}, còn {d.suatCon} suất giá sớm.</p>
-      <p>{d.cai.thu ? 'Email xác nhận tự gửi khi khóa học mở. ' : 'Email xác nhận chưa bật: cần đặt GMAIL_MAT_KHAU trên Vercel. '}
+      <p>{d.cai.thu ? 'Email tự gửi cho học viên khi khóa học mở, và báo cho người bán khi có đơn mới. ' : 'Email xác nhận và email báo đơn chưa bật: cần đặt GMAIL_MAT_KHAU trên Vercel. '}
         {d.cai.thu && <button className="chep" onClick={async () => { const r = await lam('gui-thu', {}); if (r) setBao(`Đã gửi thư thử tới ${r.toi}. Không thấy thì xem mục Thư rác.`) }}>Gửi thư thử cho tôi</button>}</p>
       {bao && <p className="cho" role="status">{bao}</p>}
       {loi && <p className="loi" role="alert">{loi}</p>}
       <ChuanBi kho={d.kho} cai={d.cai} tai={tai} />
       {d.canXem.length > 0 && <section><h2>Tiền vào cần anh xem</h2><div className="cuon"><table><thead><tr><th>Lúc</th><th>Số tiền</th><th>Nội dung chuyển khoản</th><th>Vì sao</th></tr></thead>
         <tbody>{d.canXem.map((g) => <tr key={g.id}><td>{ngay(g.tao_luc)}</td><td>{tien(g.so_tien)}</td><td className="rong-chu">{g.noi_dung}</td><td>{LYDO[g.ket_qua]} {g.ma_don}</td></tr>)}</tbody></table></div></section>}
-      <section>
-        <div className="tieu"><h2>Người học</h2><input type="search" aria-label="Tìm người học" placeholder="Tìm tên, email, Zalo, mã đơn" value={tim} onChange={(e) => setTim(e.target.value)} /></div>
+      <div className="muc" role="group" aria-label="Chọn phần xem">{[['bao-cao', 'Báo cáo'], ['nguoi', `Người học (${d.nguoi.length})`]].map(([m, c]) => <button key={m} type="button" aria-pressed={muc === m} onClick={() => setMuc(m)}>{c}</button>)}</div>
+      {muc === 'bao-cao' && <BaoCao />}
+      {muc === 'nguoi' && <section>
+        <div className="tieu"><h2>Người học</h2><button type="button" className="nut phu gon" onClick={() => taiCSV(ds)}>Tải danh sách (mở bằng Excel)</button><input type="search" aria-label="Tìm người học" placeholder="Tìm tên, email, Zalo, mã đơn" value={tim} onChange={(e) => setTim(e.target.value)} /></div>
         {link && <div className="cho"><p>Gửi đường dẫn này cho {link.ten}, dùng được trong 24 giờ:</p><p className="rong-chu"><b>{link.url}</b></p><button className="chep" onClick={() => navigator.clipboard.writeText(link.url)}>Chép đường dẫn</button> <button className="chep" onClick={() => setLink(null)}>Đóng</button></div>}
-        <div className="cuon"><table><thead><tr><th>Người học</th><th>Zalo</th><th>Trạng thái</th><th>Đơn</th><th>Đã xem</th><th>Tải file</th><th>Việc</th></tr></thead>
-          <tbody>{ds.map((n) => (
-            <tr key={n.id}>
+        <div className="cuon"><table><thead><tr><th>Người học</th><th>Zalo</th><th>Trạng thái</th><th>Đơn</th><th>Tiến độ</th><th>Tải file</th><th>Việc</th></tr></thead>
+          <tbody>{ds.map((n) => (<Fragment key={n.id}>
+            <tr>
               <td><b>{n.ten}</b><br />{n.email}<br /><small>{n.viec}</small></td><td>{n.zalo}</td><td>{trangThai(n)}{n.mo_khoa_luc && !n.khoa && <><br /><small>{n.thu_luc ? `Đã gửi email ${ngay(n.thu_luc)}` : 'Chưa gửi email'}</small></>}{n.trang_thai === 'da_tra' && !n.khoa && <><br /><small>{n.con_hoan ? 'Đủ điều kiện hoàn tiền' : 'Hết điều kiện hoàn tiền'}</small></>}</td>
               <td>{n.ma_don && <>{n.ma_don}<br />{tien(n.so_tien)}<br /><small>{ngay(n.tra_luc)}</small></>}</td>
-              <td>{n.so_bai_xem} bài</td><td>{n.luot_tai} lượt</td>
+              <td>{n.so_bai_xong} trên 30 bài xong<br /><small>Đã mở {n.so_bai_xem} bài{n.hoat_dong_luc && `, học gần nhất ${ngay(n.hoat_dong_luc)}`}</small><br />{(n.so_bai_xem > 0 || n.luot_tai > 0) && <button className="chep" aria-expanded={xem?.id === n.id} onClick={() => moXem(n.id)}>{xem?.id === n.id ? 'Đóng' : 'Xem từng bài'}</button>}</td><td>{n.luot_tai} lượt</td>
               <td className="viec">{hoiLai?.id === n.id ? <>
                 <p>{hoiLai.chu}</p>
                 {hoiLai.nut.map(([c, duong, than]) => <button key={c} className="chep" onClick={() => lam(duong, { id: n.id, ...than })}>{c}</button>)}
@@ -61,9 +90,10 @@ function QuanLy() {
                 <button className="chep" onClick={async () => { const r = await lam('dat-lai', { id: n.id }); if (r) setLink({ ten: n.ten, url: `${window.location.origin}/hoc/#dat-lai-${r.ma}` }) }}>Đặt lại mật khẩu</button>
               </>}</td>
             </tr>
-          ))}</tbody></table></div>
+            {xem?.id === n.id && <tr><td colSpan={7}><ChiTiet x={xem} /></td></tr>}
+          </Fragment>))}</tbody></table></div>
         {!ds.length && <p>{tim ? 'Không tìm thấy ai.' : 'Chưa có ai đăng ký.'}</p>}
-      </section>
+      </section>}
     </main>
   )
 }

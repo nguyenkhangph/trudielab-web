@@ -39,7 +39,7 @@ const ChinhSach = () => (
       <ul>
         <li><b>Khi đăng ký:</b> họ tên, email, số Zalo, công việc nếu có điền. Mật khẩu được mã hóa, TrudieLab không đọc được.</li>
         <li><b>Khi thanh toán:</b> số tiền, nội dung chuyển khoản và thời gian do ngân hàng báo về. Web không hỏi số thẻ hay mật khẩu ngân hàng.</li>
-        <li><b>Khi học:</b> bài đã mở, bài đã xong, lượt tải file. Dùng để hiện tiến độ và xét hoàn tiền.</li>
+        <li><b>Khi học:</b> bài đã mở, bài đã xong, lần học gần nhất, lượt tải file. Dùng để hiện tiến độ, hỗ trợ khi học và xét hoàn tiền.</li>
         <li><b>Khi truy cập:</b> địa chỉ mạng (IP), để chặn đăng nhập dò mật khẩu.</li>
       </ul>
       <p>Thông tin chỉ dùng để mở khóa học, hỗ trợ người học và xử lý thanh toán. TrudieLab không bán thông tin này cho bên khác.</p>

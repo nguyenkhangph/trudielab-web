@@ -1,6 +1,24 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "regions": ["sin1"],
-  "functions": { "api/index.js": { "maxDuration": 30, "includeFiles": "may-chu/**" } },
-  "rewrites": [{ "source": "/api/:duong*", "destination": "/api" }]
+  "regions": [
+    "sin1"
+  ],
+  "functions": {
+    "api/index.js": {
+      "maxDuration": 30,
+      "includeFiles": "may-chu/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/:duong*",
+      "destination": "/api"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/bao-cao-ngay",
+      "schedule": "0 1 * * *"
+    }
+  ]
 }

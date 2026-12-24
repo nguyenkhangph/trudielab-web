@@ -31,10 +31,20 @@ ${p(an(nen))}${p(an(quen))}${hoan ? p(`${an(hoan)} <a href="${WEB}/chinh-sach/#h
   return { subject: d ? `Đã nhận học phí, khóa học của anh chị đã mở (${d.ma})` : 'Khóa học của anh chị đã mở', text, html }
 }
 
+const may = () => nodemailer.createTransport({
+  host: process.env.GMAIL_MAY || 'smtp.gmail.com', port: Number(process.env.GMAIL_CONG || 465), secure: !process.env.GMAIL_CONG, auth: { user: TU(), pass: MK() },
+  connectionTimeout: 8000, greetingTimeout: 8000, socketTimeout: 12000,
+})
 export async function guiThu(n, d) {
-  const may = nodemailer.createTransport({
-    host: process.env.GMAIL_MAY || 'smtp.gmail.com', port: Number(process.env.GMAIL_CONG || 465), secure: !process.env.GMAIL_CONG, auth: { user: TU(), pass: MK() },
-    connectionTimeout: 8000, greetingTimeout: 8000, socketTimeout: 12000,
-  })
-  await may.sendMail({ from: { name: 'TrudieLab', address: TU() }, to: { name: n.ten, address: n.email }, ...noiDung(n, d) })
+  await may().sendMail({ from: { name: 'TrudieLab', address: TU() }, to: { name: n.ten, address: n.email }, ...noiDung(n, d) })
+}
+
+// Thư báo cho người bán (không gửi cho học viên). Nhận ở QUAN_LY_EMAIL và các email trong BAO_CAO_EMAIL, cách nhau dấu phẩy.
+export async function guiBao(tieuDe, dong) {
+  const toi = [...new Set([process.env.QUAN_LY_EMAIL, ...(process.env.BAO_CAO_EMAIL || '').split(',')].map((x) => (x || '').trim().toLowerCase()).filter(Boolean))]
+  if (!coThu() || !toi.length) return false
+  const link = `${WEB}/quan-ly/`
+  const html = `<!doctype html><html lang="vi"><body style="margin:0;padding:24px 16px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#1b2440"><p style="margin:0 0 14px;font-size:19px;font-weight:bold;color:#0b1838">${an(tieuDe)}</p><table cellpadding="0" cellspacing="0" style="margin:0 0 18px">${dong.map(([a, b]) => `<tr><td style="padding:6px 24px 6px 0;color:#54607d">${an(a)}</td><td style="padding:6px 0;font-weight:bold">${an(b)}</td></tr>`).join('')}</table><a href="${link}" style="color:#0b1838">Mở trang báo cáo</a></body></html>`
+  await may().sendMail({ from: { name: 'TrudieLab', address: TU() }, to: toi, subject: tieuDe.replace(/[\r\n]/g, ' '), text: [tieuDe, dong.map(([a, b]) => `${a}: ${b}`).join('\n'), link].join('\n\n'), html })
+  return true
 }

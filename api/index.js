@@ -3,7 +3,8 @@ import {
   bam, bangNhau, conDuocThu, cookie, coQuanLy, diaChiVideo, docCookie, dungMatKhau, dungSePay, emailQuanLy, laQuanLy, maDon,
   moPhien, moQuanLy, ngauNhien, nguoiDangNhap, taoMatKhau,
 } from '../may-chu/bao-mat.js'
-import { coThu, guiThu } from '../may-chu/thu.js'
+import { coThu, guiBao, guiThu } from '../may-chu/thu.js'
+import { baoCao, chiTiet, homQua } from '../may-chu/bao-cao.js'
 
 const GIA_SOM = Number(process.env.GIA_SOM || 690000)
 const GIA_THUONG = Number(process.env.GIA_THUONG || 990000)
@@ -17,6 +18,7 @@ const CON_HOAN = `(d.tra_luc > now() - interval '7 days'
 
 const tra = (dl, ma = 200, dau = {}) => new Response(JSON.stringify(dl), { status: ma, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...dau } })
 class Loi extends Error { constructor(ma, chu) { super(chu); this.ma = ma } }
+const tien = (n) => Number(n).toLocaleString('vi-VN') + 'đ'
 const chu = (x, toiDa = 200) => String(x ?? '').trim().slice(0, toiDa)
 const ip = (req) => (req.headers.get('x-forwarded-for') || 'khong-ro').split(',')[0].trim()
 
@@ -28,6 +30,7 @@ async function canNguoi(req) {
 async function canDaMua(req) {
   const n = await canNguoi(req)
   if (n.khoa || !n.mo_khoa_luc) throw new Loi(403, 'Tài khoản này chưa mở khóa học.')
+  await hoi("update nguoi_hoc set hoat_dong_luc=now() where id=$1 and (hoat_dong_luc is null or hoat_dong_luc < now() - interval '5 minutes')", [n.id])
   return n
 }
 const canQuanLy = (req) => { if (!laQuanLy(req)) throw new Loi(401, 'Cần đăng nhập quản lý.') }
@@ -189,7 +192,7 @@ const DUONG = {
   'POST xong': async (req, b) => {
     const n = await canDaMua(req)
     if (!await mot('select 1 from bai_hoc where ma=$1', [chu(b.ma, 4)])) throw new Loi(404, 'Không có bài này.')
-    await hoi('insert into tien_do (nguoi_id, ma, xong) values ($1,$2,$3) on conflict (nguoi_id, ma) do update set xong=excluded.xong', [n.id, chu(b.ma, 4), !!b.xong])
+    await hoi('insert into tien_do (nguoi_id, ma, xong, xong_luc) values ($1,$2,$3,case when $3 then now() end) on conflict (nguoi_id, ma) do update set xong=excluded.xong, xong_luc=excluded.xong_luc', [n.id, chu(b.ma, 4), !!b.xong])
     return tra({ ok: true })
   },
   'GET tai': async (req, _, u) => {
@@ -203,7 +206,8 @@ const DUONG = {
   // ---- Quản lý
   'GET quan-ly': async (req) => {
     canQuanLy(req)
-    const nguoi = await hoi(`select n.id, n.ten, n.email, n.zalo, n.viec, n.tao_luc, n.mo_khoa_luc, n.khoa, n.thu_luc,
+    const nguoi = await hoi(`select n.id, n.ten, n.email, n.zalo, n.viec, n.tao_luc, n.mo_khoa_luc, n.khoa, n.thu_luc, n.hoat_dong_luc,
+      (select count(*)::int from tien_do t where t.nguoi_id=n.id and t.xong) so_bai_xong,
       (select count(*)::int from tien_do t where t.nguoi_id=n.id) so_bai_xem,
       (select count(*)::int from luot_tai l where l.nguoi_id=n.id) luot_tai,
       (d.trang_thai='da_tra' and ${CON_HOAN}) con_hoan,
@@ -215,6 +219,24 @@ const DUONG = {
     const kho = await mot('select (select count(*)::int from bai_hoc) bai, (select count(*)::int from tep) tep, (select count(video_id)::int from bai_hoc) video')
     const e = process.env
     return tra({ kho, cai: { nganHang: !!(e.SO_TAI_KHOAN && e.NGAN_HANG), sepay: !!(e.SEPAY_WEBHOOK_SECRET || e.SEPAY_API_KEY), bunny: !!(e.BUNNY_LIBRARY_ID && e.BUNNY_TOKEN_KEY), bunnyApi: !!e.BUNNY_API_KEY, thu: coThu(), moBan: moBan() }, nguoi, canXem, soDon: tong.don, doanhThu: Number(tong.tien), gia: await giaHienTai(), suatCon: Math.max(0, SO_SUAT - tong.don) })
+  },
+  'GET quan-ly/bao-cao': async (req) => { canQuanLy(req); return tra(await baoCao()) },
+  'GET quan-ly/nguoi': async (req, _, u) => { canQuanLy(req); return tra(await chiTiet(Number(u.searchParams.get('id')) || 0)) },
+  // Vercel gọi mỗi sáng (vercel.json). Ai gọi cũng được vì mỗi ngày chỉ gửi một lần, chỉ tới email của người bán.
+  'GET bao-cao-ngay': async () => {
+    const gio = new Date(Date.now() + 7 * 3600e3).getUTCHours()
+    if (!coThu() || gio < 7) return tra({ ok: true })
+    const [r] = await hoi("insert into bao_cao_ngay (ngay) values ((now() at time zone 'Asia/Ho_Chi_Minh')::date) on conflict do nothing returning ngay::text ngay")
+    if (!r) return tra({ ok: true })
+    try {
+      const h = await homQua()
+      if (h.dang_ky || h.don || h.hoc || h.xong) {
+        const b = await baoCao()
+        await guiBao(`Báo cáo ngày ${h.ngay}: ${h.don} đơn, ${tien(h.tien)}`, [['Đăng ký mới', h.dang_ky], ['Đơn đã trả', h.don], ['Doanh thu', tien(h.tien)], ['Người mở hoặc học xong bài', h.hoc], ['Bài học xong', h.xong],
+          ['Đăng ký chưa trả tiền', b.choTra.length], ['Đã mua chưa mở bài nào', b.chuaHoc.length], ['Ngừng học trên 7 ngày', b.ngung.length], ['Tổng doanh thu tới nay', tien(b.ky.doanhThu[3])]])
+      }
+    } catch (e) { console.error('bao-cao-ngay', e.code || '', e.message); await hoi('delete from bao_cao_ngay where ngay=$1', [r.ngay]); return tra({ ok: false }, 502) }
+    return tra({ ok: true })
   },
   'POST quan-ly/nap-bai': async (req, b) => {
     canQuanLy(req)
@@ -266,7 +288,7 @@ const DUONG = {
     canQuanLy(req)
     await giaoTac(async (q) => {
       await q('update nguoi_hoc set khoa=true where id=$1', [b.id])
-      if (b.daHoanTien) await q("update don_hang set trang_thai='da_hoan' where nguoi_id=$1 and trang_thai='da_tra'", [b.id])
+      if (b.daHoanTien) await q("update don_hang set trang_thai='da_hoan', hoan_luc=now() where nguoi_id=$1 and trang_thai='da_tra'", [b.id])
     })
     return tra({ ok: true })
   },
@@ -279,26 +301,37 @@ const DUONG = {
   },
 }
 
+// Báo cho người bán khi có người mua, chuyển thiếu, hoặc chuyển hai lần
+async function baoTienVao({ kq, don }, soTien) {
+  if (!coThu()) return
+  const n = await mot('select ten, email, zalo, viec from nguoi_hoc where id=$1', [don.nguoi_id])
+  const dau = { khop: 'Có người mua khóa học', thieu_tien: 'Có người chuyển thiếu tiền, cần xem', da_tra_roi: 'Có người chuyển hai lần, cần xem' }[kq]
+  await guiBao(`${dau}: ${n.ten}, ${tien(soTien)}`, [['Họ tên', n.ten], ['Zalo', n.zalo], ['Email', n.email], ['Công việc', n.viec || 'không ghi'], ['Mã đơn', don.ma], ['Giá đơn', tien(don.so_tien)], ['Đã chuyển', tien(soTien)]])
+}
+
 // Ngân hàng báo có tiền vào (SePay gọi). Mỗi giao dịch chỉ xử lý một lần.
 async function sepay(req) {
   const than = await req.text()
   if (!dungSePay(req, than)) return tra({ success: false }, 401)
   let d
   try { d = JSON.parse(than) } catch { return tra({ success: false }, 400) }
-  const id = Number(d.id), tien = Number(d.transferAmount)
+  const id = Number(d.id), tien_ = Number(d.transferAmount)
   if (d.transferType !== 'in') return tra({ success: true })
-  if (!Number.isSafeInteger(id) || !Number.isSafeInteger(tien) || tien <= 0) return tra({ success: false }, 400)
+  if (!Number.isSafeInteger(id) || !Number.isSafeInteger(tien_) || tien_ <= 0) return tra({ success: false }, 400)
   const ma = /TL\s?(\d{6})(?!\d)/i.exec(`${d.code || ''} ${d.content || ''}`)
+  let bao = null
   const moCho = await giaoTac(async (q) => {
     const [don] = ma ? await q('select * from don_hang where ma=$1 for update', ['TL' + ma[1]]) : []
-    const kq = !don ? 'khong_khop' : don.trang_thai !== 'cho' ? 'da_tra_roi' : tien < Number(don.so_tien) ? 'thieu_tien' : 'khop'
-    const moi = await q('insert into giao_dich (sepay_id, so_tien, noi_dung, don_id, ket_qua, goc) values ($1,$2,$3,$4,$5,$6) on conflict do nothing returning sepay_id', [id, tien, chu(d.content, 500), don?.id ?? null, kq, d])
+    const kq = !don ? 'khong_khop' : don.trang_thai !== 'cho' ? 'da_tra_roi' : tien_ < Number(don.so_tien) ? 'thieu_tien' : 'khop'
+    const moi = await q('insert into giao_dich (sepay_id, so_tien, noi_dung, don_id, ket_qua, goc) values ($1,$2,$3,$4,$5,$6) on conflict do nothing returning sepay_id', [id, tien_, chu(d.content, 500), don?.id ?? null, kq, d])
+    if (moi.length && don) bao = { kq, don }
     if (!moi.length || kq !== 'khop') return
     await q("update don_hang set trang_thai='da_tra', tra_luc=now() where id=$1", [don.id])
     await q('update nguoi_hoc set mo_khoa_luc=now() where id=$1', [don.nguoi_id])
     return don.nguoi_id
   })
   if (moCho) await baoDaMo(moCho)
+  if (bao) await baoTienVao(bao, tien_).catch((e) => console.error('bao-tien', e.code || '', e.message))
   return tra({ success: true })
 }
 
