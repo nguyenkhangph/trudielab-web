@@ -3,6 +3,7 @@ import {
   bam, bangNhau, conDuocThu, cookie, coQuanLy, diaChiVideo, docCookie, dungMatKhau, dungSePay, emailQuanLy, laQuanLy, maDon,
   moPhien, moQuanLy, ngauNhien, nguoiDangNhap, taoMatKhau,
 } from '../may-chu/bao-mat.js'
+import { coThu, guiThu } from '../may-chu/thu.js'
 
 const GIA_SOM = Number(process.env.GIA_SOM || 690000)
 const GIA_THUONG = Number(process.env.GIA_THUONG || 990000)
@@ -66,6 +67,18 @@ async function vaoQuanLy(mk) {
 }
 
 const anhQR = (d) => 'https://vietqr.app/img?' + new URLSearchParams({ acc: process.env.SO_TAI_KHOAN, bank: process.env.NGAN_HANG, amount: d.so_tien, des: d.ma, template: 'qronly' })
+
+// Thư xác nhận đã mở khóa học. Thư lỗi không được làm hỏng việc mở khóa, nên chỉ ghi lại và trả về false.
+async function baoDaMo(nguoiId) {
+  if (!coThu()) return false
+  try {
+    const n = await mot('select id, ten, email from nguoi_hoc where id=$1 and mo_khoa_luc is not null and not khoa', [nguoiId])
+    if (!n) return false
+    await guiThu(n, await mot("select ma, so_tien, tra_luc from don_hang where nguoi_id=$1 and trang_thai='da_tra' order by id desc limit 1", [nguoiId]))
+    await hoi('update nguoi_hoc set thu_luc=now() where id=$1', [nguoiId])
+    return true
+  } catch (e) { console.error('gui-thu', e.code || '', e.message); return false }
+}
 
 const DUONG = {
   // Trang bán hỏi trước: phần tài khoản đã chạy chưa
@@ -190,7 +203,7 @@ const DUONG = {
   // ---- Quản lý
   'GET quan-ly': async (req) => {
     canQuanLy(req)
-    const nguoi = await hoi(`select n.id, n.ten, n.email, n.zalo, n.viec, n.tao_luc, n.mo_khoa_luc, n.khoa,
+    const nguoi = await hoi(`select n.id, n.ten, n.email, n.zalo, n.viec, n.tao_luc, n.mo_khoa_luc, n.khoa, n.thu_luc,
       (select count(*)::int from tien_do t where t.nguoi_id=n.id) so_bai_xem,
       (select count(*)::int from luot_tai l where l.nguoi_id=n.id) luot_tai,
       (d.trang_thai='da_tra' and ${CON_HOAN}) con_hoan,
@@ -201,7 +214,7 @@ const DUONG = {
     const tong = await mot("select count(*)::int don, coalesce(sum(so_tien),0)::bigint::text tien from don_hang where trang_thai='da_tra'")
     const kho = await mot('select (select count(*)::int from bai_hoc) bai, (select count(*)::int from tep) tep, (select count(video_id)::int from bai_hoc) video')
     const e = process.env
-    return tra({ kho, cai: { nganHang: !!(e.SO_TAI_KHOAN && e.NGAN_HANG), sepay: !!(e.SEPAY_WEBHOOK_SECRET || e.SEPAY_API_KEY), bunny: !!(e.BUNNY_LIBRARY_ID && e.BUNNY_TOKEN_KEY), bunnyApi: !!e.BUNNY_API_KEY, moBan: moBan() }, nguoi, canXem, soDon: tong.don, doanhThu: Number(tong.tien), gia: await giaHienTai(), suatCon: Math.max(0, SO_SUAT - tong.don) })
+    return tra({ kho, cai: { nganHang: !!(e.SO_TAI_KHOAN && e.NGAN_HANG), sepay: !!(e.SEPAY_WEBHOOK_SECRET || e.SEPAY_API_KEY), bunny: !!(e.BUNNY_LIBRARY_ID && e.BUNNY_TOKEN_KEY), bunnyApi: !!e.BUNNY_API_KEY, thu: coThu(), moBan: moBan() }, nguoi, canXem, soDon: tong.don, doanhThu: Number(tong.tien), gia: await giaHienTai(), suatCon: Math.max(0, SO_SUAT - tong.don) })
   },
   'POST quan-ly/nap-bai': async (req, b) => {
     canQuanLy(req)
@@ -230,6 +243,7 @@ const DUONG = {
   },
   'POST quan-ly/mo-khoa': async (req, b) => {
     canQuanLy(req)
+    const truoc = await mot('select mo_khoa_luc from nguoi_hoc where id=$1', [b.id])
     await giaoTac(async (q) => {
       await q('update nguoi_hoc set mo_khoa_luc=coalesce(mo_khoa_luc, now()), khoa=false where id=$1', [b.id])
       if (b.daNhanTien) {
@@ -237,7 +251,16 @@ const DUONG = {
         if (d) await q("update don_hang set trang_thai='da_tra', tra_luc=now() where id=$1", [d.id])
       }
     })
-    return tra({ ok: true })
+    return tra({ ok: true, thu: !truoc?.mo_khoa_luc && await baoDaMo(b.id) })
+  },
+  // Gửi lại thư xác nhận cho một người, hoặc (không có id) gửi thử cho chính người quản lý
+  'POST quan-ly/gui-thu': async (req, b) => {
+    canQuanLy(req)
+    if (!coThu()) throw new Loi(400, 'Cần đặt GMAIL_MAT_KHAU trên Vercel trước.')
+    if (b.id) { if (!await baoDaMo(b.id)) throw new Loi(502, 'Chưa gửi được thư. Kiểm tra lại email của người học hoặc mật khẩu ứng dụng Gmail.'); return tra({ ok: true }) }
+    try { await guiThu({ ten: 'Khang (thư gửi thử)', email: emailQuanLy() }, { ma: 'TL000000', so_tien: GIA_SOM }) }
+    catch (e) { console.error('gui-thu', e.code || '', e.message); throw new Loi(502, e.code === 'EAUTH' ? 'Gmail không nhận mật khẩu ứng dụng. Tạo mã mới rồi đặt lại GMAIL_MAT_KHAU.' : 'Chưa gửi được thư thử. Thử lại sau ít phút.') }
+    return tra({ ok: true, toi: emailQuanLy() })
   },
   'POST quan-ly/khoa': async (req, b) => {
     canQuanLy(req)
@@ -266,14 +289,16 @@ async function sepay(req) {
   if (d.transferType !== 'in') return tra({ success: true })
   if (!Number.isSafeInteger(id) || !Number.isSafeInteger(tien) || tien <= 0) return tra({ success: false }, 400)
   const ma = /TL\s?(\d{6})(?!\d)/i.exec(`${d.code || ''} ${d.content || ''}`)
-  await giaoTac(async (q) => {
+  const moCho = await giaoTac(async (q) => {
     const [don] = ma ? await q('select * from don_hang where ma=$1 for update', ['TL' + ma[1]]) : []
     const kq = !don ? 'khong_khop' : don.trang_thai !== 'cho' ? 'da_tra_roi' : tien < Number(don.so_tien) ? 'thieu_tien' : 'khop'
     const moi = await q('insert into giao_dich (sepay_id, so_tien, noi_dung, don_id, ket_qua, goc) values ($1,$2,$3,$4,$5,$6) on conflict do nothing returning sepay_id', [id, tien, chu(d.content, 500), don?.id ?? null, kq, d])
     if (!moi.length || kq !== 'khop') return
     await q("update don_hang set trang_thai='da_tra', tra_luc=now() where id=$1", [don.id])
     await q('update nguoi_hoc set mo_khoa_luc=now() where id=$1', [don.nguoi_id])
+    return don.nguoi_id
   })
+  if (moCho) await baoDaMo(moCho)
   return tra({ success: true })
 }
 

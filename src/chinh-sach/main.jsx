@@ -43,7 +43,7 @@ const ChinhSach = () => (
         <li><b>Khi truy cập:</b> địa chỉ mạng (IP), để chặn đăng nhập dò mật khẩu.</li>
       </ul>
       <p>Thông tin chỉ dùng để mở khóa học, hỗ trợ người học và xử lý thanh toán. TrudieLab không bán thông tin này cho bên khác.</p>
-      <p>Web chạy nhờ các dịch vụ: Vercel (máy chủ), Neon (dữ liệu), Bunny (video), SePay (báo tiền vào). Các bên này chỉ xử lý phần cần cho dịch vụ của họ, và có thể đặt máy chủ ngoài Việt Nam. Web dùng cookie để giữ đăng nhập.</p>
+      <p>Web chạy nhờ các dịch vụ: Vercel (máy chủ), Neon (dữ liệu), Bunny (video), SePay (báo tiền vào), Gmail (email xác nhận). Các bên này chỉ xử lý phần cần cho dịch vụ của họ, và có thể đặt máy chủ ngoài Việt Nam. Web dùng cookie để giữ đăng nhập.</p>
       <p>Muốn xem, sửa hoặc xóa thông tin của mình, anh chị nhắn <Zalo /> hoặc gửi email tới <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
 
       <h2>Liên hệ</h2>
