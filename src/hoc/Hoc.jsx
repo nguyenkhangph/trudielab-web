@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import BAI from '../khoa-hoc/bai.json'
+import Soi from '../chung/Soi.jsx'
 import { EMAIL, NHOM, NGAY_MO_BAN, TEN_NHAN, ZALO } from '../khoa-hoc/cau-hinh.js'
 import { goi, laXemThu, tien, TRANG } from '../chung/goi.js'
 import { BieuMau } from '../chung/DangNhap.jsx'
@@ -175,6 +176,7 @@ export default function Hoc() {
         <a href={TRANG.ban} aria-label="Về trang giới thiệu khóa học"><span className="logo">TrudieLab<i>.</i></span></a>
         {t?.nguoi && <div className="ai"><span>{t.nguoi.ten}</span>{t.quanLy && <a href="/quan-ly/">Quản lý</a>}<button className="chu-nut" onClick={ra}>Đăng xuất</button></div>}
       </div></header>
+      {!t?.daMua && <div className="nen-soi"><Soi sang cao={.55} /></div>}
       {chua ? <main className="cua"><div className="form"><h3>Phần học mở ngày {NGAY_MO_BAN}</h3><p>Hiện chưa đăng nhập được. Anh chị đăng ký ở trang giới thiệu, TrudieLab sẽ nhắn khi mở.</p><a className="nut chinh" href={TRANG.ban + '#dang-ky'}>Tới trang đăng ký</a></div></main>
         : loi ? <main className="cua"><div className="form"><h3>Chưa mở được trang</h3><p>{loi}</p><button className="nut chinh" onClick={taiLai}>Thử lại</button></div></main>
         : !t ? <main className="cua"><p role="status">Đang mở</p></main>

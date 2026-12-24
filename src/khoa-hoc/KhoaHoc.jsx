@@ -3,6 +3,7 @@ import BAI from './bai.json'
 import { GIA_SOM, GIA_THUONG, SO_SUAT, NGAY_MO_BAN, EMAIL, NHOM } from './cau-hinh.js'
 import { goi, TRANG } from '../chung/goi.js'
 import Ban3D from './Ban3D.jsx'
+import Soi from '../chung/Soi.jsx'
 import { BieuMau } from '../chung/DangNhap.jsx'
 
 const TEP = import.meta.env.BASE_URL + 'khoa-hoc/'
@@ -151,7 +152,9 @@ export default function KhoaHoc() {
       </header>
 
       <main>
-        <section className="mo rong">
+        <section className="mo-khoa">
+          <Soi sang cao={.5} />
+          <div className="mo rong">
           <div>
             <h1>Học dùng Claude bằng chính việc đang làm</h1>
             <p className="lon">30 video ngắn bằng tiếng Việt cho người đi làm. Mỗi bài khoảng 4 đến 5 phút, làm xong một việc: gửi báo giá, trả lời khách, viết công văn, đối chiếu công nợ, tính giá bán.</p>
@@ -162,6 +165,7 @@ export default function KhoaHoc() {
             <p className="nho">Mở bán ngày {NGAY_MO_BAN}. Hoàn tiền trong 7 ngày theo <a href="#hoan-tien">điều kiện</a>.</p>
           </div>
           <Ban3D />
+          </div>
         </section>
 
         <section className="rong mot-bai">
@@ -210,6 +214,7 @@ export default function KhoaHoc() {
         </section>
 
         <section id="dang-ky" className="gia">
+          <Soi cao={.55} />
           <div className="rong">
             <div>
               <h2>Học phí trả một lần</h2>

@@ -1,11 +1,28 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import BaoGia from './BaoGia.jsx'
+import Soi from '../chung/Soi.jsx'
 import { GIAI, HE_THONG, WEB } from './du-lieu.js'
 import { EMAIL, GIA_SOM, GIA_THUONG, NGAY_MO_BAN, SO_SUAT, ZALO } from '../khoa-hoc/cau-hinh.js'
 
 const A = '/trang-chu/', Z = `https://zalo.me/${ZALO}`, SDT = ZALO.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3')
 const Logo = () => <span className="logo">TrudieLab<i>.</i></span>
 const Ngoai = (p) => <a target="_blank" rel="noreferrer" {...p} />
+
+// Máy tính: video demo tự chạy không tiếng khi cuộn tới. Điện thoại hoặc máy tiết kiệm dữ liệu: bấm mới chạy.
+function VideoDemo({ h }) {
+  const v = useRef(null)
+  useEffect(() => {
+    if (!matchMedia('(min-width: 960px) and (hover: hover) and (prefers-reduced-motion: no-preference)').matches || navigator.connection?.saveData) return
+    const c = v.current; let tu = false // chỉ tự dừng nếu chính trang đã tự chạy
+    const o = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && c.paused && !c.dataset.dung) { c.muted = true; tu = true; c.play().catch(() => {}) }
+      else if (!e.isIntersecting && tu && !c.paused) { tu = false; c.pause() }
+    }, { threshold: .55 })
+    o.observe(c)
+    return () => o.disconnect()
+  }, [])
+  return <video ref={v} controls playsInline preload="none" poster={`${A}bia-${h.ma}.webp`} aria-label={`Video demo: ${h.ten}`}><source src={`${A}${h.ma}.mp4`} type="video/mp4" /></video>
+}
 
 function HeThong() {
   const [chon, setChon] = useState('nh'), h = HE_THONG.find((x) => x.ma === chon), khung = useRef(null)
@@ -18,9 +35,9 @@ function HeThong() {
         </li>))}
       </ul>
       <div ref={khung} className="ht">
-        <div className="khung"><video key={h.ma} controls playsInline preload="none" poster={`${A}bia-${h.ma}.webp`} aria-label={`Video demo: ${h.ten}`}><source src={`${A}${h.ma}.mp4`} type="video/mp4" /></video></div>
+        <div className="khung"><VideoDemo key={h.ma} h={h} /></div>
         <p className="nho">Video demo {h.giay} giây, dùng dữ liệu giả lập để giữ kín thông tin khách hàng.</p>
-        <dl className="ba">
+        <dl className="ba" key={h.ma}>
           <div><dt>Trước đó</dt><dd>{h.vande}</dd></div>
           <div><dt>Cách làm</dt><dd>{h.cach}</dd></div>
           <div><dt>Thay đổi</dt><dd>{h.kq}</dd></div>
@@ -45,10 +62,22 @@ function Website() {
   )
 }
 
+// Thanh đầu trang trong suốt khi còn ở trên nền tối
+function useQuaDau() {
+  const [qua, setQua] = useState(false)
+  useEffect(() => {
+    const f = () => setQua(scrollY > 24)
+    f(); addEventListener('scroll', f, { passive: true })
+    return () => removeEventListener('scroll', f)
+  }, [])
+  return qua
+}
+
 export default function TrangChu() {
+  const qua = useQuaDau()
   return (
     <>
-      <header className="dau">
+      <header className={'dau tren-toi' + (qua ? ' qua' : '')}>
         <div className="rong">
           <a href="#dau-trang" aria-label="TrudieLab, lên đầu trang"><Logo /></a>
           <nav aria-label="Trong trang">
@@ -62,19 +91,23 @@ export default function TrangChu() {
       </header>
 
       <main id="dau-trang">
-        <section className="rong mo-dau">
-          <h1>AI làm phần lặp lại. Bạn giữ quyền duyệt.</h1>
+        <section className="man-dau">
+          <Soi kieu="go" />
+          <div className="rong mo-dau">
           <div>
+            <h1><span>AI làm phần lặp lại.</span> <span>Bạn giữ quyền duyệt.</span></h1>
             <p className="lon">TrudieLab xây hệ thống AI, làm website và dạy dùng AI cho doanh nghiệp vừa và nhỏ.</p>
             <div className="hang">
-              <Ngoai className="nut chinh" href={Z}>Kể việc của bạn qua Zalo</Ngoai>
-              <a className="nut phu" href="#he-thong">Xem việc đã làm</a>
+              <Ngoai className="nut sang" href={Z}>Kể việc của bạn qua Zalo</Ngoai>
+              <a className="nut vien" href="#he-thong">Xem việc đã làm</a>
             </div>
           </div>
-        </section>
-        <section className="rong thu" aria-label="Báo giá chạy thử">
+          <div data-roi="" />
+          </div>
+          <div className="rong thu" role="region" aria-label="Báo giá chạy thử">
           <BaoGia />
           <p className="nho">Bạn thử đổi chiết khấu rồi bấm duyệt. Số liệu là giả lập, luồng này lấy từ hệ thống báo giá bên dưới.</p>
+          </div>
         </section>
 
         <section className="nen" id="he-thong">
@@ -92,6 +125,7 @@ export default function TrangChu() {
         </section>
 
         <section className="day" aria-labelledby="day-h">
+          <Soi cao={.62} />
           <div className="rong">
             <div>
               <h2 id="day-h">Khóa học: AI cho người đi làm</h2>
@@ -143,8 +177,9 @@ export default function TrangChu() {
         </section>
 
         <section className="lien-he" id="lien-he">
+          <Soi cao={.5} />
           <div className="rong">
-            <h2>Việc nào đang tốn thời gian của bạn nhất?</h2>
+            <h2>Việc nào đang tốn thời&nbsp;gian của bạn&nbsp;nhất?</h2>
             <p>Nhắn vài dòng là đủ: bạn làm ngành gì, việc đó đang làm thế nào, mỗi ngày mất bao lâu.</p>
             <dl>
               <div><dt>Zalo, điện thoại</dt><dd><Ngoai href={Z}>{SDT}</Ngoai></dd></div>

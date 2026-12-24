@@ -1,15 +1,27 @@
 /* Trang chủ, dùng tiếp màu và kiểu chữ của khoa-hoc.css */
-.mo-dau { display: grid; grid-template-columns: 7fr 5fr; gap: 24px 64px; align-items: end; padding-block: 52px 36px }
-.mo-dau h1 { font-size: clamp(36px, 5vw, 66px); line-height: 1.08 }
-.mo-dau .lon { margin-bottom: 22px }
-.thu { padding-bottom: 88px }
-.thu > .nho { margin-top: 16px }
+.man-dau { position: relative; overflow: hidden; margin-top: -69px; padding-top: 69px; background: radial-gradient(46% 52% at 78% 30%, #22366f, transparent), radial-gradient(50% 40% at 12% 100%, #14234d, transparent), var(--navy-sau); color: #cfd6e8 }
+.man-dau .rong { position: relative }
+.mo-dau { display: grid; grid-template-columns: 7.5fr 5fr; gap: 28px; align-items: stretch; padding-block: 72px 60px }
+.mo-dau h1 { font-size: clamp(38px, 4.8vw, 68px); line-height: 1.1; color: #fff }
+.mo-dau h1 span { display: block }
+.mo-dau .lon { margin: 26px 0 30px; max-width: 44ch; font-size: 20px }
+.thu { padding-bottom: 72px }
+.thu > .nho { margin-top: 18px; color: #aab4cd }
 
-.ban-lam { position: relative; display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 20px; padding: 32px; background: var(--navy); border-radius: 18px; color: #d9deea }
+.dau.tren-toi { transition: background-color .35s, border-color .35s }
+.dau.tren-toi:not(.qua) { background: transparent; border-color: transparent; backdrop-filter: none }
+.dau.tren-toi:not(.qua) :is(.logo, nav a, .vao) { color: #fff } .dau.tren-toi:not(.qua) .logo i { color: var(--vang) }
+.dau.tren-toi:not(.qua) .nut { background: transparent; border-color: rgb(255 255 255 / .45) }
+@media (prefers-reduced-motion: no-preference) {
+  .mo-dau h1 span, .mo-dau .lon, .mo-dau .hang { animation: len .9s var(--em) backwards }
+  .mo-dau h1 span + span { animation-delay: .14s } .mo-dau .lon { animation-delay: .3s } .mo-dau .hang { animation-delay: .42s }
+}
+
+.ban-lam { position: relative; display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 20px; padding: 32px; background: linear-gradient(#182858, #111e44); border-radius: 18px; color: #d9deea; box-shadow: 0 40px 80px -30px rgb(0 0 0 / .7) }
 .ban-lam::before { content: ''; position: absolute; inset: 9px; border: 1px solid rgb(197 160 89 / .55); border-radius: 12px; pointer-events: none }
 .cot { padding: 10px 12px; min-height: 352px }
 .ban-lam h3 { font-size: 17px; color: var(--trang) }
-.tin { margin-top: 16px; padding: 13px 16px; border-radius: 4px 14px 14px 14px; background: #22315c; color: #fff; font-size: 16px; line-height: 1.5; opacity: 0; transform: translateY(8px); transition: opacity .35s, transform .35s }
+.tin { margin-top: 16px; padding: 13px 16px; border-radius: 4px 14px 14px 14px; background: #2a3c72; color: #fff; font-size: 16px; line-height: 1.5; opacity: 0; transform: translateY(8px); transition: opacity .35s, transform .35s }
 .tin.gui { border-radius: 14px 4px 14px 14px; background: var(--vang-nhat); color: var(--navy); margin-left: 20px }
 .tin.gui:empty { padding: 0 }
 .tin.hien { opacity: 1; transform: none }
@@ -39,8 +51,10 @@
 .ck button[aria-pressed=true] { background: var(--navy); border-color: var(--navy); color: #fff }
 .ck button:disabled { cursor: default }
 .phieu-gia .nut { margin-top: 16px }
-.nut.duyet, .nut.sang { background: var(--vang); border-color: var(--vang); color: var(--navy) }
-.nut.duyet:not(:disabled):hover, .nut.sang:hover { background: #d8b774; border-color: #d8b774 }
+.nut.duyet { background: var(--vang); border-color: var(--vang); color: var(--navy) }
+.nut.duyet:not(:disabled) { animation: goi 2.4s ease-out 2 }
+@keyframes goi { 0% { box-shadow: 0 0 0 0 rgb(197 160 89 / .55) } 60%, 100% { box-shadow: 0 0 0 16px rgb(197 160 89 / 0) } }
+.nut.duyet:not(:disabled):hover { background: #d8b774; border-color: #d8b774 }
 .nut.duyet:disabled { background: var(--nen2); border-color: var(--nen2); color: var(--mo); opacity: 1 }
 
 .nen .chonbai { margin-top: 36px }
@@ -54,31 +68,42 @@
 .ba dt { font-weight: 600; color: var(--navy) }
 .ba dd { margin: 6px 0 0; font-size: 16px }
 
-.khoi { padding-block: 96px }
+.khoi { padding-block: 112px }
 .web { list-style: none; padding: 0; margin: 36px 0 32px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 36px 24px }
 .web li { grid-column: span 2 }
 .web li:nth-child(-n+2) { grid-column: span 3 }
 .web a { display: grid; gap: 2px; text-decoration: none; color: var(--chu); font-size: 16px }
 .anh-web { overflow: hidden; border-radius: 8px; margin-bottom: 10px; background: var(--nen2); outline: 1px solid rgb(12 24 56 / .1); outline-offset: -1px }
 .anh-web img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; object-position: top; transition: transform .5s cubic-bezier(.2, .7, .2, 1) }
-.web a:hover img { transform: scale(1.025) }
+.web a:hover img { transform: scale(1.05) }
+.anh-web { transition: box-shadow .4s var(--em), translate .4s var(--em) } .web a:hover .anh-web { translate: 0 -6px; box-shadow: var(--bong) }
 .web b { color: var(--navy); font-size: 18px; font-weight: 600 }
 .web a:hover b { text-decoration: underline; text-decoration-color: var(--vang); text-decoration-thickness: 2px }
 
-.day { background: var(--navy); color: #d9deea; padding-block: 72px }
+.day { position: relative; overflow: hidden; background: radial-gradient(60% 80% at 75% 50%, #1a2b5e, transparent), var(--navy-sau); color: #d9deea; padding-block: 104px }
+.day .rong, .lien-he .rong { position: relative }
 .day .rong { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center }
 .day h2, .lien-he h2 { color: #fff }
 .day p { margin-top: 16px } .day .hang { margin-top: 28px }
 .day img { width: 100%; background: var(--nen); border-radius: 12px }
 
 .cach-lam { padding-bottom: 0 }
-.cach-lam ol { list-style: none; counter-reset: b; padding: 0; margin-top: 32px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px }
-.cach-lam li { counter-increment: b; border-top: 2px solid var(--navy); padding-top: 16px }
+.cach-lam ol { list-style: none; counter-reset: b; padding: 0; margin-top: 48px; display: grid; grid-template-columns: repeat(4, 1fr) }
+.cach-lam li p { padding-right: 28px }
+.cach-lam li { position: relative; counter-increment: b; border-top: 2px solid var(--ke); padding-top: 24px }
+.cach-lam li::before { content: ''; position: absolute; top: -2px; left: 0; width: 100%; height: 2px; background: var(--vang); transform-origin: left }
+.cach-lam li::after { content: ''; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--vang); box-shadow: 0 0 0 5px var(--nen) }
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
+  .cach-lam ol { view-timeline: --buoc }
+  .cach-lam li::before { animation: keo linear both; animation-timeline: --buoc; animation-range: cover 12% cover 26% }
+  .cach-lam li:nth-child(2)::before { animation-range: cover 24% cover 36% } .cach-lam li:nth-child(3)::before { animation-range: cover 34% cover 46% } .cach-lam li:nth-child(4)::before { animation-range: cover 44% cover 56% }
+} }
+@keyframes keo { from { transform: scaleX(0) } }
 .cach-lam li b { color: var(--navy); font-size: 19px } .cach-lam li b::before { content: counter(b) '. '; color: #8a6a25 }
 .cach-lam p { margin-top: 6px }
 
 .khang { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: start }
-.khang > img { width: 100%; height: auto; border-radius: 12px }
+.khang > img { width: 100%; height: auto; border-radius: 14px; position: sticky; top: 100px }
 .khang p { margin-top: 14px; max-width: 64ch }
 .vai { color: #7a5c1c; font-weight: 600; margin-top: 4px !important }
 .khang h3 { margin: 34px 0 10px }
@@ -92,7 +117,8 @@
 
 .tu-lam { display: grid; grid-template-columns: 7fr 5fr; gap: 56px; align-items: center }
 .tu-lam p { margin: 14px 0 24px }
-.lien-he { background: var(--navy); color: #d9deea; padding-block: 88px }
+.lien-he { position: relative; overflow: hidden; background: radial-gradient(60% 90% at 80% 60%, #1a2b5e, transparent), var(--navy-sau); color: #d9deea; padding-block: 128px }
+.lien-he h2 { font-size: clamp(32px, 5vw, 64px); max-width: 22ch; line-height: 1.1 }
 .lien-he p { margin-top: 14px; max-width: 60ch; font-size: 19px }
 .lien-he dl { display: flex; flex-wrap: wrap; gap: 24px 72px; margin-top: 40px }
 .lien-he dl div { border: 0; padding: 0 } .lien-he dt { color: #b9c2d8; font-weight: 500 }
@@ -106,10 +132,11 @@ footer > a { padding: 8px 0 }
 }
 @media (max-width: 960px) {
   .mo-dau, .day .rong, .khang, .tu-lam { grid-template-columns: minmax(0, 1fr); gap: 28px }
-  .mo-dau { padding-block: 36px 28px }
-  .khang > img { max-width: 420px }
-  .khoi { padding-block: 64px } .cach-lam { padding-bottom: 0 } .thu { padding-bottom: 56px }
-  .cach-lam ol { grid-template-columns: 1fr 1fr }
+  .mo-dau { padding-block: 40px 0; gap: 0 } [data-roi] { height: 210px }
+  .khang > img { max-width: 420px; position: static }
+  .day, .lien-he { padding-block: 72px }
+  .khoi { padding-block: 72px } .cach-lam { padding-bottom: 0 } .thu { padding-bottom: 56px }
+  .cach-lam ol { grid-template-columns: 1fr 1fr; row-gap: 36px }
   .web li, .web li:nth-child(-n+2) { grid-column: span 3 }
 }
 @media (max-width: 560px) {
@@ -117,8 +144,8 @@ footer > a { padding: 8px 0 }
   .ban-lam { grid-template-columns: minmax(0, 1fr); padding: 22px 18px; gap: 14px; margin-inline: -8px } .chat { min-height: 280px }
   .phieu-gia { padding: 18px 16px } .phieu-gia .tong td { font-size: 21px } .ck button { min-width: 42px !important } .ck { display: flex; margin: 4px 0 0 } .ck button { min-height: 40px; min-width: 48px }
   .web li, .web li:nth-child(-n+2) { grid-column: 1 / -1 } .web { gap: 26px }
-  .cach-lam ol { grid-template-columns: 1fr; gap: 22px }
+  .cach-lam ol { grid-template-columns: 1fr; gap: 28px }
   .truc { grid-template-columns: 96px 1fr; gap: 18px; align-items: start } .truc img { width: 96px; height: 118px }
   .lien-he dd a { font-size: 21px }
 }
-@media (prefers-reduced-motion: reduce) { .viec li.dang i { animation: none } }
+@media (prefers-reduced-motion: reduce) { .viec li.dang i, .nut.duyet:not(:disabled) { animation: none } }

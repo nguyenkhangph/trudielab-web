@@ -32,7 +32,7 @@ export default function BaoGia() {
   const lai = () => { setCk(5); setB(tinh1() ? 4 : 0); setChay(true) }
 
   return (
-    <div className="ban-lam" ref={khung}>
+    <div className="ban-lam" data-toi="" ref={khung}>
       <div className="cot chat">
         <h3>Khách nhắn Zalo</h3>
         <p className={'tin' + (b >= 1 ? ' hien' : '')}>Báo giá giúp anh 15 tấm inox 304 dày 2mm khổ 1220 × 2440, cắt đôi, giao Bình Dương nhé.</p>

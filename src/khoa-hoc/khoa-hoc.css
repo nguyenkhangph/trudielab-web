@@ -1,6 +1,8 @@
 :root {
   --navy: #0c1838; --chu: #2b3550; --mo: #566079; --vang: #c5a059; --vang-nhat: #f4e7c9;
-  --nen: #f7f8fa; --nen2: #e6e8ee; --ke: #cfd4df; --trang: #fff;
+  --nen: #f8f9fc; --nen2: #eaedf5; --ke: #cfd5e2; --trang: #fff;
+  --navy-sau: #081128; --vang-sang: #e2c587; --em: cubic-bezier(.2, .8, .2, 1);
+  --bong: 0 1px 2px rgb(12 24 56 / .1), 0 28px 56px -28px rgb(12 24 56 / .42);
 }
 * { box-sizing: border-box; margin: 0 }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100% }
@@ -10,8 +12,8 @@ a { color: var(--navy); text-underline-offset: 3px }
 button, input, select { font: inherit; color: inherit }
 :focus-visible { outline: 3px solid var(--vang); outline-offset: 2px }
 h1, h2, h3, h4 { color: var(--navy); line-height: 1.2; text-wrap: balance }
-h1 { font-size: clamp(34px, 4.6vw, 58px); font-weight: 700; letter-spacing: -.025em; line-height: 1.12 }
-h2 { font-size: clamp(27px, 3.2vw, 40px); font-weight: 700; letter-spacing: -.02em }
+h1 { font-size: clamp(35px, 4.7vw, 62px); font-weight: 700; letter-spacing: -.03em; line-height: 1.1 }
+h2 { font-size: clamp(28px, 3.7vw, 48px); font-weight: 700; letter-spacing: -.02em }
 h3 { font-size: 22px; font-weight: 600 }
 h4 { font-size: 16px; font-weight: 600 }
 .rong { width: min(1200px, 100% - 40px); margin-inline: auto }
@@ -21,15 +23,19 @@ h4 { font-size: 16px; font-weight: 600 }
 .logo i { color: var(--vang); font-style: normal }
 .hang { display: flex; flex-wrap: wrap; gap: 12px }
 
-.nut { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 10px 22px; border: 1.5px solid var(--navy); border-radius: 8px; font-weight: 600; text-decoration: none; cursor: pointer; transition: background-color .15s, color .15s }
+.nut { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 10px 22px; border: 1.5px solid var(--navy); border-radius: 8px; font-weight: 600; text-decoration: none; cursor: pointer; transition: background-color .2s, color .2s, border-color .2s, transform .25s var(--em), box-shadow .25s var(--em) }
+.nut:not(:disabled):hover { transform: translateY(-2px) } .nut:not(:disabled):active { transform: scale(.98) }
+.nut.sang { background: var(--vang); border-color: var(--vang); color: var(--navy) }
+.nut.sang:hover { background: var(--vang-sang); border-color: var(--vang-sang); box-shadow: 0 10px 28px -10px rgb(226 197 135 / .6) }
+.nut.vien { border-color: rgb(255 255 255 / .4); color: #fff } .nut.vien:hover { border-color: #fff; background: rgb(255 255 255 / .08) }
 .nut.chinh { background: var(--navy); color: var(--trang) }
-.nut.chinh:hover { background: #1c2c5c }
+.nut.chinh:hover { background: #1c2c5c; box-shadow: 0 12px 26px -12px rgb(12 24 56 / .7) }
 .nut.phu { background: transparent; color: var(--navy) }
 .nut.phu:hover { background: var(--trang) }
 .nut.gon { min-height: 44px; padding: 6px 16px; font-size: 15.5px; white-space: nowrap }
 .nut:disabled { opacity: .6; cursor: wait }
 
-.dau { position: sticky; top: 0; z-index: 5; background: var(--nen); border-bottom: 1px solid var(--ke) }
+.dau { position: sticky; top: 0; z-index: 5; background: rgb(248 249 252 / .96); backdrop-filter: blur(14px); border-bottom: 1px solid var(--ke) }
 .dau .rong { display: flex; align-items: center; gap: 28px; height: 68px }
 .dau a { text-decoration: none }
 .dau nav { display: flex; gap: 26px; margin-left: auto; font-size: 16px; font-weight: 500 }
@@ -50,14 +56,14 @@ h4 { font-size: 16px; font-weight: 600 }
 .mot-bai p { margin-top: 16px }
 .mo .lon { margin: 22px 0 30px }
 .mo .nho { margin-top: 18px }
-.khung { background: var(--trang); border-radius: 12px; overflow: hidden; box-shadow: 0 1px 2px rgb(12 24 56 / .12), 0 18px 40px -18px rgb(12 24 56 / .35) }
+.khung { background: var(--trang); border-radius: 14px; overflow: hidden; box-shadow: var(--bong) }
 .khung video { width: 100%; aspect-ratio: 16/9; background: var(--nen2) }
 .khung img { width: 100%; height: auto }
 
-.nen { background: var(--nen2); padding-block: 80px }
+.nen { background: var(--nen2); padding-block: 104px }
 .dan { max-width: 62ch; margin-top: 12px }
 .nhom { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px }
-.nhom button { min-height: 46px; padding: 8px 18px; border: 1.5px solid transparent; border-radius: 8px; background: none; font-weight: 600; color: var(--chu); cursor: pointer }
+.nhom button { transition: background-color .25s, color .25s; min-height: 46px; padding: 8px 18px; border: 1.5px solid transparent; border-radius: 8px; background: none; font-weight: 600; color: var(--chu); cursor: pointer }
 .nhom button:hover { background: rgb(255 255 255 / .6) }
 .nhom [aria-pressed=true] { background: var(--navy); color: var(--trang) }
 .nhom [aria-pressed=true]:hover { background: var(--navy) }
@@ -67,7 +73,8 @@ h4 { font-size: 16px; font-weight: 600 }
 .ds > li { border-bottom: 1px solid var(--ke) }
 .ds > li > button { display: flex; justify-content: space-between; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 12px 12px 12px 16px; border: 0; background: none; text-align: left; font-weight: 500; line-height: 1.4; cursor: pointer }
 .ds > li > button:hover { background: rgb(255 255 255 / .5) }
-.ds .dang > button { background: var(--trang); color: var(--navy); font-weight: 600; box-shadow: inset 4px 0 var(--vang) }
+.ds > li > button { transition: background-color .25s, padding .3s var(--em) }
+.ds .dang > button { background: var(--trang); color: var(--navy); font-weight: 600; box-shadow: inset 4px 0 var(--vang); padding-left: 22px }
 .ds small { flex: none; font-size: 14.5px; font-weight: 400; color: var(--mo); font-variant-numeric: tabular-nums }
 .ds em { font-style: normal; font-weight: 600; color: var(--navy); background: var(--vang-nhat); padding: 3px 8px; border-radius: 5px; margin-right: 8px }
 .trong { display: none }
@@ -94,16 +101,18 @@ dd { margin: 2px 0 0 }
 .nguoi img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 10px }
 .nguoi p { max-width: 68ch; margin-top: 12px }
 
-.gia { background: var(--navy); color: #d9deea; padding-block: 88px }
+.gia { position: relative; overflow: hidden; background: radial-gradient(70% 90% at 78% 40%, #1a2b5e, transparent), var(--navy-sau); color: #d9deea; padding-block: 112px }
+.gia .rong { position: relative }
 .gia .rong { display: grid; grid-template-columns: 1fr minmax(0, 480px); gap: 72px; align-items: center }
 .gia h2 { color: var(--trang) }
 .so { font-size: clamp(46px, 6vw, 76px); font-weight: 700; line-height: 1.1; letter-spacing: -.03em; color: var(--vang); margin-top: 18px; font-variant-numeric: tabular-nums }
 .gia ul { list-style: none; padding: 0; margin-top: 26px }
 .gia li { padding: 11px 0; border-top: 1px solid rgb(255 255 255 / .16) }
-.form { background: var(--trang); color: var(--chu); border-radius: 12px; padding: 32px; display: grid; gap: 16px }
+.form { background: var(--trang); color: var(--chu); border-radius: 14px; padding: 32px; display: grid; gap: 16px }
 .form label { display: grid; gap: 6px; font-weight: 500; font-size: 16px; color: var(--navy) }
 .form input, .form select { width: 100%; height: 50px; padding: 0 14px; border: 1.5px solid #8a93a8; border-radius: 8px; background: var(--trang); font-size: 17px; font-weight: 400 }
-.form input:focus, .form select:focus { border-color: var(--navy) }
+.form :is(input, select) { transition: border-color .2s, box-shadow .2s }
+.form input:focus, .form select:focus { border-color: var(--navy); box-shadow: 0 0 0 4px rgb(197 160 89 / .28); outline: 0 }
 .form small { font-weight: 400; font-size: 14.5px; color: var(--mo) }
 .form pre { white-space: pre-wrap; font: inherit; font-size: 15.5px; background: var(--nen); padding: 14px 16px; border-radius: 8px }
 .loi { background: #fdecea; color: #8f1d14; padding: 12px 14px; border-radius: 8px; font-size: 16px }
@@ -116,6 +125,36 @@ summary::-webkit-details-marker { display: none }
 summary::after { content: ''; flex: none; width: 9px; height: 9px; margin: 6px 6px 0 0; border: solid var(--navy); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .15s }
 [open] > summary::after { transform: translateY(5px) rotate(225deg) }
 details p { padding: 0 40px 22px 0; max-width: 70ch }
+summary { transition: padding .3s var(--em) } summary:hover { padding-left: 8px }
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords }
+  details::details-content { height: 0; overflow: clip; transition: height .35s var(--em), content-visibility .35s allow-discrete }
+  details[open]::details-content { height: auto }
+}
+
+/* Nền sợi tơ */
+.soi { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+.mo-khoa { position: relative; overflow: hidden; background: linear-gradient(#fff, var(--nen)) }
+.mo-khoa .rong { position: relative }
+.mo-khoa .soi { opacity: .55 }
+:is(.mo-khoa, .gia, .day, .lien-he) > .soi { mask-image: linear-gradient(90deg, transparent 12%, rgb(0 0 0 / .35) 40%, #000 62%) }
+@media (max-width: 960px) { :is(.mo-khoa, .gia, .day, .lien-he) > .soi { opacity: .45 } }
+.mo-khoa h1 { font-size: clamp(35px, 4.3vw, 56px) }
+
+/* Chuyển động */
+@keyframes len { from { opacity: 0; transform: translateY(22px) } }
+@keyframes doi { from { opacity: 0; transform: translateY(8px) } }
+@keyframes phong { from { transform: translateY(56px) scale(.94) } }
+@view-transition { navigation: auto }
+@media (prefers-reduced-motion: no-preference) {
+  .mo-khoa .mo > div:first-child > * { animation: len .8s var(--em) backwards }
+  .mo-khoa .mo > div:first-child > :nth-child(2) { animation-delay: .1s } .mo-khoa .mo > div:first-child > :nth-child(3) { animation-delay: .2s } .mo-khoa .mo > div:first-child > :nth-child(4) { animation-delay: .3s }
+  .ngoai > .chitiet, .ba, .trong > .chitiet { animation: doi .4s var(--em) }
+  @supports (animation-timeline: view()) {
+    .mot-bai .khung, .anh .phieu, .anh .excel, .day img, .tu-lam .khung { animation: phong linear both; animation-timeline: view(); animation-range: entry 0% cover 34% }
+    .anh .excel { animation-range: entry 0% cover 46% }
+  }
+}
 
 footer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 32px; padding-block: 32px 40px; border-top: 1px solid var(--ke) }
 footer .nho { margin-left: auto }
@@ -125,7 +164,7 @@ footer .nho { margin-left: auto }
   .mo { padding-block: 40px 40px }
   .mot-bai { padding-block: 16px 56px }
   .ban3d { margin: 0 -12px } .nhan-to { margin: 8px 12px 0 }
-  .nen, .gia { padding-block: 56px }
+  .nen, .gia { padding-block: 64px }
   .bomau, .hoi { padding-block: 64px }
   .hoi { gap: 20px }
   .dau nav { display: none }
@@ -147,4 +186,6 @@ footer .nho { margin-left: auto }
   .form { padding: 22px 18px }
   .anh .phieu { width: 72% } .anh .excel { width: 88% }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important } }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none } * { transition: none !important; scroll-behavior: auto !important } }
+
+@media (max-width: 360px) { .dau .rong { gap: 10px } .dau .logo { font-size: 21px } .dau .gon { padding: 6px 11px } .dau .gon::after { font-size: 14.5px } }
