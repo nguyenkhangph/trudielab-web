@@ -196,7 +196,7 @@ footer .nho { margin-left: auto }
 
 @media (max-width: 960px) {
   .mo, .bomau, .gia .rong, .hoi { grid-template-columns: minmax(0, 1fr); gap: 36px }
-  .mo { padding-block: 40px 40px }
+  .mo { padding-block: 24px 40px }
   .xem-thu { padding-block: 8px 56px }
   .ban3d { margin: 0 -12px } .nhan-to { margin: 8px 12px 0 }
   .nen, .gia { padding-block: 64px }

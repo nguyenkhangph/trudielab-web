@@ -27,8 +27,9 @@ function XemThu() {
     const phat = (e) => {
       const m = e.detail, c = v.current, nguon = `${TEP}xem-thu-${m}.mp4`
       if (!c.src.endsWith(nguon)) c.src = nguon
+      else if (c.error) c.load() // lần trước rớt mạng
       setMa(m); setChay(true)
-      c.play().catch(() => setChay(false))
+      c.play().catch(() => { if (c.paused || c.error) setChay(false) }) // đổi bài nhanh thì lượt cũ bị hủy, video mới vẫn chạy
       const o = khung.current.getBoundingClientRect()
       if (o.top < 80 || o.bottom > innerHeight) khung.current.scrollIntoView({ block: o.height < innerHeight - 100 ? 'center' : 'start' })
     }
@@ -176,6 +177,15 @@ const HOI = [
 export default function KhoaHoc() {
   const [mo, setMo] = useState(null), [ban, setBan] = useState({}) // mo null: đang hỏi máy chủ
   useEffect(() => { goi('san-sang').then((x) => { setMo(!!x.dangKy); setBan(x) }).catch(() => setMo(false)) }, [])
+  useEffect(() => {
+    // Trang dựng xong sau khi trình duyệt tìm neo, nên tự cuộn tới #xem-thu, #dang-ky...
+    const cuon = () => location.hash.length > 1 && document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
+    cuon(); document.fonts?.ready.then(() => { if (scrollY > 0) cuon() })
+    // Mỗi lúc chỉ một video kêu
+    const mot = (e) => document.querySelectorAll('video').forEach((v) => v !== e.target && v.pause())
+    document.addEventListener('play', mot, true)
+    return () => document.removeEventListener('play', mot, true)
+  }, [])
   const gia = ban.gia ? tien(ban.gia) : GIA_SOM, hetSuat = ban.suatCon === 0, sapHet = ban.suatCon > 0 && ban.suatCon <= SO_SUAT * .8
   return (
     <>
