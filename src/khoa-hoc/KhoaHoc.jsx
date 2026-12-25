@@ -1,23 +1,56 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import BAI from './bai.json'
 import { GIA_SOM, GIA_THUONG, GIAM, SO_SUAT, EMAIL, LINK_ZALO, NHOM, SDT } from './cau-hinh.js'
 import { goi, tien, TRANG } from '../chung/goi.js'
 import Ban3D from './Ban3D.jsx'
+import { XEM_THU, xemThu } from './xem-thu.js'
 import Soi from '../chung/Soi.jsx'
 import HoTro from '../chung/HoTro.jsx'
 import { BieuMau } from '../chung/DangNhap.jsx'
 
 const TEP = import.meta.env.BASE_URL + 'khoa-hoc/'
 const phut = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
-const XEM_THU = ['N1', 'S1']
 
 const Logo = () => <span className="logo">TrudieLab<i>.</i></span>
 
-function Video({ ma, nhan }) {
+const Phat = () => <svg className="phat" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z" /></svg>
+
+// Tấm bìa bấm được cả tấm, nút phát to ở giữa
+const NutPhat = ({ chu, onClick }) => <button type="button" className="nut-phat" onClick={onClick}><span><Phat />{chu}</span></button>
+
+// Khung xem miễn phí: một video, hai thẻ bài để đổi
+function XemThu() {
+  const [ma, setMa] = useState('S1'), [chay, setChay] = useState(false), v = useRef(null), khung = useRef(null)
+  const bai = BAI.find((b) => b.ma === ma)
+  useEffect(() => {
+    // Gọi play ngay trong lượt bấm, để iPhone cho phát có tiếng
+    const phat = (e) => {
+      const m = e.detail, c = v.current, nguon = `${TEP}xem-thu-${m}.mp4`
+      if (!c.src.endsWith(nguon)) c.src = nguon
+      setMa(m); setChay(true)
+      c.play().catch(() => setChay(false))
+      const o = khung.current.getBoundingClientRect()
+      if (o.top < 80 || o.bottom > innerHeight) khung.current.scrollIntoView({ block: o.height < innerHeight - 100 ? 'center' : 'start' })
+    }
+    window.addEventListener('xem-thu', phat)
+    return () => window.removeEventListener('xem-thu', phat)
+  }, [])
   return (
-    <video key={ma} controls playsInline preload="none" poster={`${TEP}bia-${ma}.webp`} aria-label={nhan}>
-      <source src={`${TEP}xem-thu-${ma}.mp4`} type="video/mp4" />
-    </video>
+    <section id="xem-thu" className="rong xem-thu">
+      <h2>Xem miễn phí 2 bài, không cần đăng&nbsp;ký</h2>
+      <p className="dan">Bấm là xem ngay, trọn bài từ đầu tới cuối.</p>
+      <div className="khung" ref={khung}>
+        <video ref={v} controls={chay} playsInline preload="none" src={`${TEP}xem-thu-S1.mp4`} poster={`${TEP}bia-${ma}.webp`} aria-label={`Bài học miễn phí: ${bai.ten}`} />
+        {!chay && <NutPhat chu="Xem miễn phí" onClick={() => xemThu(ma)} />}
+      </div>
+      <div className="hai-bai">
+        {XEM_THU.map((m) => { const b = BAI.find((x) => x.ma === m); return (
+          <button type="button" key={m} aria-pressed={m === ma} onClick={() => xemThu(m)}>
+            <Phat /><span><b>{b.ten}</b><small>{phut(b.giay)}. {b.kq}</small></span>
+          </button>
+        ) })}
+      </div>
+    </section>
   )
 }
 
@@ -27,13 +60,15 @@ function ChiTiet({ bai }) {
   return (
     <div className="chitiet">
       <div className="khung">
-        {phat ? <Video ma={bai.ma} nhan={`Video bài ${bai.ten}`} /> : (
+        {phat ? <video controls autoPlay playsInline poster={`${TEP}bia-${bai.ma}.webp`} src={`${TEP}xem-thu-${bai.ma}.mp4`} aria-label={`Video bài ${bai.ten}`} /> : <>
           <img src={`${TEP}kq/${bai.ma}.webp`} alt={`Kết quả của bài: ${bai.kq}`} loading="lazy" width="1200" height="591" />
-        )}
+          {thu && <NutPhat chu="Xem miễn phí" onClick={() => setPhat(true)} />}
+        </>}
       </div>
       <div className="dong-kq">
         <p><b>Kết quả:</b> {bai.kq}</p>
-        {thu && <button className="nut phu" onClick={() => setPhat(!phat)}>{phat ? 'Xem ảnh kết quả' : 'Xem cả bài, miễn phí'}</button>}
+        {thu ? phat && <button className="nut phu" onClick={() => setPhat(false)}>Xem ảnh kết quả</button>
+          : <button className="nut phu" onClick={() => xemThu()}><Phat />Xem thử bài miễn phí</button>}
       </div>
       <div className="hai-doan">
         <div>
@@ -74,7 +109,7 @@ function ChonBai() {
             <li key={b.ma} className={b.ma === ma ? 'dang' : ''}>
               <button aria-expanded={b.ma === ma} onClick={() => setMa(b.ma)}>
                 <span>{b.ten}</span>
-                <small>{XEM_THU.includes(b.ma) && <em>Xem thử</em>}{phut(b.giay)}</small>
+                <small>{XEM_THU.includes(b.ma) && <em>Miễn phí</em>}{phut(b.giay)}</small>
               </button>
               {b.ma === ma && <div className="trong"><ChiTiet bai={b} /></div>}
             </li>
@@ -148,6 +183,7 @@ export default function KhoaHoc() {
         <div className="rong">
           <a href="/" aria-label="Về trang chủ TrudieLab"><Logo /></a>
           <nav aria-label="Trong trang">
+            <a href="#xem-thu">Xem miễn phí</a>
             <a href="#bai-hoc">30 bài học</a>
             <a href="#bo-mau">Bộ mẫu</a>
             <a href="#hoi-dap">Hỏi đáp</a>
@@ -165,9 +201,10 @@ export default function KhoaHoc() {
             <h1>Học dùng AI bằng chính việc đang làm</h1>
             <p className="lon">30 video ngắn bằng tiếng Việt, mỗi bài 4 đến 5 phút và làm xong một việc: gửi báo giá, trả lời khách, viết công văn, đối chiếu công nợ, tính giá bán. Không cần rành công nghệ, chỉ gõ tiếng Việt như nhắn tin.</p>
             <div className="hang">
-              <a className="nut chinh" href="#dang-ky">Đăng ký {gia}</a>
-              <a className="nut phu" href="#bai-hoc">Xem 30 bài học</a>
+              <button type="button" className="nut sang to" onClick={() => xemThu()}><Phat />Xem miễn phí</button>
+              <a className="nut chinh to" href="#dang-ky">Đăng ký {gia}</a>
             </div>
+            <p className="duoi-nut">Xem ngay, không cần tạo tài khoản. <a href="#bai-hoc">Xem danh sách 30 bài</a></p>
             {!hetSuat && <p className="gia-dau"><s aria-label={`Giá thường ${GIA_THUONG}`}>{GIA_THUONG}</s><b>{gia}</b><em>Giảm {GIAM}</em></p>}
             <p className="suat"><b>{hetSuat ? `Học phí ${GIA_THUONG}, trả một lần.` : sapHet ? `Giá giảm chỉ còn ${ban.suatCon} suất.` : `Giá giảm cho ${SO_SUAT} người đầu tiên.`}</b> Chuyển khoản xong vào học ngay. Hoàn tiền trong 7 ngày theo <a href="#hoan-tien">điều kiện</a>.</p>
           </div>
@@ -175,14 +212,7 @@ export default function KhoaHoc() {
           </div>
         </section>
 
-        <section className="rong mot-bai">
-          <div>
-            <h2>Xem trọn một bài trước khi mua</h2>
-            <p>Bài Email báo giá trong 2 phút, dài 4 phút 44 giây. Từ vài dòng ghi chú tới một email có bảng giá, quay thẳng trên màn hình.</p>
-            <p className="nho">Bài Bắt đầu với Claude an toàn cũng xem được miễn phí, trong danh sách bên dưới.</p>
-          </div>
-          <div className="khung"><Video ma="S1" nhan="Bài học miễn phí: Email báo giá trong 2 phút" /></div>
-        </section>
+        <XemThu />
 
         <section id="bai-hoc" className="nen">
           <div className="rong">
