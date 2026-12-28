@@ -1,0 +1,11 @@
+/* Dùng tiếp khoa-hoc.css và khoa-video.css */
+.mo-ke-toan .mo { grid-template-columns: 5fr 7fr; gap: 56px; padding-block: 56px 72px }
+.mo-ke-toan .phim { width: 100%; aspect-ratio: 16/9; border-radius: 14px; background: var(--nen2); box-shadow: var(--bong) }
+.cap-bai { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 56px; margin-top: 40px }
+.cap-bai > div > p { margin: 4px 0 14px }
+@media (max-width: 960px) {
+  .trang-ke-toan .dau .gon { margin-left: auto }
+  .mo-ke-toan .mo { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 32px 48px }
+  .cap-bai { grid-template-columns: minmax(0, 1fr); gap: 36px }
+}
+@media (max-width: 560px) { .trang-ke-toan .dau .gon::after { content: 'Báo khi mở' } }

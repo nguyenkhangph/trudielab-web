@@ -231,3 +231,30 @@ footer .nho { margin-left: auto }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none } * { transition: none !important; scroll-behavior: auto !important } }
 
 @media (max-width: 360px) { .dau .rong { gap: 10px } .dau .logo { font-size: 21px } .dau .gon { padding: 6px 11px } .dau .gon::after { font-size: 14.5px } }
+
+/* Thanh chọn khóa ở các trang bán, menu Khóa học ở trang chủ */
+.thanh-khoa { background: var(--trang); border-bottom: 1px solid var(--ke) }
+.thanh-khoa .rong { display: flex; gap: 32px; overflow-x: auto; scrollbar-width: none }
+.thanh-khoa a { flex: none; display: flex; align-items: center; gap: 8px; min-height: 54px; border-bottom: 3px solid transparent; font-size: 17px; font-weight: 600; color: var(--mo); text-decoration: none; white-space: nowrap }
+.thanh-khoa a:hover { color: var(--navy); border-color: var(--ke) }
+.thanh-khoa a[aria-current] { color: var(--navy); border-color: var(--vang) }
+.thanh-khoa a:focus-visible { outline-offset: -3px }
+:is(.thanh-khoa, .menu-khoa, .chon-khoa, .ba-khoa) a small { padding: 2px 8px; border-radius: 5px; background: var(--vang-nhat); color: var(--navy); font-size: 14.5px; font-weight: 600; opacity: 1; white-space: nowrap }
+.thanh-khoa .ngan { display: none }
+.menu-khoa { position: relative; border: 0; font-size: 17px; font-weight: 600 }
+.menu-khoa summary { white-space: nowrap; padding: 0; font-weight: 600; font-size: 17px; justify-content: flex-start; display: flex; align-items: center; gap: 8px; min-height: 48px; color: var(--navy); cursor: pointer; list-style: none }
+.menu-khoa summary::-webkit-details-marker { display: none }
+.menu-khoa summary::after { content: ''; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg) }
+.menu-khoa[open] summary::after { transform: translateY(2px) rotate(225deg) }
+.menu-khoa > div { position: absolute; right: 0; top: 100%; width: max-content; padding: 8px; background: var(--trang); border: 1px solid var(--ke); border-radius: 12px; box-shadow: var(--bong) }
+.menu-khoa > div a { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 16px; border-radius: 8px; color: var(--navy) }
+.menu-khoa > div a:hover { background: var(--nen2) }
+.menu-khoa .rieng { margin-top: 6px; border-top: 1px solid var(--nen2); border-radius: 0 0 8px 8px }
+@media (max-width: 960px) { .menu-khoa { margin-left: auto } }
+@media (max-width: 560px) {
+  .thanh-khoa .rong { gap: 12px; justify-content: space-between } .thanh-khoa a { font-size: 15.5px; min-height: 50px; gap: 5px } .thanh-khoa .dai { display: none } .thanh-khoa .ngan { display: inline } .thanh-khoa small { font-size: 14px; padding: 2px 6px }
+  .menu-khoa > div { position: fixed; top: 66px; left: 12px; right: 12px; width: auto }
+  .menu-khoa summary { font-size: 16px; gap: 6px } .dau .rong:has(.menu-khoa) { gap: 12px }
+}
+@media (max-width: 380px) { .thanh-khoa small { display: none } .menu-khoa summary { font-size: 15.5px } .dau .rong:has(.menu-khoa) { gap: 8px } .dau .rong:has(.menu-khoa) .gon { padding-inline: 10px } }
+@media (max-width: 340px) { .menu-khoa summary::after { display: none } .dau .rong:has(.menu-khoa) .logo { font-size: 20px } }

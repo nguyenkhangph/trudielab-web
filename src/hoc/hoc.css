@@ -91,3 +91,4 @@ aside li button { transition: background-color .2s } aside li i { transition: ba
 .ma-giam { margin-top: 20px } .ma-giam label { display: block; font-weight: 600; color: var(--navy); margin-bottom: 6px }
 .ma-giam > div { display: flex; gap: 10px } .ma-giam input { flex: 1; min-width: 0; max-width: 260px; min-height: 48px; padding: 8px 14px; border: 1.5px solid var(--ke); border-radius: 8px; background: var(--trang); color: var(--navy); font: inherit; text-transform: uppercase }
 .ma-giam .loi { margin-top: 8px } .giam-roi { margin-top: 18px; font-weight: 600; color: var(--navy) }
+.chon-khoa a { display: inline-flex; align-items: center; min-height: 46px; padding: 8px 18px; border: 1.5px dashed var(--ke); border-radius: 8px; font-weight: 600; text-decoration: none } .chon-khoa a:hover { border-color: var(--navy) }

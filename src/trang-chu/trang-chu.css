@@ -10,7 +10,7 @@
 
 .dau.tren-toi { transition: background-color .35s, border-color .35s }
 .dau.tren-toi:not(.qua) { background: transparent; border-color: transparent; backdrop-filter: none }
-.dau.tren-toi:not(.qua) :is(.logo, nav a, .vao) { color: #fff } .dau.tren-toi:not(.qua) .logo i { color: var(--vang) }
+.dau.tren-toi:not(.qua) :is(.logo, nav a, .vao, .menu-khoa summary) { color: #fff } .dau.tren-toi:not(.qua) .logo i { color: var(--vang) }
 .dau.tren-toi:not(.qua) .nut { background: transparent; border-color: rgb(255 255 255 / .45) }
 @media (prefers-reduced-motion: no-preference) {
   .mo-dau h1 span, .mo-dau .lon, .mo-dau .hang { animation: len .9s var(--em) backwards }
@@ -82,10 +82,16 @@
 
 .day { position: relative; overflow: hidden; background: radial-gradient(60% 80% at 75% 50%, #1a2b5e, transparent), var(--navy-sau); color: #d9deea; padding-block: 104px }
 .day .rong, .lien-he .rong { position: relative }
-.day .rong { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center }
 .day h2, .lien-he h2 { color: #fff }
 .day p { margin-top: 16px } .day .hang { margin-top: 28px }
-.day img { width: 100%; background: var(--nen); border-radius: 12px }
+.ba-khoa { list-style: none; padding: 0; margin-top: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px }
+.ba-khoa a { display: flex; flex-direction: column; height: 100%; color: #d9deea; text-decoration: none }
+.ba-khoa img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: 12px; transition: transform .35s var(--em) }
+.ba-khoa a:hover img { transform: translateY(-4px) }
+.ba-khoa h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 22px; color: #fff; font-size: 23px }
+.ba-khoa p { margin-top: 10px } .ba-khoa .gia-khoa { margin-top: auto; padding-top: 16px }
+.gia-khoa b { color: #fff; font-size: 24px } .gia-khoa s { margin-left: 8px; color: #aab4cd }
+.ba-khoa .xem { margin-top: 12px; color: var(--vang-sang); font-weight: 600; text-decoration: underline; text-underline-offset: 4px }
 
 .cach-lam { padding-bottom: 0 }
 .cach-lam ol { list-style: none; counter-reset: b; padding: 0; margin-top: 48px; display: grid; grid-template-columns: repeat(4, 1fr) }
@@ -131,7 +137,7 @@ footer > a { padding: 8px 0 }
   .ba { grid-template-columns: 1fr; gap: 16px }
 }
 @media (max-width: 960px) {
-  .mo-dau, .day .rong, .khang { grid-template-columns: minmax(0, 1fr); gap: 28px }
+  .mo-dau, .ba-khoa, .khang { grid-template-columns: minmax(0, 1fr); gap: 28px }
   .mo-dau { padding-block: 40px 0; gap: 0 } [data-roi] { height: 210px }
   .khang > img { max-width: 420px; position: static }
   .day, .lien-he { padding-block: 72px }
@@ -149,6 +155,4 @@ footer > a { padding: 8px 0 }
   .lien-he dd a { font-size: 21px }
 }
 @media (prefers-reduced-motion: reduce) { .viec li.dang i, .nut.duyet:not(:disabled) { animation: none } }
-
-.khoa-moi { margin-top: 28px; padding-top: 20px; border-top: 1px solid rgb(255 255 255 / .2) }
-.khoa-moi a { color: var(--vang-sang) }
+@media (max-width: 960px) { .ba-khoa { gap: 48px } }

@@ -4,6 +4,7 @@ import { GIA_SOM, GIA_THUONG, GIAM, SO_SUAT, EMAIL, LINK_ZALO, NHOM, SDT } from 
 import { goi, tien, TRANG } from '../chung/goi.js'
 import Ban3D from './Ban3D.jsx'
 import { XEM_THU, xemThu } from './xem-thu.js'
+import ThanhKhoa from '../chung/ThanhKhoa.jsx'
 import Soi from '../chung/Soi.jsx'
 import HoTro from '../chung/HoTro.jsx'
 import { BieuMau } from '../chung/DangNhap.jsx'
@@ -202,6 +203,7 @@ export default function KhoaHoc() {
           <a className="nut chinh gon" href="#dang-ky">Đăng ký {gia}</a>
         </div>
       </header>
+      <ThanhKhoa dang={1} />
 
       <main>
         <section className="mo-khoa">
@@ -293,7 +295,7 @@ export default function KhoaHoc() {
         <Logo />
         <p><a href={LINK_ZALO} target="_blank" rel="noreferrer">Zalo {SDT}</a></p>
         <p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
-        <p><a href="/khoa-video/">Khóa Làm video AI</a></p>
+        <p><a href="/khoa-video/">Khóa Làm video AI</a></p><p><a href="/khoa-ke-toan/">Khóa AI cho kế toán</a></p>
         <p><a href="/chinh-sach/">Điều khoản và bảo mật</a></p>
         <p className="nho">Khóa học độc lập, không liên kết với Anthropic. Claude là thương hiệu của Anthropic.</p>
       </footer>

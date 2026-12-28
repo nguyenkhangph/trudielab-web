@@ -234,7 +234,7 @@ export default function Hoc() {
   const [chua, setChua] = useState(false) // phần tài khoản chưa mở
   const [chonK, setChonK] = useState(khoaTuDiaChi)
   useEffect(() => { const f = () => { const x = khoaTuDiaChi(); if (x) setChonK(x) }; window.addEventListener('hashchange', f); return () => window.removeEventListener('hashchange', f) }, [])
-  const k = chonK || (t?.daMua2 && !t.daMua ? 2 : 1), K = KHOA[k], daCo = !!t?.[K.da], coMot = !!(t?.daMua || t?.daMua2)
+  const k = chonK || (t?.daMua2 && !t.daMua ? 2 : 1), K = KHOA[k], daCo = !!t?.[K.da]
   const doiKhoa = (x) => { window.history.replaceState(null, '', window.location.pathname + (x === 2 ? '?khoa=video' : '')); setChonK(x); window.scrollTo(0, 0) }
   const taiLai = useCallback(async () => {
     try {
@@ -250,7 +250,7 @@ export default function Hoc() {
         <a href={K.trang} aria-label="Về trang giới thiệu khóa học"><span className="logo">TrudieLab<i>.</i></span></a>
         {t?.nguoi && <div className="ai"><span>{t.nguoi.ten}</span>{t.quanLy && <a href="/quan-ly/">Quản lý</a>}<button className="chu-nut" onClick={ra}>Đăng xuất</button></div>}
       </div></header>
-      {coMot && !t.biKhoa && <div className="rong chon-khoa" role="group" aria-label="Chọn khóa học">{[1, 2].map((x) => <button key={x} type="button" aria-pressed={x === k} onClick={() => doiKhoa(x)}>{KHOA[x].ten}{!t[KHOA[x].da] && <small>Chưa mua</small>}</button>)}</div>}
+      {t?.nguoi && !t.biKhoa && <div className="rong chon-khoa" role="group" aria-label="Chọn khóa học">{[1, 2].map((x) => <button key={x} type="button" aria-pressed={x === k} onClick={() => doiKhoa(x)}>{KHOA[x].ten}{!t[KHOA[x].da] && <small>Chưa mua</small>}</button>)}<a href="/khoa-ke-toan/">AI cho kế toán<small>Sắp mở</small></a></div>}
       {!daCo && <div className="nen-soi"><Soi sang cao={.55} /></div>}
       {chua ? <main className="cua"><div className="form"><h3>Phần học đang tạm nghỉ</h3><p>Anh chị quay lại sau ít phút, hoặc <Zalo>nhắn Zalo {SDT}</Zalo>.</p><a className="nut chinh" href={K.trang + '#dang-ky'}>Tới trang đăng ký</a></div></main>
         : loi ? <main className="cua"><div className="form"><h3>Chưa mở được trang</h3><p>{loi}</p><button className="nut chinh" onClick={taiLai}>Thử lại</button></div></main>
