@@ -1,5 +1,15 @@
 [
  {
+  "so": 0,
+  "ten": "Chuẩn bị Claude cho việc kế toán",
+  "giay": 113,
+  "cb": [
+   "Bật chạy code để Claude cộng bằng máy, không nhẩm",
+   "Tắt việc dùng cuộc trò chuyện để huấn luyện AI",
+   "Câu mở đầu dùng cho mọi bài"
+  ]
+ },
+ {
   "so": 1,
   "ten": "Soát trước khi gửi sếp",
   "giay": 123,
@@ -12,21 +22,21 @@
  {
   "so": 2,
   "ten": "Chuẩn bị file, che dữ liệu",
-  "giay": 128,
+  "giay": 139,
   "cb": [
    "Che tên công ty, đối tác, mã số thuế bằng bảng mã riêng",
-   "Dán lại dạng giá trị để không lần ngược được",
+   "Dán lại dạng giá trị, dọn dòng tiêu đề thừa",
    "Đếm hóa đơn, cộng tiền trước khi đối chiếu"
   ]
  },
  {
   "so": 3,
   "ten": "Ghép hóa đơn giữa hai bảng kê",
-  "giay": 130,
+  "giay": 138,
   "cb": [
    "Ghép theo mã nhà cung cấp, ký hiệu và số hóa đơn",
    "Chia bốn nhóm, từ gần 100 hóa đơn còn 15 cái phải xem",
-   "Dòng kiểm tổng để không sót hóa đơn nào"
+   "Ký hiệu viết liền hay tách cột cũng ghép được, có dòng kiểm tổng"
   ]
  },
  {
@@ -52,7 +62,7 @@
  {
   "so": 6,
   "ten": "Khớp với sổ cái và tờ khai thuế",
-  "giay": 126,
+  "giay": 129,
   "cb": [
    "So một lần ba nguồn: báo cáo, sổ cái, tờ khai",
    "Lần ra khoản chi phí ghi sau khi lập báo cáo",

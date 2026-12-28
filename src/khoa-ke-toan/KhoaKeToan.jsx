@@ -11,8 +11,10 @@ const phut = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 const Logo = () => <span className="logo">TrudieLab<i>.</i></span>
 const Phat = () => <svg className="phat" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z" /></svg>
 const Zalo = ({ children, className }) => <a className={className} href={LINK_ZALO} target="_blank" rel="noreferrer">{children}</a>
+const BAI_1 = BAI.find((b) => b.so === 1)
 const NHOM = [
-  { ten: 'Đối chiếu bảng kê thuế', cho: 'Bảng của công ty với bảng tải từ trang thuế.', bai: [2, 3, 4] },
+  { ten: 'Chuẩn bị', cho: 'Chỉnh Claude một lần, che dữ liệu công ty.', bai: [0, 2] },
+  { ten: 'Đối chiếu bảng kê thuế', cho: 'Bảng của công ty với bảng tải từ trang thuế.', bai: [3, 4] },
   { ten: 'Soát báo cáo tài chính', cho: 'Báo cáo, sổ cái, tờ khai, số năm trước.', bai: [1, 5, 6, 7, 8] },
   { ten: 'Gửi sếp', cho: 'Kiểm lại lời AI, viết giải trình, có danh sách tự soát.', bai: [9, 10] },
 ]
@@ -34,9 +36,9 @@ function XemThu() {
   return (
     <section id="xem-thu" className="rong xem-thu">
       <h2>Xem miễn phí bài&nbsp;1</h2>
-      <p className="dan">Trọn bài, dài {phut(BAI[0].giay)}, không cần đăng ký.</p>
+      <p className="dan">Trọn bài, dài {phut(BAI_1.giay)}, không cần đăng ký.</p>
       <div className="khung">
-        <video ref={v} controls={chay} playsInline preload="none" src={`${TEP}xem-thu-1.mp4`} poster={`${TEP}bia-1.webp`} aria-label={`Bài học miễn phí: ${BAI[0].ten}`} />
+        <video ref={v} controls={chay} playsInline preload="none" src={`${TEP}xem-thu-1.mp4`} poster={`${TEP}bia-1.webp`} aria-label={`Bài học miễn phí: ${BAI_1.ten}`} />
         {!chay && <button type="button" className="nut-phat" onClick={xem}><span><Phat />Xem miễn phí</span></button>}
       </div>
     </section>
@@ -45,11 +47,11 @@ function XemThu() {
 
 const HOI = [
   ['Khi nào khóa mở?', 'TrudieLab chưa chốt ngày và học phí. Nhắn Zalo, khi mở sẽ có người báo lại.'],
-  ['Chưa dùng AI bao giờ thì học được không?', <>Được, nhưng nên học khóa <a href="/khoa-hoc/">AI cho người đi làm</a> trước để quen cách mở Claude, đưa file và viết câu lệnh. Khóa kế toán đi thẳng vào số liệu.</>],
-  ['Đưa số liệu công ty lên AI có an toàn không?', 'Bài 2 dạy cách che tên công ty, tên đối tác và mã số thuế trước khi đưa lên. Trước đó vẫn phải hỏi quy định của công ty mình.'],
+  ['Chưa dùng AI bao giờ thì học được không?', <>Được. Bài 0 chỉ cách tạo tài khoản, bật đúng nút và viết câu mở đầu. Muốn quen tay với các việc văn phòng khác thì xem thêm khóa <a href="/khoa-hoc/">AI cho người đi làm</a>.</>],
+  ['Đưa số liệu công ty lên AI có an toàn không?', 'Bài 0 chỉ chỗ tắt việc dùng cuộc trò chuyện để huấn luyện AI. Bài 2 dạy cách che tên công ty, tên đối tác và mã số thuế trước khi đưa lên. Trước đó vẫn phải hỏi quy định của công ty mình.'],
   ['Khóa có thay kế toán trưởng hay kiểm toán không?', 'Không. Khóa dạy cách tự soát để thấy chỗ lệch sớm hơn. Cách kê khai, sửa bút toán thì theo văn bản đang áp dụng và hỏi người chịu trách nhiệm chuyên môn.'],
   ['Cần phần mềm gì?', 'Excel và một tài khoản Claude. Số liệu xuất từ phần mềm kế toán ra Excel là dùng được.'],
-  ['Số liệu trong bài là thật hay giả?', 'Giả lập, của một công ty mẫu, dùng xuyên suốt cả 10 bài. Màn hình Claude trả lời là quay thật trên số liệu đó.'],
+  ['Số liệu trong bài là thật hay giả?', 'Giả lập, của một công ty mẫu, dùng xuyên suốt cả 10 bài. Màn hình Claude trả lời là quay thật trên số liệu đó. Riêng hai màn hình cài đặt ở bài 0 là hình minh họa.'],
 ]
 
 export default function KhoaKeToan() {
@@ -82,11 +84,11 @@ export default function KhoaKeToan() {
         <XemThu />
 
         <section id="bai-hoc" className="nen"><div className="rong">
-          <h2>10 bài, mỗi bài khoảng 2&nbsp;phút</h2>
+          <h2>10 bài và một bài chuẩn bị, mỗi bài khoảng 2&nbsp;phút</h2>
           <p className="dan">Cả khóa dùng chung số liệu của một công ty mẫu. Bấm vào bài để xem bên trong có gì.</p>
           <div className="bon-phan cap-bai">{NHOM.map((n) => (
             <div key={n.ten}><h3>{n.ten}</h3><p>{n.cho}</p>
-              {n.bai.map((so) => { const b = BAI[so - 1]; return (
+              {n.bai.map((so) => { const b = BAI.find((x) => x.so === so); return (
                 <details key={so}><summary><span>Bài {so}. {b.ten}{so === 1 && <em>Miễn phí</em>}</span><small>{phut(b.giay)}</small></summary>
                   <div><ul>{b.cb.map((x) => <li key={x}>{x}</li>)}</ul></div>
                 </details>
@@ -99,6 +101,8 @@ export default function KhoaKeToan() {
           <h2>Kèm theo khóa</h2>
           <dl>
             <div><dt>7 file Excel mẫu</dt><dd>Hai bảng kê thuế, báo cáo hai năm, sổ cái, tờ khai. Lỗi đã cài sẵn để tập tìm.</dd></div>
+            <div><dt>File che dữ liệu</dt><dd>Dán bảng kê vào, tên và mã số thuế đổi thành mã. Có ô kiểm số dòng và tổng tiền.</dd></div>
+            <div><dt>Danh sách soát, bản Word</dt><dd>19 câu kiểm để in ra, đánh dấu trước khi gửi sếp.</dd></div>
             <div><dt>Câu lệnh của từng bài</dt><dd>Chép vào Claude, thay file mẫu bằng file của mình.</dd></div>
           </dl>
         </section>
