@@ -18,6 +18,7 @@ const ChinhSach = () => (
       <ul>
         <li>AI cho người đi làm: {GIA_SOM} cho {SO_SUAT} người mua đầu tiên, sau đó {GIA_THUONG}.</li>
         <li>Làm video AI với Claude: {V.GIA_SOM} cho {V.SO_SUAT} người mua đầu tiên, sau đó {V.GIA_THUONG}. Người đang học khóa AI cho người đi làm được giảm {V.GIAM_KHACH_CU}.</li>
+        <li>Học xong tất cả bài của một khóa, người học nhận một mã giảm 100.000đ cho khóa tiếp theo. Mã dùng một lần, chỉ cho tài khoản đã học, không cộng với ưu đãi học viên cũ và không đổi thành tiền.</li>
         <li>Mỗi khóa trả một lần, không thu phí hằng tháng.</li>
         <li>Đơn chưa thanh toán được giữ giá trong 24 giờ.</li>
         <li>Khóa học tự mở khi tiền vào tài khoản. Nếu chuyển thiếu hoặc sai nội dung, nhắn <Zalo /> kèm ảnh giao dịch để được mở tay.</li>

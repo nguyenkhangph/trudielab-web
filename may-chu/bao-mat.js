@@ -5,6 +5,8 @@ import { hoi, mot } from './csdl.js'
 const bamMk = promisify(scrypt)
 export const bam = (s) => createHash('sha256').update(s).digest('hex')
 export const ngauNhien = () => randomBytes(32).toString('base64url')
+// Mã giảm giá: bỏ các chữ và số dễ nhìn nhầm (0 O 1 I L)
+export const maGiamMoi = () => 'HOC' + Array.from({ length: 6 }, () => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[randomInt(0, 31)]).join('')
 export const maDon = () => 'TL' + String(randomInt(0, 1_000_000)).padStart(6, '0')
 
 export function bangNhau(a, b) {

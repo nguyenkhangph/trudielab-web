@@ -85,3 +85,9 @@ aside li button { transition: background-color .2s } aside li i { transition: ba
 .chon-khoa button { min-height: 46px; padding: 8px 18px; border: 1.5px solid var(--ke); border-radius: 8px; background: var(--trang); color: var(--navy); font-weight: 600; cursor: pointer }
 .chon-khoa button:hover { border-color: var(--navy) } .chon-khoa [aria-pressed=true] { background: var(--navy); border-color: var(--navy); color: #fff }
 .chon-khoa small { margin-left: 8px; font-size: 15px; font-weight: 400; opacity: .8 }
+.thuong { background: var(--vang-nhat); border-radius: 10px; padding: 16px 18px; margin: 14px 0 }
+.thuong h2 { font-size: 18px; margin: 0 0 6px } .thuong p { font-size: 16px }
+.thuong > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 0 } .thuong b { font-size: 21px; letter-spacing: .04em; color: var(--navy) }
+.ma-giam { margin-top: 20px } .ma-giam label { display: block; font-weight: 600; color: var(--navy); margin-bottom: 6px }
+.ma-giam > div { display: flex; gap: 10px } .ma-giam input { flex: 1; min-width: 0; max-width: 260px; min-height: 48px; padding: 8px 14px; border: 1.5px solid var(--ke); border-radius: 8px; background: var(--trang); color: var(--navy); font: inherit; text-transform: uppercase }
+.ma-giam .loi { margin-top: 8px } .giam-roi { margin-top: 18px; font-weight: 600; color: var(--navy) }

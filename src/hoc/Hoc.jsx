@@ -65,14 +65,30 @@ function CuaVao({ taiLai }) {
   )
 }
 
+// Nhập mã giảm giá. Có sẵn mã chưa dùng thì điền giúp.
+function MaGiam({ d, k, xong }) {
+  const [ma, setMa] = useState(d.maCuaToi), [loi, setLoi] = useState(''), [ban, setBan] = useState(false)
+  if (d.maGiam) return <p className="giam-roi" role="status">Đã trừ {tien(d.giam)} bằng mã <b>{d.maGiam}</b></p>
+  if (d.giamSan) return <p className="giam-roi">Đã trừ sẵn {tien(d.giam)} cho học viên cũ.{d.maCuaToi && ` Mã ${d.maCuaToi} của anh chị vẫn giữ cho khóa sau.`}</p>
+  const gui = async (e) => {
+    e.preventDefault(); setLoi(''); setBan(true)
+    try { await goi('ma-giam', { khoa: k, ma }); await xong() } catch (x) { setLoi(x.message) } finally { setBan(false) }
+  }
+  return (
+    <form className="ma-giam" onSubmit={gui}>
+      <label htmlFor="ma-giam">Mã giảm giá, nếu có</label>
+      <div><input id="ma-giam" value={ma} onChange={(e) => setMa(e.target.value)} maxLength="20" autoComplete="off" autoCapitalize="characters" spellCheck="false" /><button className="nut phu" disabled={ban || !ma.trim()}>Dùng mã</button></div>
+      {loi && <p className="loi" role="alert">{loi}</p>}
+    </form>
+  )
+}
+
 function ThanhToan({ taiLai, biKhoa, k }) {
   const K = KHOA[k]
   const [d, setD] = useState(null), [loi, setLoi] = useState('')
   const [hoiLau, setHoiLau] = useState(false), [kiem, setKiem] = useState('')
-  useEffect(() => {
-    if (biKhoa) return
-    goi('don-hang', { khoa: k }).then((x) => x.daTra ? taiLai() : setD(x)).catch((e) => setLoi(e.message))
-  }, [biKhoa, taiLai, k])
+  const layDon = useCallback(() => goi('don-hang', { khoa: k }).then((x) => x.daTra ? taiLai() : setD(x)), [k, taiLai])
+  useEffect(() => { if (!biKhoa) layDon().catch((e) => setLoi(e.message)) }, [biKhoa, layDon])
   // Tự hỏi máy chủ mỗi 4 giây xem tiền đã vào chưa
   useEffect(() => {
     if (!d?.ma || laXemThu) return
@@ -99,6 +115,7 @@ function ThanhToan({ taiLai, biKhoa, k }) {
         <p className="lon"><b>{K.ten}</b></p>
         <p className="lon">Mở ứng dụng ngân hàng và quét mã. Số tiền và nội dung đã điền sẵn. Anh chị giữ nguyên nội dung chuyển khoản, vì hệ thống dựa vào đó để mở khóa học.</p>
         <table><tbody>{dong.filter((x) => x[1]).map(([n, g, c]) => <tr key={n}><th scope="row">{n}</th><td>{g}</td><td>{c && <NutChep chu={c === 1 ? g : c} />}</td></tr>)}</tbody></table>
+        {!laXemThu && <MaGiam key={d.ma} d={d} k={k} xong={layDon} />}
         <p className="cho" role="status">Đang chờ tiền vào. Trang tự chuyển sang phần học, không cần tải lại.</p>
         {!laXemThu && <button type="button" className="nut phu" onClick={() => { setKiem('Đang kiểm tra'); goi('toi').then((x) => x[K.da] ? taiLai() : setKiem('Tiền chưa vào. Thường mất dưới 1 phút, anh chị đợi thêm chút nhé.')).catch((e) => setKiem(e.message)) }}>Tôi đã chuyển khoản</button>}
         {kiem && <p role="status" className="kiem">{kiem}</p>}
@@ -154,8 +171,21 @@ function TrongBai({ K, ma, xong, datXong, chon, conHoanTien }) {
 
 const maTuHash = (ds) => { const m = window.location.hash.slice(1); return ds.some((x) => x.ma === m) ? m : null }
 
-function PhongHoc({ K, tienDo, conHoanTien }) {
+// Phần thưởng khi học xong cả khóa
+function Thuong({ ma, con, so }) {
+  if (!ma) return con > 0 ? <p className="nho thuong-cho">Học xong cả {so} bài, anh chị nhận mã giảm 100.000đ cho khóa tiếp theo.</p> : null
+  return (
+    <div className="thuong">
+      <h2>Anh chị đã học xong khóa này</h2>
+      {ma.daDung ? <p>Mã giảm giá {ma.ma} đã được dùng. Cảm ơn anh chị.</p>
+        : <><p>Tặng anh chị mã giảm {tien(ma.soTien)} cho khóa tiếp theo:</p><div><b>{ma.ma}</b><NutChep chu={ma.ma} nhan="Chép mã" /></div><p className="nho">Dùng một lần, bằng chính tài khoản này. Nhập mã ở trang thanh toán. Không cộng với ưu đãi học viên cũ.</p></>}
+    </div>
+  )
+}
+
+function PhongHoc({ K, k, tienDo, conHoanTien, maGiam }) {
   const BAI = K.ds, so = BAI.length
+  const [mg, setMg] = useState(maGiam || [])
   const [td, setTd] = useState(tienDo), [loi, setLoi] = useState('')
   const [ma, setMa] = useState(() => maTuHash(BAI) || (BAI.find((x) => !tienDo[x.ma]) || BAI[0]).ma)
   const [mo, setMo] = useState(false)
@@ -167,7 +197,7 @@ function PhongHoc({ K, tienDo, conHoanTien }) {
   const chon = (m) => { setMa(m); setMo(false); window.history.replaceState(null, '', '#' + m); window.scrollTo(0, 0) }
   const datXong = async (m, x) => {
     const cu = td; setLoi(''); setTd({ ...td, [m]: x })
-    try { await goi('xong', { ma: m, xong: x }) } catch (e) { setTd(cu); setLoi(e.message) }
+    try { const r = await goi('xong', { ma: m, xong: x }); if (r.maGiam) setMg(r.maGiam) } catch (e) { setTd(cu); setLoi(e.message) }
   }
   const soXong = BAI.filter((x) => td[x.ma]).length
   return (
@@ -175,6 +205,7 @@ function PhongHoc({ K, tienDo, conHoanTien }) {
       <aside>
         <p className="tien-do"><b>{soXong} trên {so} bài</b> đã xong</p>
         <div className="vach" aria-hidden="true"><i style={{ width: `${soXong / so * 100}%` }} /></div>
+        {!laXemThu && <Thuong ma={mg.find((x) => x.tuKhoa === k)} con={so - soXong} so={so} />}
         {!laXemThu && <a className="ca-bo" href={'/api/tai?ma=' + K.tatCa}>{K.goi}</a>}
         {!laXemThu && conHoanTien && <p className="nho">Tải xuống thì không còn được hoàn tiền.</p>}
         <p className="nho ho-tro">Hỏi đáp khi học: {ZALO ? <a href={`https://zalo.me/${ZALO}`} target="_blank" rel="noreferrer">Zalo {ZALO}</a> : <a href={`mailto:${EMAIL}`}>{EMAIL}</a>}</p>
@@ -226,7 +257,7 @@ export default function Hoc() {
         : !t ? <main className="cua"><p role="status">Đang mở</p></main>
           : !t.nguoi ? <CuaVao taiLai={taiLai} />
             : !daCo ? <ThanhToan key={k} k={k} taiLai={taiLai} biKhoa={t.biKhoa} />
-              : <PhongHoc key={k} K={K} tienDo={t.tienDo} conHoanTien={t[K.hoan]} />}
+              : <PhongHoc key={k} K={K} k={k} maGiam={t.maGiam} tienDo={t.tienDo} conHoanTien={t[K.hoan]} />}
       {!daCo && <HoTro ngay />}
     </>
   )

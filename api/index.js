@@ -1,6 +1,6 @@
 import { hoi, mot, giaoTac } from '../may-chu/csdl.js'
 import {
-  bam, bangNhau, conDuocThu, cookie, coQuanLy, diaChiVideo, docCookie, dungMatKhau, dungSePay, emailQuanLy, laQuanLy, maDon,
+  bam, bangNhau, conDuocThu, cookie, coQuanLy, diaChiVideo, docCookie, dungMatKhau, dungSePay, emailQuanLy, laQuanLy, maDon, maGiamMoi,
   moPhien, moQuanLy, ngauNhien, nguoiDangNhap, taoMatKhau,
 } from '../may-chu/bao-mat.js'
 import { coThu, guiBao, guiThu } from '../may-chu/thu.js'
@@ -15,6 +15,9 @@ const KHOA = {
   2: { gia: [Number(process.env.GIA2_SOM || 490000), Number(process.env.GIA2_THUONG || 990000)], suat: Number(process.env.SO_SUAT2 || 100), cot: 'mo_khoa_2', giamKhachCu: Number(process.env.GIAM_KHACH_CU || 100000) },
 }
 const SO_BAI_2 = 24
+const SO_BAI = { 1: 30, 2: SO_BAI_2 }
+// Học xong cả một khóa được tặng mã giảm cho khóa tiếp theo
+const GIAM_HOC_XONG = Number(process.env.GIAM_HOC_XONG || 100000)
 const soKhoa = (x) => String(x) === '2' ? 2 : 1
 const khoaCuaMa = (ma) => /^P/.test(ma) ? 2 : 1
 const cungKhoa = (cot, k) => `(${cot} like 'P%') = (${k}=2)`
@@ -45,18 +48,37 @@ async function canDaMua(req, ma) {
 const canQuanLy = (req) => { if (!laQuanLy(req)) throw new Loi(401, 'Cần đăng nhập quản lý.') }
 
 const soDaBan = async (k) => (await mot("select count(*)::int n from don_hang where trang_thai='da_tra' and khoa_hoc=$1", [k])).n
+const giamSan = (k, n) => n?.mo_khoa_luc && !n.khoa ? KHOA[k].giamKhachCu || 0 : 0
 async function giaHienTai(k = 1, n) {
-  const { gia, suat, giamKhachCu = 0 } = KHOA[k]
-  return (await soDaBan(k) < suat ? gia[0] : gia[1]) - (n?.mo_khoa_luc && !n.khoa ? giamKhachCu : 0)
+  const { gia, suat } = KHOA[k]
+  return (await soDaBan(k) < suat ? gia[0] : gia[1]) - giamSan(k, n)
 }
+// Tặng mã cho khóa đã học xong mà chưa có mã, rồi trả về các mã của người này
+async function maGiamCua(n, tienDo) {
+  if (n.khoa) return []
+  const lay = () => hoi("select m.ma, m.so_tien::int so_tien, m.tu_khoa, exists (select 1 from don_hang d where d.ma_giam=m.ma and d.trang_thai='da_tra') da_dung from ma_giam m where m.nguoi_id=$1 order by m.tu_khoa", [n.id])
+  let ds = await lay()
+  const thieu = [1, 2].filter((k) => n[KHOA[k].cot] && !ds.some((m) => m.tu_khoa === k) && tienDo.filter((x) => x.xong && khoaCuaMa(x.ma) === k).length >= SO_BAI[k])
+  for (const k of thieu) for (let i = 0; i < 5; i++) if (await mot('insert into ma_giam (ma, nguoi_id, tu_khoa, so_tien) values ($1,$2,$3,$4) on conflict do nothing returning ma', [maGiamMoi(), n.id, k, GIAM_HOC_XONG]) || (await lay()).some((m) => m.tu_khoa === k)) break
+  if (thieu.length) ds = await lay()
+  return ds.map((m) => ({ ma: m.ma, soTien: m.so_tien, tuKhoa: m.tu_khoa, daDung: m.da_dung }))
+}
+const tienDoCua = (n) => hoi('select ma, xong from tien_do where nguoi_id=$1', [n.id])
 // Khóa 2 chỉ nhận tiền khi đủ bài và đủ video, để không ai trả tiền mà chưa có gì học
 const khoa2SanSang = async () => (await mot("select count(video_id)::int n from bai_hoc where ma like 'P%'")).n >= SO_BAI_2
 // Email thử thanh toán (biến EMAIL_THU): được mua trước ngày mở bán với giá 2.000đ. Bỏ biến là tắt.
 const laThu = (n) => !!process.env.EMAIL_THU && n.email === process.env.EMAIL_THU.trim().toLowerCase()
 async function layDon(n, k) {
   // Đơn chưa trả giữ giá 24 giờ, sau đó cập nhật theo giá hiện tại (mã đơn không đổi). Giá xuống thì đơn xuống theo ngay.
-  const gia = laThu(n) ? 2000 : await giaHienTai(k, n), nguoiId = n.id
-  const cu = await mot("select *, tao_luc < now() - interval '24 hours' as cu from don_hang where nguoi_id=$1 and khoa_hoc=$2 and trang_thai='cho' order by id desc limit 1", [nguoiId, k])
+  let gia = laThu(n) ? 2000 : await giaHienTai(k, n)
+  const nguoiId = n.id
+  let cu = await mot("select *, tao_luc < now() - interval '24 hours' as cu from don_hang where nguoi_id=$1 and khoa_hoc=$2 and trang_thai='cho' order by id desc limit 1", [nguoiId, k])
+  // Đơn đang mang mã giảm: không cộng dồn với phần giảm cho học viên cũ, lấy một phần giảm thôi
+  if (cu?.ma_giam) {
+    const m = await mot('select so_tien from ma_giam where ma=$1', [cu.ma_giam])
+    if (!m || laThu(n) || giamSan(k, n)) cu = await mot('update don_hang set ma_giam=null where id=$1 returning *, false as cu', [cu.id])
+    else gia -= Number(m.so_tien)
+  }
   if (cu) {
     if (Number(cu.so_tien) === gia || (!cu.cu && Number(cu.so_tien) < gia)) return cu
     return mot('update don_hang set so_tien=$2, tao_luc=now() where id=$1 returning *', [cu.id, gia])
@@ -168,10 +190,10 @@ const DUONG = {
   'GET toi': async (req) => {
     const n = await nguoiDangNhap(req)
     if (!n) return tra({ nguoi: null })
-    const td = await hoi('select ma, xong from tien_do where nguoi_id=$1', [n.id])
+    const td = await tienDoCua(n)
     const h = await hoi(`select distinct on (d.khoa_hoc) d.khoa_hoc, ${CON_HOAN} con from don_hang d where d.nguoi_id=$1 and d.trang_thai='da_tra' order by d.khoa_hoc, d.id desc`, [n.id])
     const con = (k) => !!h.find((x) => x.khoa_hoc === k)?.con
-    return tra({ nguoi: { ten: n.ten, email: n.email }, quanLy: laQuanLy(req), daMua: !!n.mo_khoa_luc && !n.khoa, daMua2: !!n.mo_khoa_2 && !n.khoa, biKhoa: n.khoa, conHoanTien: con(1), conHoanTien2: con(2), tienDo: Object.fromEntries(td.map((x) => [x.ma, x.xong])) })
+    return tra({ nguoi: { ten: n.ten, email: n.email }, quanLy: laQuanLy(req), daMua: !!n.mo_khoa_luc && !n.khoa, daMua2: !!n.mo_khoa_2 && !n.khoa, biKhoa: n.khoa, conHoanTien: con(1), conHoanTien2: con(2), maGiam: await maGiamCua(n, td), tienDo: Object.fromEntries(td.map((x) => [x.ma, x.xong])) })
   },
   'POST don-hang': async (req, b) => {
     const n = await canNguoi(req), k = soKhoa(b.khoa)
@@ -181,10 +203,32 @@ const DUONG = {
     const { SO_TAI_KHOAN: tk, NGAN_HANG: nh, CHU_TAI_KHOAN: chuTk } = process.env
     if (!tk || !nh) throw new Loi(503, 'Phần thanh toán chưa sẵn sàng. Nhắn TrudieLab để được hỗ trợ.')
     const d = await layDon(n, k)
+    const mg = d.ma_giam && await mot('select so_tien from ma_giam where ma=$1', [d.ma_giam])
     return tra({
+      maGiam: d.ma_giam || '', giam: mg ? Number(mg.so_tien) : giamSan(k, n), giamSan: giamSan(k, n) > 0, maCuaToi: (await maGiamCua(n, await tienDoCua(n))).find((m) => !m.daDung)?.ma || '',
       ma: d.ma, soTien: Number(d.so_tien), nganHang: nh, soTaiKhoan: tk, chuTaiKhoan: chuTk || '',
       qr: anhQR(d),
     })
+  },
+  // Dùng mã giảm giá cho đơn đang chờ
+  'POST ma-giam': async (req, b) => {
+    const n = await canNguoi(req), k = soKhoa(b.khoa), ma = chu(b.ma, 20).toUpperCase().replace(/\s/g, '')
+    if (n.khoa) throw new Loi(403, 'Tài khoản này đang bị khóa. Nhắn TrudieLab để được hỗ trợ.')
+    if (!ma) throw new Loi(400, 'Anh chị nhập mã giảm giá.')
+    if (!await conDuocThu('mg:' + n.id, 20)) throw new Loi(429, 'Thử quá nhiều lần. Đợi 15 phút rồi thử lại.')
+    const m = await mot("select m.*, exists (select 1 from don_hang d where d.ma_giam=m.ma and d.trang_thai='da_tra') da_dung from ma_giam m where m.ma=$1 and m.nguoi_id=$2", [ma, n.id])
+    if (!m) throw new Loi(400, 'Mã này chưa đúng, hoặc thuộc tài khoản khác. Mỗi mã chỉ dùng được cho tài khoản đã học xong khóa.')
+    if (m.da_dung) throw new Loi(400, 'Mã này đã dùng rồi.')
+    if (laThu(n) || giamSan(k, n)) throw new Loi(400, `Đơn này đã được giảm sẵn ${tien(giamSan(k, n))} cho học viên cũ, không cộng thêm mã. Anh chị giữ mã cho khóa sau nhé.`)
+    await giaoTac(async (q) => {
+      // Khóa dòng mã để hai lần bấm cùng lúc không gắn một mã vào hai đơn. Đơn chờ khác đang giữ mã thì trả về giá cũ.
+      await q('select 1 from ma_giam where ma=$1 for update', [ma])
+      await q("update don_hang set ma_giam=null, so_tien=so_tien+$2 where ma_giam=$1 and trang_thai='cho' and khoa_hoc<>$3", [ma, m.so_tien, k])
+      const [d] = await q("select id, ma_giam from don_hang where nguoi_id=$1 and khoa_hoc=$2 and trang_thai='cho' order by id desc limit 1 for update", [n.id, k])
+      if (!d) throw new Loi(404, 'Không có đơn đang chờ.')
+      if (!d.ma_giam) await q('update don_hang set ma_giam=$2, so_tien=so_tien-$3 where id=$1', [d.id, ma, m.so_tien])
+    })
+    return tra({ ok: true })
   },
   // Cùng ảnh mã QR nhưng đi qua máy chủ này, để điện thoại lưu được ảnh
   'GET qr': async (req, _, u) => {
@@ -206,7 +250,7 @@ const DUONG = {
     const n = await canDaMua(req, chu(b.ma, 4))
     if (!await mot('select 1 from bai_hoc where ma=$1', [chu(b.ma, 4)])) throw new Loi(404, 'Không có bài này.')
     await hoi('insert into tien_do (nguoi_id, ma, xong, xong_luc) values ($1,$2,$3,case when $3 then now() end) on conflict (nguoi_id, ma) do update set xong=excluded.xong, xong_luc=excluded.xong_luc', [n.id, chu(b.ma, 4), !!b.xong])
-    return tra({ ok: true })
+    return tra({ ok: true, maGiam: b.xong ? await maGiamCua(n, await tienDoCua(n)) : undefined })
   },
   'GET tai': async (req, _, u) => {
     const ma = chu(u.searchParams.get('ma'), 8), n = await canDaMua(req, ma)
@@ -329,7 +373,7 @@ async function baoTienVao({ kq, don }, soTien) {
   if (!coThu()) return
   const n = await mot('select ten, email, zalo, viec from nguoi_hoc where id=$1', [don.nguoi_id])
   const dau = { khop: 'Có người mua khóa học', thieu_tien: 'Có người chuyển thiếu tiền, cần xem', da_tra_roi: 'Có người chuyển hai lần, cần xem' }[kq]
-  await guiBao(`${dau}: ${n.ten}, ${tien(soTien)}`, [['Khóa', don.khoa_hoc === 2 ? 'Làm video AI với Claude' : 'AI cho người đi làm'], ['Họ tên', n.ten], ['Zalo', n.zalo], ['Email', n.email], ['Công việc', n.viec || 'không ghi'], ['Mã đơn', don.ma], ['Giá đơn', tien(don.so_tien)], ['Đã chuyển', tien(soTien)]])
+  await guiBao(`${dau}: ${n.ten}, ${tien(soTien)}`, [['Khóa', don.khoa_hoc === 2 ? 'Làm video AI với Claude' : 'AI cho người đi làm'], ['Họ tên', n.ten], ['Zalo', n.zalo], ['Email', n.email], ['Công việc', n.viec || 'không ghi'], ['Mã đơn', don.ma], ['Giá đơn', tien(don.so_tien) + (don.ma_giam ? ` (đã trừ mã ${don.ma_giam})` : '')], ['Đã chuyển', tien(soTien)]])
 }
 
 // Ngân hàng báo có tiền vào (SePay gọi). Mỗi giao dịch chỉ xử lý một lần.

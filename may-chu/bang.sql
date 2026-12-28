@@ -56,3 +56,10 @@ create table if not exists bao_cao_ngay (ngay date primary key, gui_luc timestam
 -- Khóa 2: Làm video AI với Claude
 alter table nguoi_hoc add column if not exists mo_khoa_2 timestamptz;
 alter table don_hang add column if not exists khoa_hoc smallint not null default 1;
+-- Mã giảm giá tặng người học xong cả khóa: mỗi khóa một mã, gắn với đúng tài khoản. Đã dùng = có đơn đã trả mang mã này.
+create table if not exists ma_giam (
+  ma text primary key, nguoi_id bigint not null references nguoi_hoc(id) on delete cascade,
+  tu_khoa smallint not null, so_tien bigint not null, tao_luc timestamptz not null default now(),
+  unique (nguoi_id, tu_khoa)
+);
+alter table don_hang add column if not exists ma_giam text;
