@@ -34,7 +34,7 @@ const ChinhSach = () => (
       <h2>Dùng tài khoản</h2>
       <ul>
         <li>Mỗi tài khoản dành cho một người học, đăng nhập được trên 3 thiết bị cùng lúc.</li>
-        <li>Không chia sẻ tài khoản, không đăng lại hoặc bán lại video và bộ mẫu. Tài khoản vi phạm có thể bị khóa.</li>
+        <li>Không chia sẻ tài khoản, không tải, quay màn hình, đăng lại hoặc bán lại video và bộ mẫu. Video trong phòng học hiện email của người đang xem. Tài khoản vi phạm có thể bị khóa.</li>
         <li>Bộ mẫu được dùng thoải mái cho công việc của bản thân và nơi làm việc.</li>
         <li>AI có thể trả lời sai. Anh chị luôn kiểm tra lại số liệu, hợp đồng và nội dung trước khi gửi đi.</li>
       </ul>

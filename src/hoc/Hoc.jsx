@@ -7,6 +7,7 @@ import { EMAIL, LINK_ZALO, NHOM as NHOM1, SDT, TEN_NHAN, ZALO } from '../khoa-ho
 import { NHOM as NHOM2, nhomCua } from '../khoa-video/cau-hinh.js'
 import { goi, laXemThu, tien, TRANG } from '../chung/goi.js'
 import { BieuMau } from '../chung/DangNhap.jsx'
+import KhungVideo from './KhungVideo.jsx'
 
 // Hai khóa dùng chung phòng học. Mở khóa 2 bằng /hoc/?khoa=video hoặc /hoc/#P01
 const KHOA = {
@@ -127,7 +128,7 @@ function ThanhToan({ taiLai, biKhoa, k }) {
   )
 }
 
-function TrongBai({ K, ma, xong, datXong, chon, conHoanTien }) {
+function TrongBai({ K, email, ma, xong, datXong, chon, conHoanTien }) {
   const [b, setB] = useState(null), [loi, setLoi] = useState('')
   useEffect(() => {
     let con = true
@@ -140,11 +141,10 @@ function TrongBai({ K, ma, xong, datXong, chon, conHoanTien }) {
   if (!b) return <div className="khung cho-video" role="status">Đang mở bài</div>
   return (
     <article>
-      <div className="khung">
-        {b.video ? <iframe src={b.video} title={`Video bài ${b.ten}`} allow="accelerometer; gyroscope; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
-          : b.videoThu ? <video controls playsInline preload="none" poster={`${nen}bia-${ma}.webp`}><source src={`${nen}xem-thu-${ma}.mp4`} type="video/mp4" /></video>
+      {b.video ? <KhungVideo src={b.video} ten={b.ten} email={email} /> : <div className="khung">
+        {b.videoThu ? <video controls playsInline preload="none" poster={`${nen}bia-${ma}.webp`}><source src={`${nen}xem-thu-${ma}.mp4`} type="video/mp4" /></video>
             : <div className="cho-video">{laXemThu ? "Bản chạy thật phát video của bài ở đây" : "Video đang được cập nhật, anh chị quay lại sau ít phút"}</div>}
-      </div>
+      </div>}
       <div className="dau-bai">
         <h1>{b.ten}</h1>
         <div className="hang">
@@ -183,7 +183,7 @@ function Thuong({ ma, con, so }) {
   )
 }
 
-function PhongHoc({ K, k, tienDo, conHoanTien, maGiam }) {
+function PhongHoc({ K, k, email, tienDo, conHoanTien, maGiam }) {
   const BAI = K.ds, so = BAI.length
   const [mg, setMg] = useState(maGiam || [])
   const [td, setTd] = useState(tienDo), [loi, setLoi] = useState('')
@@ -223,7 +223,7 @@ function PhongHoc({ K, k, tienDo, conHoanTien, maGiam }) {
       </aside>
       <div>
         {loi && <p className="loi" role="alert">{loi}</p>}
-        <TrongBai key={ma} K={K} ma={ma} xong={td[ma]} datXong={datXong} chon={chon} conHoanTien={conHoanTien} />
+        <TrongBai key={ma} K={K} email={email} ma={ma} xong={td[ma]} datXong={datXong} chon={chon} conHoanTien={conHoanTien} />
       </div>
     </main>
   )
@@ -257,7 +257,7 @@ export default function Hoc() {
         : !t ? <main className="cua"><p role="status">Đang mở</p></main>
           : !t.nguoi ? <CuaVao taiLai={taiLai} />
             : !daCo ? <ThanhToan key={k} k={k} taiLai={taiLai} biKhoa={t.biKhoa} />
-              : <PhongHoc key={k} K={K} k={k} maGiam={t.maGiam} tienDo={t.tienDo} conHoanTien={t[K.hoan]} />}
+              : <PhongHoc key={k} K={K} k={k} email={t.nguoi.email} maGiam={t.maGiam} tienDo={t.tienDo} conHoanTien={t[K.hoan]} />}
       {!daCo && <HoTro ngay />}
     </>
   )
