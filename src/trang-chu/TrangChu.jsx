@@ -3,9 +3,8 @@ import BaoGia from './BaoGia.jsx'
 import Soi from '../chung/Soi.jsx'
 import { GIAI, HE_THONG, KINH_NGHIEM_TRUC, VAI_TRO_TRUC, WEB } from './du-lieu.js'
 import HoTro from '../chung/HoTro.jsx'
-import { EMAIL, GIA_SOM, GIA_THUONG, LINK_ZALO, SDT } from '../khoa-hoc/cau-hinh.js'
-import * as V from '../khoa-video/cau-hinh.js'
-import { MenuKhoa } from '../chung/ThanhKhoa.jsx'
+import { EMAIL, LINK_ZALO, SDT } from '../khoa-hoc/cau-hinh.js'
+import { BaKhoa, MenuKhoa } from '../chung/ThanhKhoa.jsx'
 
 const A = '/trang-chu/', Z = LINK_ZALO
 const Logo = () => <span className="logo">TrudieLab<i>.</i></span>
@@ -76,12 +75,6 @@ function useQuaDau() {
   return qua
 }
 
-const KHOA = [
-  { trang: '/khoa-hoc/', ten: 'AI cho người đi làm', anh: '/khoa-hoc/the-khoa.webp', mo: '30 video, mỗi bài xong một việc văn phòng: báo giá, công văn, đối chiếu công nợ, tính giá bán.', gia: GIA_SOM, thuong: GIA_THUONG, nut: 'Xem khóa và 2 bài miễn phí' },
-  { trang: '/khoa-video/', ten: 'Làm video AI với Claude', anh: '/khoa-video/the-khoa.webp', mo: '24 bài tự làm video bán hàng, không cần máy quay, không cần diễn viên.', gia: V.GIA_SOM, thuong: V.GIA_THUONG, nut: 'Xem video mẫu và 2 bài miễn phí' },
-  { trang: '/khoa-ke-toan/', ten: 'AI cho kế toán', anh: '/khoa-ke-toan/the-khoa.webp', mo: '10 bài tự soát bảng kê thuế và báo cáo tài chính trước khi gửi sếp.', sapMo: true, nut: 'Xem 10 bài và học thử' },
-]
-
 export default function TrangChu() {
   const qua = useQuaDau()
   return (
@@ -138,15 +131,7 @@ export default function TrangChu() {
           <div className="rong">
             <h2 id="day-h">Ba khóa học dùng AI vào việc thật</h2>
             <p className="dan">Bài ngắn bằng tiếng Việt, có câu lệnh và file mẫu để làm theo.</p>
-            <ul className="ba-khoa">{KHOA.map((k) => (
-              <li key={k.trang}><a href={k.trang}>
-                <img src={k.anh} alt="" loading="lazy" width="640" height="360" />
-                <h3>{k.ten}{k.sapMo && <small>Sắp mở</small>}</h3>
-                <p>{k.mo}</p>
-                <p className="gia-khoa">{k.gia ? <><b>{k.gia}</b> <s aria-label={`Giá thường ${k.thuong}`}>{k.thuong}</s></> : <b>Chưa mở bán</b>}</p>
-                <span className="xem">{k.nut}</span>
-              </a></li>
-            ))}</ul>
+            <BaKhoa />
           </div>
         </section>
 

@@ -24,3 +24,23 @@ export function MenuKhoa() {
     </details>
   )
 }
+
+// Thẻ khóa học có ảnh và giá. bo: mã khóa đang xem, bỏ khỏi danh sách
+export function BaKhoa({ bo }) {
+  return (
+    <ul className="ba-khoa">{CAC_KHOA.filter((k) => k.ma !== bo).map((k) => (
+      <li key={k.ma}><a href={k.trang}>
+        <img src={k.anh} alt="" loading="lazy" width="640" height="360" />
+        <h3>{k.tenDai}{k.sapMo && <small>Sắp mở</small>}</h3>
+        <p>{k.mo}</p>
+        <p className="gia-khoa">{k.gia ? <><b>{k.gia}</b> <s aria-label={`Giá thường ${k.thuong}`}>{k.thuong}</s></> : <b>Chưa mở bán</b>}</p>
+        <span className="xem">{k.nut}</span>
+      </a></li>
+    ))}</ul>
+  )
+}
+
+// Phần cuối mỗi trang bán: dẫn sang các khóa còn lại
+export function KhoaKhac({ dang }) {
+  return <section className="khoa-khac" aria-labelledby="khoa-khac-h"><div className="rong"><h2 id="khoa-khac-h">Khóa khác của TrudieLab</h2><BaKhoa bo={dang} /></div></section>
+}

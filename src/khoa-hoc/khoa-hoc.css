@@ -258,3 +258,17 @@ footer .nho { margin-left: auto }
 }
 @media (max-width: 380px) { .thanh-khoa small { display: none } .menu-khoa summary { font-size: 15.5px } .dau .rong:has(.menu-khoa) { gap: 8px } .dau .rong:has(.menu-khoa) .gon { padding-inline: 10px } }
 @media (max-width: 340px) { .menu-khoa summary::after { display: none } .dau .rong:has(.menu-khoa) .logo { font-size: 20px } }
+
+/* Thẻ khóa học: trang chủ và cuối các trang bán, luôn nằm trên nền navy */
+.ba-khoa { list-style: none; padding: 0; margin-top: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px }
+.ba-khoa a { display: flex; flex-direction: column; height: 100%; color: #d9deea; text-decoration: none }
+.ba-khoa img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: 12px; transition: transform .35s var(--em) }
+.ba-khoa a:hover img { transform: translateY(-4px) }
+.ba-khoa h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 22px; color: #fff; font-size: 23px }
+.ba-khoa p { margin-top: 10px } .ba-khoa .gia-khoa { margin-top: auto; padding-top: 16px }
+.gia-khoa b { color: #fff; font-size: 24px } .gia-khoa s { margin-left: 8px; color: #aab4cd }
+.ba-khoa .xem { margin-top: 12px; color: var(--vang-sang); font-weight: 600; text-decoration: underline; text-underline-offset: 4px }
+.khoa-khac { background: radial-gradient(60% 80% at 75% 50%, #1a2b5e, transparent), var(--navy-sau); color: #d9deea; padding-block: 96px }
+.khoa-khac h2 { color: #fff } .khoa-khac .ba-khoa { grid-template-columns: repeat(2, minmax(0, 480px)) }
+@media (min-width: 961px) { .thanh-khoa { position: sticky; top: 69px; z-index: 4 } html:has(.thanh-khoa) { scroll-padding-top: 144px } }
+@media (max-width: 960px) { .ba-khoa, .khoa-khac .ba-khoa { grid-template-columns: minmax(0, 1fr); gap: 48px } .khoa-khac { padding-block: 64px } }

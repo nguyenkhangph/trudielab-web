@@ -3,7 +3,7 @@ import BAI from './bai.json'
 import { GIA_SOM, GIA_THUONG, GIAM, GIAM_KHACH_CU, NHOM, nhomCua, SO_SUAT } from './cau-hinh.js'
 import { EMAIL, LINK_ZALO, SDT } from '../khoa-hoc/cau-hinh.js'
 import { goi, tien } from '../chung/goi.js'
-import ThanhKhoa from '../chung/ThanhKhoa.jsx'
+import ThanhKhoa, { KhoaKhac } from '../chung/ThanhKhoa.jsx'
 import Soi from '../chung/Soi.jsx'
 import HoTro from '../chung/HoTro.jsx'
 import { BieuMau } from '../chung/DangNhap.jsx'
@@ -190,6 +190,7 @@ export default function KhoaVideo() {
         </div></section>
 
         <section id="hoi-dap" className="rong hoi"><h2>Hỏi đáp</h2><div>{HOI.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>
+        <KhoaKhac dang={2} />
       </main>
       <footer className="rong">
         <Logo /><p><a href="/khoa-hoc/">Khóa AI cho người đi làm</a></p><p><a href="/khoa-ke-toan/">Khóa AI cho kế toán</a></p>

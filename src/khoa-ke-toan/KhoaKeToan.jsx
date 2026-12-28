@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import BAI from './bai.json'
 import { EMAIL, LINK_ZALO, SDT } from '../khoa-hoc/cau-hinh.js'
-import ThanhKhoa from '../chung/ThanhKhoa.jsx'
+import ThanhKhoa, { KhoaKhac } from '../chung/ThanhKhoa.jsx'
 import Soi from '../chung/Soi.jsx'
 import HoTro from '../chung/HoTro.jsx'
 
@@ -104,6 +104,7 @@ export default function KhoaKeToan() {
         </section>
 
         <section id="hoi-dap" className="rong hoi"><h2>Hỏi đáp</h2><div>{HOI.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>
+        <KhoaKhac dang={3} />
       </main>
       <footer className="rong">
         <Logo /><p><a href="/khoa-hoc/">Khóa AI cho người đi làm</a></p><p><a href="/khoa-video/">Khóa Làm video AI</a></p>

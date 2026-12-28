@@ -4,7 +4,7 @@ import { GIA_SOM, GIA_THUONG, GIAM, SO_SUAT, EMAIL, LINK_ZALO, NHOM, SDT } from 
 import { goi, tien, TRANG } from '../chung/goi.js'
 import Ban3D from './Ban3D.jsx'
 import { XEM_THU, xemThu } from './xem-thu.js'
-import ThanhKhoa from '../chung/ThanhKhoa.jsx'
+import ThanhKhoa, { KhoaKhac } from '../chung/ThanhKhoa.jsx'
 import Soi from '../chung/Soi.jsx'
 import HoTro from '../chung/HoTro.jsx'
 import { BieuMau } from '../chung/DangNhap.jsx'
@@ -289,6 +289,7 @@ export default function KhoaHoc() {
             {HOI.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
           </div>
         </section>
+        <KhoaKhac dang={1} />
       </main>
 
       <footer className="rong">

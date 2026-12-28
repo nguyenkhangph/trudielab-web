@@ -84,14 +84,6 @@
 .day .rong, .lien-he .rong { position: relative }
 .day h2, .lien-he h2 { color: #fff }
 .day p { margin-top: 16px } .day .hang { margin-top: 28px }
-.ba-khoa { list-style: none; padding: 0; margin-top: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px }
-.ba-khoa a { display: flex; flex-direction: column; height: 100%; color: #d9deea; text-decoration: none }
-.ba-khoa img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: 12px; transition: transform .35s var(--em) }
-.ba-khoa a:hover img { transform: translateY(-4px) }
-.ba-khoa h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 22px; color: #fff; font-size: 23px }
-.ba-khoa p { margin-top: 10px } .ba-khoa .gia-khoa { margin-top: auto; padding-top: 16px }
-.gia-khoa b { color: #fff; font-size: 24px } .gia-khoa s { margin-left: 8px; color: #aab4cd }
-.ba-khoa .xem { margin-top: 12px; color: var(--vang-sang); font-weight: 600; text-decoration: underline; text-underline-offset: 4px }
 
 .cach-lam { padding-bottom: 0 }
 .cach-lam ol { list-style: none; counter-reset: b; padding: 0; margin-top: 48px; display: grid; grid-template-columns: repeat(4, 1fr) }
@@ -137,7 +129,7 @@ footer > a { padding: 8px 0 }
   .ba { grid-template-columns: 1fr; gap: 16px }
 }
 @media (max-width: 960px) {
-  .mo-dau, .ba-khoa, .khang { grid-template-columns: minmax(0, 1fr); gap: 28px }
+  .mo-dau, .khang { grid-template-columns: minmax(0, 1fr); gap: 28px }
   .mo-dau { padding-block: 40px 0; gap: 0 } [data-roi] { height: 210px }
   .khang > img { max-width: 420px; position: static }
   .day, .lien-he { padding-block: 72px }
@@ -155,4 +147,3 @@ footer > a { padding: 8px 0 }
   .lien-he dd a { font-size: 21px }
 }
 @media (prefers-reduced-motion: reduce) { .viec li.dang i, .nut.duyet:not(:disabled) { animation: none } }
-@media (max-width: 960px) { .ba-khoa { gap: 48px } }
