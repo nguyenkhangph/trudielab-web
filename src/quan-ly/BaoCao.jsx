@@ -3,6 +3,8 @@ import BAI from '../khoa-hoc/bai.json'
 import { NHOM } from '../khoa-hoc/cau-hinh.js'
 import BAI2 from '../khoa-video/bai.json'
 import { NHOM as NHOM2, nhomCua } from '../khoa-video/cau-hinh.js'
+import BAI3 from '../khoa-ke-toan/bai.json'
+import { NHOM as NHOM3, nhomCua as nhomCua3 } from '../khoa-ke-toan/cau-hinh.js'
 import { goi, tien } from '../chung/goi.js'
 
 const dm = (s) => s.slice(8) + '/' + s.slice(5, 7)
@@ -70,7 +72,7 @@ export default function BaoCao() {
         <h2>Người nên nhắn</h2>
         <div className="ba-cot">
           <CanNhan ten="Chưa trả tiền" giai="Đã tạo tài khoản, chưa chuyển khoản." ds={b.choTra} khi={(n) => `Đăng ký ${cach(n.luc)}`}
-            tin={(n) => `Chào anh chị ${n.ten}, em ở TrudieLab. Em thấy mình đã tạo tài khoản khóa học AI cho người đi làm mà chưa vào học được. Anh chị có vướng ở bước chuyển khoản không, em hỗ trợ ạ.`} />
+            tin={(n) => `Chào anh chị ${n.ten}, em ở TrudieLab. Em thấy mình đã tạo tài khoản học ở TrudieLab mà chưa vào học được. Anh chị có vướng ở bước chuyển khoản không, em hỗ trợ ạ.`} />
           <CanNhan ten="Mua rồi chưa học" giai="Khóa đã mở hơn 1 ngày, chưa mở bài nào." ds={b.chuaHoc} khi={(n) => `Mở khóa ${cach(n.luc)}`}
             tin={(n) => `Chào anh chị ${n.ten}, em ở TrudieLab. Khóa học của mình đã mở rồi ạ, anh chị vào www.trudielab.com/hoc là học được. Mình bắt đầu từ bài Bắt đầu với Claude an toàn, khoảng 4 phút. Có vướng gì anh chị nhắn em nhé.`} />
           <CanNhan ten="Ngừng học" giai="Đã học dở, hơn 7 ngày chưa quay lại." ds={b.ngung} khi={(n) => `Xong ${n.xong} bài, học gần nhất ${cach(n.luc)}`}
@@ -87,13 +89,13 @@ export default function BaoCao() {
         </table></div>
       </section>
 
-      {p.vao2 > 0 && <section>
-        <h2>Từng bài khóa Làm video AI</h2><p>Trên {p.vao2} người vào học được khóa này.</p>
+      {[['Làm video AI', p.vao2, BAI2, NHOM2, nhomCua], ['AI cho kế toán', p.vao3, BAI3, NHOM3, nhomCua3]].map(([ten, vao, ds, nhom, cua]) => vao > 0 && <section key={ten}>
+        <h2>Từng bài khóa {ten}</h2><p>Trên {vao} người vào học được khóa này.</p>
         <div className="cuon"><table className="bai-bc"><thead><tr><th>Bài</th><th>Đã mở</th><th>Học xong</th></tr></thead>
-          {NHOM2.map((g) => <tbody key={g.ma}><tr><th colSpan={3} scope="colgroup">{g.ten}</th></tr>{BAI2.filter((x) => nhomCua(x) === g.ma).map((x) => { const [mo, xong] = b.bai[x.ma] || [0, 0]; return (
-            <tr key={x.ma}><td>{x.ten}</td>{[mo, xong].map((n, i) => <td key={i}><div className="thanh"><b>{n}</b><div><i style={{ width: `${n / p.vao2 * 100}%` }} /></div></div></td>)}</tr>) })}</tbody>)}
+          {nhom.map((g) => <tbody key={g.ma}><tr><th colSpan={3} scope="colgroup">{g.ten}</th></tr>{ds.filter((x) => cua(x) === g.ma).map((x) => { const [mo, xong] = b.bai[x.ma] || [0, 0]; return (
+            <tr key={x.ma}><td>{x.ten}</td>{[mo, xong].map((n, i) => <td key={i}><div className="thanh"><b>{n}</b><div><i style={{ width: `${n / vao * 100}%` }} /></div></div></td>)}</tr>) })}</tbody>)}
         </table></div>
-      </section>}
+      </section>)}
     </>
   )
 }

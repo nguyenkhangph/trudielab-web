@@ -9,21 +9,24 @@ import ChuanBi from './ChuanBi.jsx'
 import BaoCao from './BaoCao.jsx'
 import BAI from '../khoa-hoc/bai.json'
 import BAI2 from '../khoa-video/bai.json'
+import BAI3 from '../khoa-ke-toan/bai.json'
 import { goi, tien } from '../chung/goi.js'
 
 const ngay = (x) => x ? new Date(x).toLocaleString('vi-VN', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : ''
 const LYDO = { thieu_tien: 'Chuyển thiếu tiền', da_tra_roi: 'Trả hai lần', khong_khop: 'Không thấy mã đơn' }
-const trangThai = (n) => n.khoa ? (n.trang_thai === 'da_hoan' ? 'Đã hoàn tiền' : 'Đã khóa') : n.mo_khoa_luc ? 'Đang học' : n.trang_thai === 'da_hoan' ? 'Đã hoàn tiền' : n.ma_don ? 'Chờ trả tiền' : n.mo_khoa_2 || n.ma_don2 ? 'Không mua khóa này' : 'Mới đăng ký'
+const trangThai = (n) => n.khoa ? (n.trang_thai === 'da_hoan' ? 'Đã hoàn tiền' : 'Đã khóa') : n.mo_khoa_luc ? 'Đang học' : n.trang_thai === 'da_hoan' ? 'Đã hoàn tiền' : n.ma_don ? 'Chờ trả tiền' : n.mo_khoa_2 || n.ma_don2 || n.mo_khoa_3 || n.ma_don3 ? 'Không mua khóa này' : 'Mới đăng ký'
 
-const TEN_BAI = Object.fromEntries([...BAI, ...BAI2].map((x) => [x.ma, x.ten]))
-const tt2 = (n) => n.khoa ? 'Đã khóa' : n.mo_khoa_2 ? 'Đang học' : n.trang_thai2 === 'da_hoan' ? 'Đã hoàn tiền' : n.ma_don2 ? 'Chờ trả tiền' : ''
+const TEN_BAI = Object.fromEntries([...BAI, ...BAI2, ...BAI3].map((x) => [x.ma, x.ten]))
+// Các khóa thêm sau, mỗi khóa một dòng dưới tên người học
+const KHOA_THEM = [{ k: 2, ten: 'Làm video AI', goi: 'khóa video', so: BAI2.length }, { k: 3, ten: 'AI cho kế toán', goi: 'khóa kế toán', so: BAI3.length }]
+const ttKhoa = (n, k) => n.khoa ? 'Đã khóa' : n['mo_khoa_' + k] ? 'Đang học' : n['trang_thai' + k] === 'da_hoan' ? 'Đã hoàn tiền' : n['ma_don' + k] ? 'Chờ trả tiền' : ''
 
 // Mở bằng Excel được; chặn ô bắt đầu bằng = + - @ để Excel không hiểu nhầm thành công thức
 function taiCSV(ds) {
   const o = (x) => { const c = String(x ?? ''); return `"${(/^[=+\-@\t\r]/.test(c) ? "'" : '') + c.replace(/"/g, '""')}"` }
   const luc = (x) => x ? new Date(x).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' }) : ''
-  const hang = [['Họ tên', 'Email', 'Zalo', 'Công việc', 'Trạng thái', 'Mã đơn', 'Số tiền', 'Đăng ký lúc', 'Trả tiền lúc', 'Bài đã mở', 'Bài đã xong', 'Lượt tải file', 'Học gần nhất', 'Khóa video', 'Mã đơn khóa video', 'Số tiền khóa video', 'Trả tiền khóa video lúc', 'Bài video đã mở', 'Bài video đã xong'],
-    ...ds.map((n) => [n.ten, n.email, n.zalo, n.viec, trangThai(n), n.ma_don, n.so_tien, luc(n.tao_luc), luc(n.tra_luc), n.so_bai_xem, n.so_bai_xong, n.luot_tai, luc(n.hoat_dong_luc), tt2(n), n.ma_don2, n.so_tien2, luc(n.tra_luc2), n.so_bai_xem2, n.so_bai_xong2])]
+  const hang = [['Họ tên', 'Email', 'Zalo', 'Công việc', 'Trạng thái', 'Mã đơn', 'Số tiền', 'Đăng ký lúc', 'Trả tiền lúc', 'Bài đã mở', 'Bài đã xong', 'Lượt tải file', 'Học gần nhất', ...KHOA_THEM.flatMap(({ goi: g }) => [`Trạng thái ${g}`, `Mã đơn ${g}`, `Số tiền ${g}`, `Trả tiền ${g} lúc`, `Đã mở, ${g}`, `Đã xong, ${g}`])],
+    ...ds.map((n) => [n.ten, n.email, n.zalo, n.viec, trangThai(n), n.ma_don, n.so_tien, luc(n.tao_luc), luc(n.tra_luc), n.so_bai_xem, n.so_bai_xong, n.luot_tai, luc(n.hoat_dong_luc), ...KHOA_THEM.flatMap(({ k }) => [ttKhoa(n, k), n['ma_don' + k], n['so_tien' + k], luc(n['tra_luc' + k]), n['so_bai_xem' + k], n['so_bai_xong' + k]])])]
   const a = document.createElement('a')
   a.href = URL.createObjectURL(new Blob(['\ufeff' + hang.map((h) => h.map(o).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }))
   a.download = `Nguoi_hoc_TrudieLab_${new Date().toLocaleDateString('sv')}.csv`; a.click()
@@ -35,7 +38,7 @@ function ChiTiet({ x }) {
   if (!x.d) return <p>Đang mở</p>
   return <div className="chi-tiet">
     <div><h4>Bài đã mở</h4>{x.d.bai.length ? <ul>{x.d.bai.map((b) => <li key={b.ma}><span>{TEN_BAI[b.ma] || b.ma}</span><small>Mở {ngay(b.xem_luc)}{b.xong ? `, xong ${ngay(b.xong_luc)}` : ', chưa đánh dấu xong'}</small></li>)}</ul> : <p>Chưa mở bài nào.</p>}</div>
-    <div><h4>File đã tải</h4>{x.d.tai.length ? <ul>{x.d.tai.map((b) => <li key={b.ma}><span>{b.ma === 'TatCa' ? 'Cả bộ mẫu' : b.ma === 'PTatCa' ? 'Phiếu cả khóa video' : TEN_BAI[b.ma] || b.ma}</span><small>{b.lan} lần, gần nhất {ngay(b.luc)}</small></li>)}</ul> : <p>Chưa tải file nào.</p>}</div>
+    <div><h4>File đã tải</h4>{x.d.tai.length ? <ul>{x.d.tai.map((b) => <li key={b.ma}><span>{b.ma === 'TatCa' ? 'Cả bộ mẫu' : b.ma === 'PTatCa' ? 'Phiếu cả khóa video' : b.ma === 'KTatCa' ? 'Bộ file cả khóa kế toán' : TEN_BAI[b.ma] || b.ma}</span><small>{b.lan} lần, gần nhất {ngay(b.luc)}</small></li>)}</ul> : <p>Chưa tải file nào.</p>}</div>
   </div>
 }
 
@@ -58,12 +61,12 @@ function QuanLy() {
     </form></main>
   )
   if (!d) return <main className="cua">{loi ? <p className="loi">{loi}</p> : <p>Đang mở</p>}</main>
-  const t = tim.toLowerCase(), ds = d.nguoi.filter((n) => !t || [n.ten, n.email, n.zalo, n.ma_don, n.ma_don2].some((x) => (x || '').toLowerCase().includes(t)))
+  const t = tim.toLowerCase(), ds = d.nguoi.filter((n) => !t || [n.ten, n.email, n.zalo, n.ma_don, n.ma_don2, n.ma_don3].some((x) => (x || '').toLowerCase().includes(t)))
   return (
     <main className="rong ql">
       <div className="tieu"><h1>Quản lý khóa học</h1><a className="nut phu" href="/hoc/">Vào phòng học</a></div>
       <p className="lon">{d.soDon} đơn đã trả, thu {tien(d.doanhThu)}.</p>
-      <p>AI cho người đi làm: {d.ban1} đơn, đang bán {tien(d.gia)}, còn {d.suatCon} suất giá sớm.<br />Làm video AI: {d.khoa2.ban} đơn, {d.khoa2.moBan ? `đang bán ${tien(d.khoa2.gia)}, còn ${d.khoa2.suatCon} suất giá sớm` : 'chưa mở bán'}.</p>
+      <p>AI cho người đi làm: {d.ban1} đơn, đang bán {tien(d.gia)}, còn {d.suatCon} suất giá sớm.{KHOA_THEM.map(({ k, ten }) => { const x = d['khoa' + k]; return <Fragment key={k}><br />{ten}: {x.ban} đơn, {x.moBan ? `đang bán ${tien(x.gia)}, còn ${x.suatCon} suất giá sớm` : 'chưa mở bán'}.</Fragment> })}</p>
       <p>{d.cai.thu ? 'Email tự gửi cho học viên khi khóa học mở, và báo cho người bán khi có đơn mới. ' : 'Email xác nhận và email báo đơn chưa bật: cần đặt GMAIL_MAT_KHAU trên Vercel. '}
         {d.cai.thu && <button className="chep" onClick={async () => { const r = await lam('gui-thu', {}); if (r) setBao(`Đã gửi thư thử tới ${r.toi}. Không thấy thì xem mục Thư rác.`) }}>Gửi thư thử cho tôi</button>}</p>
       {bao && <p className="cho" role="status">{bao}</p>}
@@ -81,7 +84,7 @@ function QuanLy() {
             <tr>
               <td><b>{n.ten}</b><br />{n.email}<br /><small>{n.viec}</small></td><td>{n.zalo}</td><td>{trangThai(n)}{n.mo_khoa_luc && !n.khoa && <><br /><small>{n.thu_luc ? `Đã gửi email ${ngay(n.thu_luc)}` : 'Chưa gửi email'}</small></>}{n.trang_thai === 'da_tra' && !n.khoa && <><br /><small>{n.con_hoan ? 'Đủ điều kiện hoàn tiền' : 'Hết điều kiện hoàn tiền'}</small></>}</td>
               <td>{n.ma_don && <>{n.ma_don}<br />{tien(n.so_tien)}<br /><small>{ngay(n.tra_luc)}</small></>}</td>
-              <td>{n.so_bai_xong} trên 30 bài xong<br /><small>Đã mở {n.so_bai_xem} bài{n.hoat_dong_luc && `, học gần nhất ${ngay(n.hoat_dong_luc)}`}</small><br />{(n.so_bai_xem > 0 || n.so_bai_xem2 > 0 || n.luot_tai > 0) && <button className="chep" aria-expanded={xem?.id === n.id} onClick={() => moXem(n.id)}>{xem?.id === n.id ? 'Đóng' : 'Xem từng bài'}</button>}</td><td>{n.luot_tai} lượt</td>
+              <td>{n.so_bai_xong} trên 30 bài xong<br /><small>Đã mở {n.so_bai_xem} bài{n.hoat_dong_luc && `, học gần nhất ${ngay(n.hoat_dong_luc)}`}</small><br />{(n.so_bai_xem > 0 || n.so_bai_xem2 > 0 || n.so_bai_xem3 > 0 || n.luot_tai > 0) && <button className="chep" aria-expanded={xem?.id === n.id} onClick={() => moXem(n.id)}>{xem?.id === n.id ? 'Đóng' : 'Xem từng bài'}</button>}</td><td>{n.luot_tai} lượt</td>
               <td className="viec">{hoiLai?.id === n.id ? <>
                 <p>{hoiLai.chu}</p>
                 {hoiLai.nut.map(([c, duong, than]) => <button key={c} className="chep" onClick={() => lam(duong, { id: n.id, ...than })}>{c}</button>)}
@@ -93,14 +96,14 @@ function QuanLy() {
                 <button className="chep" onClick={async () => { const r = await lam('dat-lai', { id: n.id }); if (r) setLink({ ten: n.ten, url: `${window.location.origin}/hoc/#dat-lai-${r.ma}` }) }}>Đặt lại mật khẩu</button>
               </>}</td>
             </tr>
-            <tr className="hang-2">
-              <td colSpan={2}>Khóa Làm video AI</td><td>{tt2(n) || 'Chưa mua'}{n.trang_thai2 === 'da_tra' && n.mo_khoa_2 && <><br /><small>{n.con_hoan2 ? 'Đủ điều kiện hoàn tiền' : 'Hết điều kiện hoàn tiền'}</small></>}</td>
-              <td>{n.ma_don2 && <>{n.ma_don2}<br />{tien(n.so_tien2)}<br /><small>{ngay(n.tra_luc2)}</small></>}</td><td colSpan={2}>{n.mo_khoa_2 && `${n.so_bai_xong2} trên 24 bài xong, đã mở ${n.so_bai_xem2}`}</td>
-              <td className="viec">{hoiLai?.id === 'v' + n.id ? <>
-                <p>{hoiLai.chu}</p>{hoiLai.nut.map(([c, duong, than]) => <button key={c} className="chep" onClick={() => lam(duong, { id: n.id, khoaHoc: 2, ...than })}>{c}</button>)}<button className="chep" onClick={() => setHoiLai(null)}>Thôi</button>
-              </> : n.mo_khoa_2 ? <button className="chep" onClick={() => setHoiLai({ id: 'v' + n.id, chu: 'Đóng khóa video của người này? Khóa kia không bị ảnh hưởng.', nut: [['Đóng, đã hoàn tiền', 'khoa', { daHoanTien: true }], ['Chỉ đóng', 'khoa', {}]] })}>Đóng khóa video</button>
-                : <button className="chep" onClick={() => setHoiLai({ id: 'v' + n.id, chu: 'Mở khóa video cho người này?', nut: [['Mở, đã nhận tiền', 'mo-khoa', { daNhanTien: true }], ['Mở, tặng', 'mo-khoa', {}]] })}>Mở khóa video</button>}</td>
-            </tr>
+            {KHOA_THEM.map(({ k, ten, goi: g, so }) => { const id = `k${k}-${n.id}`, mo = n['mo_khoa_' + k]; return <tr key={k} className="hang-2">
+              <td colSpan={2}>Khóa {ten}</td><td>{ttKhoa(n, k) || 'Chưa mua'}{n['trang_thai' + k] === 'da_tra' && mo && <><br /><small>{n['con_hoan' + k] ? 'Đủ điều kiện hoàn tiền' : 'Hết điều kiện hoàn tiền'}</small></>}</td>
+              <td>{n['ma_don' + k] && <>{n['ma_don' + k]}<br />{tien(n['so_tien' + k])}<br /><small>{ngay(n['tra_luc' + k])}</small></>}</td><td colSpan={2}>{mo && `${n['so_bai_xong' + k]} trên ${so} bài xong, đã mở ${n['so_bai_xem' + k]}`}</td>
+              <td className="viec">{hoiLai?.id === id ? <>
+                <p>{hoiLai.chu}</p>{hoiLai.nut.map(([c, duong, than]) => <button key={c} className="chep" onClick={() => lam(duong, { id: n.id, khoaHoc: k, ...than })}>{c}</button>)}<button className="chep" onClick={() => setHoiLai(null)}>Thôi</button>
+              </> : mo ? <button className="chep" onClick={() => setHoiLai({ id, chu: `Đóng ${g} của người này? Khóa khác không bị ảnh hưởng.`, nut: [['Đóng, đã hoàn tiền', 'khoa', { daHoanTien: true }], ['Chỉ đóng', 'khoa', {}]] })}>Đóng {g}</button>
+                : <button className="chep" onClick={() => setHoiLai({ id, chu: `Mở ${g} cho người này?`, nut: [['Mở, đã nhận tiền', 'mo-khoa', { daNhanTien: true }], ['Mở, tặng', 'mo-khoa', {}]] })}>Mở {g}</button>}</td>
+            </tr> })}
             {xem?.id === n.id && <tr><td colSpan={7}><ChiTiet x={xem} /></td></tr>}
           </Fragment>))}</tbody></table></div>
         {!ds.length && <p>{tim ? 'Không tìm thấy ai.' : 'Chưa có ai đăng ký.'}</p>}

@@ -4,6 +4,7 @@ import '../chung/phong-chu.js'
 import '../khoa-hoc/khoa-hoc.css'
 import './chinh-sach.css'
 import * as V from '../khoa-video/cau-hinh.js'
+import * as T from '../khoa-ke-toan/cau-hinh.js'
 import { EMAIL, GIA_SOM, GIA_THUONG, LINK_ZALO, SDT, SO_SUAT } from '../khoa-hoc/cau-hinh.js'
 
 const Zalo = () => <a href={LINK_ZALO} target="_blank" rel="noreferrer">Zalo {SDT}</a>
@@ -12,12 +13,13 @@ const ChinhSach = () => (
     <header className="dau"><div className="rong"><a href="/" aria-label="Về trang chủ TrudieLab"><span className="logo">TrudieLab<i>.</i></span></a><nav aria-label="Trong trang"><a href="#hoan-tien">Hoàn tiền</a><a href="#bao-mat">Bảo mật</a></nav><a className="vao" href="/khoa-hoc/">Khóa học</a></div></header>
     <main className="rong doc">
       <h1>Điều khoản và chính sách bảo mật</h1>
-      <p className="nho">Áp dụng từ ngày 28/12/2026, cho hai khóa học AI cho người đi làm và Làm video AI với Claude trên trudielab.com.</p>
+      <p className="nho">Áp dụng từ ngày 28/12/2026, cho các khóa học AI cho người đi làm, Làm video AI với Claude và AI cho kế toán trên trudielab.com.</p>
 
       <h2>Mua khóa học</h2>
       <ul>
         <li>AI cho người đi làm: {GIA_SOM} cho {SO_SUAT} người mua đầu tiên, sau đó {GIA_THUONG}.</li>
         <li>Làm video AI với Claude: {V.GIA_SOM} cho {V.SO_SUAT} người mua đầu tiên, sau đó {V.GIA_THUONG}. Người đang học khóa AI cho người đi làm được giảm {V.GIAM_KHACH_CU}.</li>
+        <li>AI cho kế toán: {T.GIA_SOM} cho {T.SO_SUAT} người mua đầu tiên, sau đó {T.GIA_THUONG}. Áp dụng từ khi khóa mở bán.</li>
         <li>Học xong tất cả bài của một khóa, người học nhận một mã giảm 100.000đ cho khóa tiếp theo. Mã dùng một lần, chỉ cho tài khoản đã học, không cộng với ưu đãi học viên cũ và không đổi thành tiền.</li>
         <li>Mỗi khóa trả một lần, không thu phí hằng tháng.</li>
         <li>Đơn chưa thanh toán được giữ giá trong 24 giờ.</li>
@@ -36,7 +38,7 @@ const ChinhSach = () => (
         <li>Mỗi tài khoản dành cho một người học, đăng nhập được trên 3 thiết bị cùng lúc.</li>
         <li>Không chia sẻ tài khoản, không tải, quay màn hình, đăng lại hoặc bán lại video và bộ mẫu. Video trong phòng học hiện email của người đang xem. Tài khoản vi phạm có thể bị khóa.</li>
         <li>Bộ mẫu được dùng thoải mái cho công việc của bản thân và nơi làm việc.</li>
-        <li>AI có thể trả lời sai. Anh chị luôn kiểm tra lại số liệu, hợp đồng và nội dung trước khi gửi đi.</li>
+        <li>Khóa AI cho kế toán dạy cách tự soát, không thay kiểm toán, tư vấn thuế hay ý kiến của kế toán trưởng. AI có thể trả lời sai. Anh chị luôn kiểm tra lại số liệu, hợp đồng và nội dung trước khi gửi đi.</li>
       </ul>
 
       <h2 id="bao-mat">Thông tin TrudieLab lưu</h2>

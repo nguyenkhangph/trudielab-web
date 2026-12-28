@@ -9,18 +9,20 @@ import { baoCao, chiTiet, homQua } from '../may-chu/bao-cao.js'
 const GIA_SOM = Number(process.env.GIA_SOM || 690000)
 const GIA_THUONG = Number(process.env.GIA_THUONG || 1290000)
 const SO_SUAT = Number(process.env.SO_SUAT || 100)
-// Hai khóa dùng chung tài khoản. Bài và file của khóa 2 (Làm video AI) có mã bắt đầu bằng P.
+// Các khóa dùng chung tài khoản. Mã bài và file: khóa 2 (Làm video AI) bắt đầu bằng P, khóa 3 (AI cho kế toán) bắt đầu bằng K, còn lại là khóa 1.
 const KHOA = {
   1: { gia: [GIA_SOM, GIA_THUONG], suat: SO_SUAT, cot: 'mo_khoa_luc' },
   2: { gia: [Number(process.env.GIA2_SOM || 490000), Number(process.env.GIA2_THUONG || 990000)], suat: Number(process.env.SO_SUAT2 || 100), cot: 'mo_khoa_2', giamKhachCu: Number(process.env.GIAM_KHACH_CU || 100000) },
+  3: { gia: [Number(process.env.GIA3_SOM || 590000), Number(process.env.GIA3_THUONG || 890000)], suat: Number(process.env.SO_SUAT3 || 50), cot: 'mo_khoa_3' },
 }
-const SO_BAI_2 = 24
-const SO_BAI = { 1: 30, 2: SO_BAI_2 }
+const TEN_KHOA = { 1: 'AI cho người đi làm', 2: 'Làm video AI với Claude', 3: 'AI cho kế toán' }
+const SO_BAI = { 1: 30, 2: 24, 3: 11 }
 // Học xong cả một khóa được tặng mã giảm cho khóa tiếp theo
 const GIAM_HOC_XONG = Number(process.env.GIAM_HOC_XONG || 100000)
-const soKhoa = (x) => String(x) === '2' ? 2 : 1
-const khoaCuaMa = (ma) => /^P/.test(ma) ? 2 : 1
-const cungKhoa = (cot, k) => `(${cot} like 'P%') = (${k}=2)`
+const soKhoa = (x) => ({ 2: 2, 3: 3 })[String(x)] || 1
+const khoaCuaMa = (ma) => ({ P: 2, K: 3 })[ma[0]] || 1
+const KHOA_CUA = (cot) => `(case left(${cot},1) when 'P' then 2 when 'K' then 3 else 1 end)`
+const cungKhoa = (cot, k) => `${KHOA_CUA(cot)} = ${k}`
 const moBan = () => new Date(process.env.MO_BAN || '2026-12-24T00:00:00+07:00')
 
 // Điều kiện hoàn tiền: trong 7 ngày, mở không quá 5 bài, chưa tải file nào (d là đơn hàng)
@@ -58,14 +60,18 @@ async function maGiamCua(n, tienDo) {
   if (n.khoa) return []
   const lay = () => hoi("select m.ma, m.so_tien::int so_tien, m.tu_khoa, exists (select 1 from don_hang d where d.ma_giam=m.ma and d.trang_thai='da_tra') da_dung from ma_giam m where m.nguoi_id=$1 order by m.tu_khoa", [n.id])
   let ds = await lay()
-  const thieu = [1, 2].filter((k) => n[KHOA[k].cot] && !ds.some((m) => m.tu_khoa === k) && tienDo.filter((x) => x.xong && khoaCuaMa(x.ma) === k).length >= SO_BAI[k])
+  const thieu = [1, 2, 3].filter((k) => n[KHOA[k].cot] && !ds.some((m) => m.tu_khoa === k) && tienDo.filter((x) => x.xong && khoaCuaMa(x.ma) === k).length >= SO_BAI[k])
   for (const k of thieu) for (let i = 0; i < 5; i++) if (await mot('insert into ma_giam (ma, nguoi_id, tu_khoa, so_tien) values ($1,$2,$3,$4) on conflict do nothing returning ma', [maGiamMoi(), n.id, k, GIAM_HOC_XONG]) || (await lay()).some((m) => m.tu_khoa === k)) break
   if (thieu.length) ds = await lay()
   return ds.map((m) => ({ ma: m.ma, soTien: m.so_tien, tuKhoa: m.tu_khoa, daDung: m.da_dung }))
 }
 const tienDoCua = (n) => hoi('select ma, xong from tien_do where nguoi_id=$1', [n.id])
-// Khóa 2 chỉ nhận tiền khi đủ bài và đủ video, để không ai trả tiền mà chưa có gì học
-const khoa2SanSang = async () => (await mot("select count(video_id)::int n from bai_hoc where ma like 'P%'")).n >= SO_BAI_2
+// Khóa 2 và 3 chỉ nhận tiền khi đủ bài, đủ video và đủ file, để không ai trả tiền mà chưa có gì học
+const sanSang = async (k) => {
+  const x = await mot(`select (select count(video_id)::int from bai_hoc where ${KHOA_CUA('ma')}=$1) video, (select count(*)::int from tep where ${KHOA_CUA('ma')}=$1) tep`, [k])
+  return x.video >= SO_BAI[k] && (k === 2 || x.tep > SO_BAI[k])
+}
+const khoaBan = async (k, ban) => ({ gia: await giaHienTai(k), suatCon: Math.max(0, KHOA[k].suat - ban), moBan: await sanSang(k) })
 // Email thử thanh toán (biến EMAIL_THU): được mua trước ngày mở bán với giá 2.000đ. Bỏ biến là tắt.
 const laThu = (n) => !!process.env.EMAIL_THU && n.email === process.env.EMAIL_THU.trim().toLowerCase()
 async function layDon(n, k) {
@@ -96,8 +102,8 @@ const coThanhToan = () => !!(process.env.SO_TAI_KHOAN && process.env.NGAN_HANG &
 async function vaoQuanLy(mk) {
   if (!coQuanLy()) throw new Loi(503, 'Chưa đặt mật khẩu quản lý trên Vercel (QUAN_LY_MAT_KHAU, ít nhất 12 ký tự).')
   if (!bangNhau(mk, process.env.QUAN_LY_MAT_KHAU)) throw new Loi(401, 'Email hoặc mật khẩu chưa đúng.')
-  const n = await mot(`insert into nguoi_hoc (ten,email,zalo,viec,mat_khau,mo_khoa_luc,mo_khoa_2) values ('Quản lý',$1,'','Quản lý','-:-',now(),now())
-    on conflict (email) do update set mo_khoa_luc=coalesce(nguoi_hoc.mo_khoa_luc, now()), mo_khoa_2=coalesce(nguoi_hoc.mo_khoa_2, now()), khoa=false returning id`, [emailQuanLy()])
+  const n = await mot(`insert into nguoi_hoc (ten,email,zalo,viec,mat_khau,mo_khoa_luc,mo_khoa_2,mo_khoa_3) values ('Quản lý',$1,'','Quản lý','-:-',now(),now(),now())
+    on conflict (email) do update set mo_khoa_luc=coalesce(nguoi_hoc.mo_khoa_luc, now()), mo_khoa_2=coalesce(nguoi_hoc.mo_khoa_2, now()), mo_khoa_3=coalesce(nguoi_hoc.mo_khoa_3, now()), khoa=false returning id`, [emailQuanLy()])
   const d = new Headers({ 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' })
   d.append('Set-Cookie', await moPhien(n.id)); d.append('Set-Cookie', moQuanLy())
   return new Response('{"ok":true,"quanLy":true}', { headers: d })
@@ -123,8 +129,8 @@ const DUONG = {
     const kq = { dangKy: !!process.env.DATABASE_URL, thanhToan: coThanhToan() }
     // Giá và số suất thật để trang bán hiện đúng; lỗi thì trang dùng giá ghi sẵn
     if (kq.dangKy) try {
-      const [n, n2] = [await soDaBan(1), await soDaBan(2)]
-      Object.assign(kq, { gia: await giaHienTai(1), suatCon: Math.max(0, SO_SUAT - n), khoa2: { gia: await giaHienTai(2), suatCon: Math.max(0, KHOA[2].suat - n2), moBan: await khoa2SanSang() } })
+      const [n, n2, n3] = [await soDaBan(1), await soDaBan(2), await soDaBan(3)]
+      Object.assign(kq, { gia: await giaHienTai(1), suatCon: Math.max(0, SO_SUAT - n), khoa2: await khoaBan(2, n2), khoa3: await khoaBan(3, n3) })
     } catch (e) { console.error('san-sang', e.message) }
     return tra(kq)
   },
@@ -193,13 +199,13 @@ const DUONG = {
     const td = await tienDoCua(n)
     const h = await hoi(`select distinct on (d.khoa_hoc) d.khoa_hoc, ${CON_HOAN} con from don_hang d where d.nguoi_id=$1 and d.trang_thai='da_tra' order by d.khoa_hoc, d.id desc`, [n.id])
     const con = (k) => !!h.find((x) => x.khoa_hoc === k)?.con
-    return tra({ nguoi: { ten: n.ten, email: n.email }, quanLy: laQuanLy(req), daMua: !!n.mo_khoa_luc && !n.khoa, daMua2: !!n.mo_khoa_2 && !n.khoa, biKhoa: n.khoa, conHoanTien: con(1), conHoanTien2: con(2), maGiam: await maGiamCua(n, td), tienDo: Object.fromEntries(td.map((x) => [x.ma, x.xong])) })
+    return tra({ nguoi: { ten: n.ten, email: n.email }, quanLy: laQuanLy(req), daMua: !!n.mo_khoa_luc && !n.khoa, daMua2: !!n.mo_khoa_2 && !n.khoa, daMua3: !!n.mo_khoa_3 && !n.khoa, biKhoa: n.khoa, conHoanTien: con(1), conHoanTien2: con(2), conHoanTien3: con(3), maGiam: await maGiamCua(n, td), tienDo: Object.fromEntries(td.map((x) => [x.ma, x.xong])) })
   },
   'POST don-hang': async (req, b) => {
     const n = await canNguoi(req), k = soKhoa(b.khoa)
     if (n.khoa) throw new Loi(403, 'Tài khoản này đang bị khóa. Nhắn TrudieLab để được hỗ trợ.')
     if (n[KHOA[k].cot]) return tra({ daTra: true })
-    if (k === 2 ? !await khoa2SanSang() : Date.now() < moBan() && !laThu(n)) return tra({ chuaMoBan: true, moBan: moBan() })
+    if (k > 1 ? !await sanSang(k) : Date.now() < moBan() && !laThu(n)) return tra({ chuaMoBan: true, moBan: moBan() })
     const { SO_TAI_KHOAN: tk, NGAN_HANG: nh, CHU_TAI_KHOAN: chuTk } = process.env
     if (!tk || !nh) throw new Loi(503, 'Phần thanh toán chưa sẵn sàng. Nhắn TrudieLab để được hỗ trợ.')
     const d = await layDon(n, k)
@@ -263,24 +269,28 @@ const DUONG = {
   // ---- Quản lý
   'GET quan-ly': async (req) => {
     canQuanLy(req)
-    const nguoi = await hoi(`select n.id, n.ten, n.email, n.zalo, n.viec, n.tao_luc, n.mo_khoa_luc, n.mo_khoa_2, n.khoa, n.thu_luc, n.hoat_dong_luc,
-      (select count(*)::int from tien_do t where t.nguoi_id=n.id and t.xong and t.ma not like 'P%') so_bai_xong,
-      (select count(*)::int from tien_do t where t.nguoi_id=n.id and t.ma not like 'P%') so_bai_xem,
+    const nguoi = await hoi(`select n.id, n.ten, n.email, n.zalo, n.viec, n.tao_luc, n.mo_khoa_luc, n.mo_khoa_2, n.mo_khoa_3, n.khoa, n.thu_luc, n.hoat_dong_luc,
+      (select count(*)::int from tien_do t where t.nguoi_id=n.id and t.xong and t.ma !~ '^[PK]') so_bai_xong,
+      (select count(*)::int from tien_do t where t.nguoi_id=n.id and t.ma !~ '^[PK]') so_bai_xem,
       (select count(*)::int from tien_do t where t.nguoi_id=n.id and t.xong and t.ma like 'P%') so_bai_xong2,
       (select count(*)::int from tien_do t where t.nguoi_id=n.id and t.ma like 'P%') so_bai_xem2,
+      (select count(*)::int from tien_do t where t.nguoi_id=n.id and t.xong and t.ma like 'K%') so_bai_xong3,
+      (select count(*)::int from tien_do t where t.nguoi_id=n.id and t.ma like 'K%') so_bai_xem3,
       (select count(*)::int from luot_tai l where l.nguoi_id=n.id) luot_tai,
       (d.trang_thai='da_tra' and ${CON_HOAN}) con_hoan,
       d.ma ma_don, d.so_tien::int so_tien, d.trang_thai, d.tra_luc,
-      (e.trang_thai='da_tra' and ${CON_HOAN.replace(/\bd\./g, 'e.')}) con_hoan2, e.ma ma_don2, e.so_tien::int so_tien2, e.trang_thai trang_thai2, e.tra_luc tra_luc2
+      (e.trang_thai='da_tra' and ${CON_HOAN.replace(/\bd\./g, 'e.')}) con_hoan2, e.ma ma_don2, e.so_tien::int so_tien2, e.trang_thai trang_thai2, e.tra_luc tra_luc2,
+      (f.trang_thai='da_tra' and ${CON_HOAN.replace(/\bd\./g, 'f.')}) con_hoan3, f.ma ma_don3, f.so_tien::int so_tien3, f.trang_thai trang_thai3, f.tra_luc tra_luc3
       from nguoi_hoc n left join lateral (select * from don_hang where nguoi_id=n.id and khoa_hoc=1 order by (trang_thai='da_tra') desc, id desc limit 1) d on true
       left join lateral (select * from don_hang where nguoi_id=n.id and khoa_hoc=2 order by (trang_thai='da_tra') desc, id desc limit 1) e on true
+      left join lateral (select * from don_hang where nguoi_id=n.id and khoa_hoc=3 order by (trang_thai='da_tra') desc, id desc limit 1) f on true
       where n.email <> $1 order by n.id desc limit 1000`, [emailQuanLy()])
     const canXem = await hoi("select g.sepay_id::text id, g.so_tien::int so_tien, g.noi_dung, g.ket_qua, g.tao_luc, d.ma ma_don from giao_dich g left join don_hang d on d.id=g.don_id where g.ket_qua <> 'khop' order by g.tao_luc desc limit 100")
     const tong = await mot("select count(*)::int don, coalesce(sum(so_tien),0)::bigint::text tien from don_hang where trang_thai='da_tra'")
-    const kho = await mot('select (select count(*)::int from bai_hoc where ma not like \'P%\') bai, (select count(*)::int from tep where ma not like \'P%\') tep, (select count(video_id)::int from bai_hoc where ma not like \'P%\') video, (select count(*)::int from bai_hoc where ma like \'P%\') bai2, (select count(*)::int from tep where ma like \'P%\') tep2, (select count(video_id)::int from bai_hoc where ma like \'P%\') video2')
-    const [ban1, ban2] = [await soDaBan(1), await soDaBan(2)]
+    const kho = await mot('select ' + [["ma !~ '^[PK]'", ''], ["ma like 'P%'", 2], ["ma like 'K%'", 3]].map(([w, i]) => `(select count(*)::int from bai_hoc where ${w}) bai${i}, (select count(*)::int from tep where ${w}) tep${i}, (select count(video_id)::int from bai_hoc where ${w}) video${i}`).join(', '))
+    const [ban1, ban2, ban3] = [await soDaBan(1), await soDaBan(2), await soDaBan(3)]
     const e = process.env
-    return tra({ kho, cai: { nganHang: !!(e.SO_TAI_KHOAN && e.NGAN_HANG), sepay: !!(e.SEPAY_WEBHOOK_SECRET || e.SEPAY_API_KEY), bunny: !!(e.BUNNY_LIBRARY_ID && e.BUNNY_TOKEN_KEY), bunnyApi: !!e.BUNNY_API_KEY, thu: coThu(), moBan: moBan() }, nguoi, canXem, soDon: tong.don, doanhThu: Number(tong.tien), gia: await giaHienTai(1), suatCon: Math.max(0, SO_SUAT - ban1), ban1, khoa2: { ban: ban2, gia: await giaHienTai(2), suatCon: Math.max(0, KHOA[2].suat - ban2), moBan: await khoa2SanSang() } })
+    return tra({ kho, cai: { nganHang: !!(e.SO_TAI_KHOAN && e.NGAN_HANG), sepay: !!(e.SEPAY_WEBHOOK_SECRET || e.SEPAY_API_KEY), bunny: !!(e.BUNNY_LIBRARY_ID && e.BUNNY_TOKEN_KEY), bunnyApi: !!e.BUNNY_API_KEY, thu: coThu(), moBan: moBan() }, nguoi, canXem, soDon: tong.don, doanhThu: Number(tong.tien), gia: await giaHienTai(1), suatCon: Math.max(0, SO_SUAT - ban1), ban1, khoa2: { ban: ban2, ...await khoaBan(2, ban2) }, khoa3: { ban: ban3, ...await khoaBan(3, ban3) } })
   },
   'GET quan-ly/bao-cao': async (req) => { canQuanLy(req); return tra(await baoCao()) },
   'GET quan-ly/nguoi': async (req, _, u) => { canQuanLy(req); return tra(await chiTiet(Number(u.searchParams.get('id')) || 0)) },
@@ -302,18 +312,18 @@ const DUONG = {
   },
   'POST quan-ly/nap-bai': async (req, b) => {
     canQuanLy(req)
-    if (!Array.isArray(b.bai) || b.bai.length > 60 || !b.bai.every((x) => /^([NSVMO][1-9]|P(0[1-9]|1\d|2[0-4]))$/.test(x?.ma) && Array.isArray(x.lenh))) throw new Loi(400, 'File noi_dung.json chưa đúng.')
+    if (!Array.isArray(b.bai) || b.bai.length > 60 || !b.bai.every((x) => /^([NSVMO][1-9]|P(0[1-9]|1\d|2[0-4])|K(0\d|10))$/.test(x?.ma) && Array.isArray(x.lenh))) throw new Loi(400, 'File noi_dung.json chưa đúng.')
     await giaoTac(async (q) => { for (const x of b.bai) await q('insert into bai_hoc (ma, noi_dung) values ($1,$2) on conflict (ma) do update set noi_dung=excluded.noi_dung', [x.ma, x]) })
     return tra({ so: b.bai.length })
   },
   'POST quan-ly/nap-tep': async (req, b) => {
     canQuanLy(req)
-    const ten = chu(b.ten, 80), ma = /^Bo_mau_(?:\w*_)?(PTatCa|P\d\d|[NSVMO][1-9]|TatCa)\.zip$/.exec(ten)?.[1], dl = Buffer.from(String(b.b64 || ''), 'base64')
+    const ten = chu(b.ten, 80), ma = /^Bo_mau_(?:\w*_)?(PTatCa|P\d\d|KTatCa|K(?:0\d|10)|[NSVMO][1-9]|TatCa)\.zip$/.exec(ten)?.[1], dl = Buffer.from(String(b.b64 || ''), 'base64')
     if (!ma || dl.subarray(0, 2).toString() !== 'PK') throw new Loi(400, `File ${ten} không thuộc bộ mẫu.`)
     await hoi('insert into tep (ma, ten, du_lieu) values ($1,$2,$3) on conflict (ma) do update set ten=excluded.ten, du_lieu=excluded.du_lieu', [ma, ten, dl])
     return tra({ ok: true })
   },
-  // Video tải lên Bunny bằng tay với tên N1.mp4, S1.mp4, P01.mp4...; ở đây lấy mã và gắn vào từng bài
+  // Video tải lên Bunny bằng tay với tên N1.mp4, S1.mp4, P01.mp4, K00.mp4...; ở đây lấy mã và gắn vào từng bài
   'POST quan-ly/noi-video': async (req) => {
     canQuanLy(req)
     const { BUNNY_LIBRARY_ID: tv, BUNNY_API_KEY: khoa } = process.env
@@ -321,9 +331,9 @@ const DUONG = {
     const r = await fetch(`https://video.bunnycdn.com/library/${encodeURIComponent(tv)}/videos?itemsPerPage=100&orderBy=date`, { headers: { AccessKey: khoa, accept: 'application/json' } })
     if (!r.ok) throw new Loi(502, `Bunny từ chối (mã ${r.status}). Kiểm tra lại Library ID và API key.`)
     const thay = new Map()
-    for (const v of (await r.json()).items || []) { const m = /^([NSVMO][1-6]|P(?:0[1-9]|1\d|2[0-4]))(?![0-9])/i.exec(v.title || ''); if (m && !thay.has(m[1].toUpperCase())) thay.set(m[1].toUpperCase(), v.guid) }
+    for (const v of (await r.json()).items || []) { const m = /^([NSVMO][1-6]|P(?:0[1-9]|1\d|2[0-4])|K(?:0\d|10))(?![0-9])/i.exec(v.title || ''); if (m && !thay.has(m[1].toUpperCase())) thay.set(m[1].toUpperCase(), v.guid) }
     for (const [ma, id] of thay) await hoi('update bai_hoc set video_id=$2 where ma=$1', [ma, id])
-    return tra({ so: [...thay.keys()].filter((m) => khoaCuaMa(m) === 1).length, so2: [...thay.keys()].filter((m) => khoaCuaMa(m) === 2).length })
+    return tra({ so: [...thay.keys()].filter((m) => khoaCuaMa(m) === 1).length, so2: [...thay.keys()].filter((m) => khoaCuaMa(m) === 2).length, so3: [...thay.keys()].filter((m) => khoaCuaMa(m) === 3).length })
   },
   'POST quan-ly/mo-khoa': async (req, b) => {
     canQuanLy(req)
@@ -350,10 +360,10 @@ const DUONG = {
   'POST quan-ly/khoa': async (req, b) => {
     canQuanLy(req)
     await giaoTac(async (q) => {
-      // Đang học cả hai khóa, hoặc hoàn khóa 2: chỉ đóng khóa đó, tài khoản vẫn vào được
-      const k = soKhoa(b.khoaHoc), [n] = await q('select mo_khoa_2 from nguoi_hoc where id=$1 for update', [b.id])
-      if (k === 2) await q('update nguoi_hoc set mo_khoa_2=null where id=$1', [b.id])
-      else if (b.daHoanTien && n?.mo_khoa_2) await q('update nguoi_hoc set mo_khoa_luc=null where id=$1', [b.id])
+      // Còn khóa khác, hoặc hoàn khóa 2, 3: chỉ đóng khóa đó, tài khoản vẫn vào được
+      const k = soKhoa(b.khoaHoc), [n] = await q('select mo_khoa_2, mo_khoa_3 from nguoi_hoc where id=$1 for update', [b.id])
+      if (k > 1) await q(`update nguoi_hoc set ${KHOA[k].cot}=null where id=$1`, [b.id])
+      else if (b.daHoanTien && (n?.mo_khoa_2 || n?.mo_khoa_3)) await q('update nguoi_hoc set mo_khoa_luc=null where id=$1', [b.id])
       else await q('update nguoi_hoc set khoa=true where id=$1', [b.id])
       if (b.daHoanTien) await q("update don_hang set trang_thai='da_hoan', hoan_luc=now() where nguoi_id=$1 and khoa_hoc=$2 and trang_thai='da_tra'", [b.id, k])
     })
@@ -373,7 +383,7 @@ async function baoTienVao({ kq, don }, soTien) {
   if (!coThu()) return
   const n = await mot('select ten, email, zalo, viec from nguoi_hoc where id=$1', [don.nguoi_id])
   const dau = { khop: 'Có người mua khóa học', thieu_tien: 'Có người chuyển thiếu tiền, cần xem', da_tra_roi: 'Có người chuyển hai lần, cần xem' }[kq]
-  await guiBao(`${dau}: ${n.ten}, ${tien(soTien)}`, [['Khóa', don.khoa_hoc === 2 ? 'Làm video AI với Claude' : 'AI cho người đi làm'], ['Họ tên', n.ten], ['Zalo', n.zalo], ['Email', n.email], ['Công việc', n.viec || 'không ghi'], ['Mã đơn', don.ma], ['Giá đơn', tien(don.so_tien) + (don.ma_giam ? ` (đã trừ mã ${don.ma_giam})` : '')], ['Đã chuyển', tien(soTien)]])
+  await guiBao(`${dau}: ${n.ten}, ${tien(soTien)}`, [['Khóa', TEN_KHOA[don.khoa_hoc]], ['Họ tên', n.ten], ['Zalo', n.zalo], ['Email', n.email], ['Công việc', n.viec || 'không ghi'], ['Mã đơn', don.ma], ['Giá đơn', tien(don.so_tien) + (don.ma_giam ? ` (đã trừ mã ${don.ma_giam})` : '')], ['Đã chuyển', tien(soTien)]])
 }
 
 // Ngân hàng báo có tiền vào (SePay gọi). Mỗi giao dịch chỉ xử lý một lần.

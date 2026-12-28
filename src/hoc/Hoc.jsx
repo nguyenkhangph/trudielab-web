@@ -1,20 +1,27 @@
 import { useCallback, useEffect, useState } from 'react'
 import BAI1 from '../khoa-hoc/bai.json'
 import BAI2 from '../khoa-video/bai.json'
+import BAI3 from '../khoa-ke-toan/bai.json'
 import Soi from '../chung/Soi.jsx'
 import HoTro from '../chung/HoTro.jsx'
 import { EMAIL, LINK_ZALO, NHOM as NHOM1, SDT, TEN_NHAN, ZALO } from '../khoa-hoc/cau-hinh.js'
 import { NHOM as NHOM2, nhomCua } from '../khoa-video/cau-hinh.js'
+import { NHOM as NHOM3, nhomCua as nhomCua3 } from '../khoa-ke-toan/cau-hinh.js'
+import { useKhoa3 } from '../chung/da-mo.js'
 import { goi, laXemThu, tien, TRANG } from '../chung/goi.js'
 import { BieuMau } from '../chung/DangNhap.jsx'
 import KhungVideo from './KhungVideo.jsx'
 
-// Hai khóa dùng chung phòng học. Mở khóa 2 bằng /hoc/?khoa=video hoặc /hoc/#P01
+// Các khóa dùng chung phòng học. Mở khóa 2 bằng /hoc/?khoa=video hoặc /hoc/#P01, khóa 3 bằng /hoc/?khoa=ke-toan hoặc /hoc/#K00
 const KHOA = {
-  1: { ten: 'AI cho người đi làm', ds: BAI1, nhom: NHOM1, cua: (b) => b.ma[0], tatCa: 'TatCa', goi: 'Tải cả bộ mẫu 30 bài', phieu: 'Tải phiếu và file của bài', chep: 'Chép vào Claude, thay phần trong ngoặc vuông [ ] và số liệu ví dụ bằng thông tin của mình.', trang: TRANG.ban, da: 'daMua', hoan: 'conHoanTien' },
-  2: { ten: 'Làm video AI với Claude', ds: BAI2, nhom: NHOM2, cua: nhomCua, tatCa: 'PTatCa', goi: 'Tải phiếu của cả 24 bài', phieu: 'Tải phiếu của bài', chep: 'Mỗi khung ghi rõ gửi Claude hay gửi Google Flow. Thay phần trong ngoặc vuông [ ] bằng thông tin của mình.', trang: '/khoa-video/', da: 'daMua2', hoan: 'conHoanTien2' },
+  1: { ten: 'AI cho người đi làm', vao: '', ds: BAI1, nhom: NHOM1, cua: (b) => b.ma[0], tatCa: 'TatCa', goi: 'Tải cả bộ mẫu 30 bài', phieu: 'Tải phiếu và file của bài', chep: 'Chép vào Claude, thay phần trong ngoặc vuông [ ] và số liệu ví dụ bằng thông tin của mình.', trang: TRANG.ban, da: 'daMua', hoan: 'conHoanTien' },
+  2: { ten: 'Làm video AI với Claude', vao: '?khoa=video', ds: BAI2, nhom: NHOM2, cua: nhomCua, tatCa: 'PTatCa', goi: 'Tải phiếu của cả 24 bài', phieu: 'Tải phiếu của bài', chep: 'Mỗi khung ghi rõ gửi Claude hay gửi Google Flow. Thay phần trong ngoặc vuông [ ] bằng thông tin của mình.', trang: '/khoa-video/', da: 'daMua2', hoan: 'conHoanTien2' },
+  3: { ten: 'AI cho kế toán', vao: '?khoa=ke-toan', ds: BAI3, nhom: NHOM3, cua: nhomCua3, tatCa: 'KTatCa', goi: 'Tải cả bộ file và câu lệnh', phieu: 'Tải câu lệnh và file mẫu của bài', chep: 'Chép vào Claude. Đầu cuộc trò chuyện mới, dán thêm câu: Dùng code để đọc file và cộng trừ, không tính nhẩm.', trang: '/khoa-ke-toan/', da: 'daMua3', hoan: 'conHoanTien3' },
 }
-const khoaTuDiaChi = () => /^#P\d\d$/.test(window.location.hash) || new URLSearchParams(window.location.search).get('khoa') === 'video' ? 2 : /^#[NSVMO]\d$/.test(window.location.hash) ? 1 : 0
+const khoaTuDiaChi = () => {
+  const h = window.location.hash, q = new URLSearchParams(window.location.search).get('khoa')
+  return /^#K\d\d$/.test(h) ? 3 : /^#P\d\d$/.test(h) ? 2 : /^#[NSVMO]\d$/.test(h) ? 1 : { video: 2, 'ke-toan': 3 }[q] || 0
+}
 
 const phut = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 
@@ -234,8 +241,9 @@ export default function Hoc() {
   const [chua, setChua] = useState(false) // phần tài khoản chưa mở
   const [chonK, setChonK] = useState(khoaTuDiaChi)
   useEffect(() => { const f = () => { const x = khoaTuDiaChi(); if (x) setChonK(x) }; window.addEventListener('hashchange', f); return () => window.removeEventListener('hashchange', f) }, [])
-  const k = chonK || (t?.daMua2 && !t.daMua ? 2 : 1), K = KHOA[k], daCo = !!t?.[K.da]
-  const doiKhoa = (x) => { window.history.replaceState(null, '', window.location.pathname + (x === 2 ? '?khoa=video' : '')); setChonK(x); window.scrollTo(0, 0) }
+  const mo3 = useKhoa3()?.moBan || !!t?.daMua3
+  const k = chonK || [1, 2, 3].find((x) => t?.[KHOA[x].da]) || 1, K = KHOA[k], daCo = !!t?.[K.da]
+  const doiKhoa = (x) => { window.history.replaceState(null, '', window.location.pathname + KHOA[x].vao); setChonK(x); window.scrollTo(0, 0) }
   const taiLai = useCallback(async () => {
     try {
       if (!(await goi('san-sang')).dangKy) return setChua(true)
@@ -250,7 +258,7 @@ export default function Hoc() {
         <a href={K.trang} aria-label="Về trang giới thiệu khóa học"><span className="logo">TrudieLab<i>.</i></span></a>
         {t?.nguoi && <div className="ai"><span>{t.nguoi.ten}</span>{t.quanLy && <a href="/quan-ly/">Quản lý</a>}<button className="chu-nut" onClick={ra}>Đăng xuất</button></div>}
       </div></header>
-      {t?.nguoi && !t.biKhoa && <div className="rong chon-khoa" role="group" aria-label="Chọn khóa học">{[1, 2].map((x) => <button key={x} type="button" aria-pressed={x === k} onClick={() => doiKhoa(x)}>{KHOA[x].ten}{!t[KHOA[x].da] && <small>Chưa mua</small>}</button>)}<a href="/khoa-ke-toan/">AI cho kế toán<small>Sắp mở</small></a></div>}
+      {t?.nguoi && !t.biKhoa && <div className="rong chon-khoa" role="group" aria-label="Chọn khóa học">{(mo3 ? [1, 2, 3] : [1, 2]).map((x) => <button key={x} type="button" aria-pressed={x === k} onClick={() => doiKhoa(x)}>{KHOA[x].ten}{!t[KHOA[x].da] && <small>Chưa mua</small>}</button>)}{!mo3 && <a href="/khoa-ke-toan/">AI cho kế toán<small>Sắp mở</small></a>}</div>}
       {!daCo && <div className="nen-soi"><Soi sang cao={.55} /></div>}
       {chua ? <main className="cua"><div className="form"><h3>Phần học đang tạm nghỉ</h3><p>Anh chị quay lại sau ít phút, hoặc <Zalo>nhắn Zalo {SDT}</Zalo>.</p><a className="nut chinh" href={K.trang + '#dang-ky'}>Tới trang đăng ký</a></div></main>
         : loi ? <main className="cua"><div className="form"><h3>Chưa mở được trang</h3><p>{loi}</p><button className="nut chinh" onClick={taiLai}>Thử lại</button></div></main>

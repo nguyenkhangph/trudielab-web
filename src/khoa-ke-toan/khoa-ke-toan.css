@@ -8,4 +8,4 @@
   .mo-ke-toan .mo { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 32px 48px }
   .cap-bai { grid-template-columns: minmax(0, 1fr); gap: 36px }
 }
-@media (max-width: 560px) { .trang-ke-toan .dau .gon::after { content: 'Báo khi mở' } }
+@media (max-width: 560px) { .trang-ke-toan .dau .cho-mo::after { content: 'Báo khi mở' } }

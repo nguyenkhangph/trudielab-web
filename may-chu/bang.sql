@@ -63,3 +63,5 @@ create table if not exists ma_giam (
   unique (nguoi_id, tu_khoa)
 );
 alter table don_hang add column if not exists ma_giam text;
+-- Khóa 3: AI cho kế toán
+alter table nguoi_hoc add column if not exists mo_khoa_3 timestamptz;

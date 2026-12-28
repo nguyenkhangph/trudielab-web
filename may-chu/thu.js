@@ -10,13 +10,18 @@ const tien = (n) => Number(n).toLocaleString('vi-VN') + 'đ'
 const luc = (d) => new Date(d).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'short', timeStyle: 'short' })
 const WEB = 'https://www.trudielab.com', ZALO = 'https://zalo.me/0398568035'
 
+const KHOA = {
+  1: { ten: 'AI cho người đi làm', vao: '', nen: 'Nên bắt đầu từ bài Bắt đầu với Claude an toàn, khoảng 4 đến 5 phút, rồi chọn bài đúng việc mình đang làm.' },
+  2: { ten: 'Làm video AI với Claude', vao: '?khoa=video', nen: 'Nên học 5 bài Nền tảng trước, khoảng 15 phút, rồi chọn dự án đúng việc mình đang làm.' },
+  3: { ten: 'AI cho kế toán', vao: '?khoa=ke-toan', nen: 'Nên bắt đầu từ bài Chuẩn bị Claude, khoảng 2 phút, rồi học lần lượt vì các bài dùng chung một bộ số liệu.' },
+}
+
 // n: người học, d: đơn đã trả (không có khi được tặng)
 export function noiDung(n, d, k = 1) {
   const dong = d ? [['Mã đơn', d.ma], ['Số tiền', tien(d.so_tien)], ['Thời gian', luc(d.tra_luc || Date.now())]] : []
   dong.push(['Email đăng nhập', n.email])
-  const ten = k === 2 ? 'Làm video AI với Claude' : 'AI cho người đi làm', hoc = `${WEB}/hoc/${k === 2 ? '?khoa=video' : ''}`
+  const { ten, vao, nen } = KHOA[k], hoc = `${WEB}/hoc/${vao}`
   const mo = `${d ? 'TrudieLab đã nhận được học phí. ' : ''}Khóa học ${ten} của anh chị đã mở, vào học được ngay.`
-  const nen = k === 2 ? 'Nên học 5 bài Nền tảng trước, khoảng 15 phút, rồi chọn dự án đúng việc mình đang làm.' : 'Nên bắt đầu từ bài Bắt đầu với Claude an toàn, khoảng 4 đến 5 phút, rồi chọn bài đúng việc mình đang làm.'
   const quen = 'Đăng nhập bằng email ở trên và mật khẩu đã đặt lúc đăng ký. Quên mật khẩu thì nhắn Zalo 0398 568 035 để đặt lại.'
   const hoan = d ? 'Hoàn tiền trong 7 ngày kể từ lúc thanh toán, nếu mở không quá 5 bài và chưa tải file nào của bộ mẫu.' : ''
   const text = [`Chào anh chị ${n.ten},`, mo, dong.map(([a, b]) => `${a}: ${b}`).join('\n'), `Vào học: ${hoc}`, nen, quen, hoan && `${hoan} Xem điều kiện: ${WEB}/chinh-sach/`, 'Cần hỏi gì khi học, anh chị trả lời thư này hoặc nhắn Zalo 0398 568 035.', 'TrudieLab'].filter(Boolean).join('\n\n')

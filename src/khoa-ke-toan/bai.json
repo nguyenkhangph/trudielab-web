@@ -1,6 +1,6 @@
 [
  {
-  "so": 0,
+  "ma": "K00",
   "ten": "Chuẩn bị Claude cho việc kế toán",
   "giay": 113,
   "cb": [
@@ -10,7 +10,7 @@
   ]
  },
  {
-  "so": 1,
+  "ma": "K01",
   "ten": "Soát trước khi gửi sếp",
   "giay": 123,
   "cb": [
@@ -20,7 +20,7 @@
   ]
  },
  {
-  "so": 2,
+  "ma": "K02",
   "ten": "Chuẩn bị file, che dữ liệu",
   "giay": 139,
   "cb": [
@@ -30,7 +30,7 @@
   ]
  },
  {
-  "so": 3,
+  "ma": "K03",
   "ten": "Ghép hóa đơn giữa hai bảng kê",
   "giay": 138,
   "cb": [
@@ -40,7 +40,7 @@
   ]
  },
  {
-  "so": 4,
+  "ma": "K04",
   "ten": "Bảng giải thích chênh lệch",
   "giay": 125,
   "cb": [
@@ -50,7 +50,7 @@
   ]
  },
  {
-  "so": 5,
+  "ma": "K05",
   "ten": "Các báo cáo có khớp nhau không",
   "giay": 128,
   "cb": [
@@ -60,7 +60,7 @@
   ]
  },
  {
-  "so": 6,
+  "ma": "K06",
   "ten": "Khớp với sổ cái và tờ khai thuế",
   "giay": 129,
   "cb": [
@@ -70,7 +70,7 @@
   ]
  },
  {
-  "so": 7,
+  "ma": "K07",
   "ten": "Tìm số bất thường",
   "giay": 121,
   "cb": [
@@ -80,7 +80,7 @@
   ]
  },
  {
-  "so": 8,
+  "ma": "K08",
   "ten": "Số đầu năm và mẫu báo cáo mới",
   "giay": 128,
   "cb": [
@@ -90,7 +90,7 @@
   ]
  },
  {
-  "so": 9,
+  "ma": "K09",
   "ten": "Kiểm lại lời Claude, viết giải trình",
   "giay": 124,
   "cb": [
@@ -100,7 +100,7 @@
   ]
  },
  {
-  "so": 10,
+  "ma": "K10",
   "ten": "Năm lỗi hay bị bắt",
   "giay": 146,
   "cb": [
