@@ -16,6 +16,7 @@ export default defineConfig({
       input: {
         main: 'index.html',
         khoahoc: 'khoa-hoc/index.html',
+        khoavideo: 'khoa-video/index.html',
         hoc: 'hoc/index.html',
         quanly: 'quan-ly/index.html',
         chinhsach: 'chinh-sach/index.html',

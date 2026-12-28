@@ -1,0 +1,30 @@
+.mo-video .mo { grid-template-columns: 6fr 6fr; gap: 56px; padding-block: 56px 72px }
+.ba-mau { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: center }
+.ba-mau video { width: 100%; aspect-ratio: 9/16; object-fit: cover; border-radius: 16px; background: var(--nen2); box-shadow: var(--bong) }
+.ba-mau video:nth-child(2) { transform: scale(1.1); z-index: 1 }
+.luoi-mau { list-style: none; padding: 0; margin-top: 36px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 28px 18px }
+.luoi-mau b { display: block; margin-top: 12px; color: var(--navy); font-weight: 600; line-height: 1.35 }
+.luoi-mau small { color: var(--mo); font-size: 15.5px }
+.o-mau { position: relative; border-radius: 12px; overflow: hidden; background: var(--navy); aspect-ratio: 9/16 }
+.o-mau video { width: 100%; height: 100%; object-fit: cover }
+.o-mau button { position: absolute; inset: 0; width: 100%; border: 0; background: none; cursor: pointer; display: grid; place-items: end start; padding: 12px }
+.o-mau button:focus-visible { outline-offset: -4px }
+.o-mau button span { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--vang); color: var(--navy); transition: transform .25s var(--em) }
+.o-mau button:hover span { transform: scale(1.12) }
+.o-mau .phat { width: 26px; height: 26px; margin: 0 }
+#xem-thu.xem-thu { padding-block: 96px }
+.bon-phan { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 56px; margin-top: 40px }
+.bon-phan > div > p { margin: 4px 0 14px }
+.bon-phan summary { align-items: center; padding: 14px 0; font-weight: 500 }
+.bon-phan summary span { flex: 1 } .bon-phan summary small { font-size: 15.5px; font-weight: 400; color: var(--mo); font-variant-numeric: tabular-nums }
+.bon-phan em { font-style: normal; font-size: 15px; font-weight: 600; background: var(--vang-nhat); padding: 3px 8px; border-radius: 5px; margin-left: 10px; white-space: nowrap }
+.bon-phan details div { padding: 0 24px 20px 0; font-size: 17px } .bon-phan details p { padding: 0 } .bon-phan details ul { margin: 8px 0; padding-left: 20px }
+.nhan-gi { padding-block: 96px } .nhan-gi dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px } .nhan-gi dl div { padding: 20px 0 }
+@media (max-width: 960px) {
+  .mo-video .mo { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-block: 32px 48px }
+  .ba-mau { max-width: 520px; width: 100%; margin-inline: auto; gap: 12px; padding-inline: 8px }
+  .luoi-mau { grid-template-columns: repeat(4, 1fr) }
+  .bon-phan, .nhan-gi dl { grid-template-columns: minmax(0, 1fr) } .bon-phan { gap: 36px }
+  #xem-thu.xem-thu, .nhan-gi { padding-block: 64px }
+}
+@media (max-width: 560px) { .luoi-mau { grid-template-columns: 1fr 1fr; gap: 24px 14px } }

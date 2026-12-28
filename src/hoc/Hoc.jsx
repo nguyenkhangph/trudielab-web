@@ -1,10 +1,19 @@
 import { useCallback, useEffect, useState } from 'react'
-import BAI from '../khoa-hoc/bai.json'
+import BAI1 from '../khoa-hoc/bai.json'
+import BAI2 from '../khoa-video/bai.json'
 import Soi from '../chung/Soi.jsx'
 import HoTro from '../chung/HoTro.jsx'
-import { EMAIL, LINK_ZALO, NHOM, SDT, TEN_NHAN, ZALO } from '../khoa-hoc/cau-hinh.js'
+import { EMAIL, LINK_ZALO, NHOM as NHOM1, SDT, TEN_NHAN, ZALO } from '../khoa-hoc/cau-hinh.js'
+import { NHOM as NHOM2, nhomCua } from '../khoa-video/cau-hinh.js'
 import { goi, laXemThu, tien, TRANG } from '../chung/goi.js'
 import { BieuMau } from '../chung/DangNhap.jsx'
+
+// Hai khóa dùng chung phòng học. Mở khóa 2 bằng /hoc/?khoa=video hoặc /hoc/#P01
+const KHOA = {
+  1: { ten: 'AI cho người đi làm', ds: BAI1, nhom: NHOM1, cua: (b) => b.ma[0], tatCa: 'TatCa', goi: 'Tải cả bộ mẫu 30 bài', phieu: 'Tải phiếu và file của bài', chep: 'Chép vào Claude, thay phần trong ngoặc vuông [ ] và số liệu ví dụ bằng thông tin của mình.', trang: TRANG.ban, da: 'daMua', hoan: 'conHoanTien' },
+  2: { ten: 'Làm video AI với Claude', ds: BAI2, nhom: NHOM2, cua: nhomCua, tatCa: 'PTatCa', goi: 'Tải phiếu của cả 24 bài', phieu: 'Tải phiếu của bài', chep: 'Mỗi khung ghi rõ gửi Claude hay gửi Google Flow. Thay phần trong ngoặc vuông [ ] bằng thông tin của mình.', trang: '/khoa-video/', da: 'daMua2', hoan: 'conHoanTien2' },
+}
+const khoaTuDiaChi = () => /^#P\d\d$/.test(window.location.hash) || new URLSearchParams(window.location.search).get('khoa') === 'video' ? 2 : /^#[NSVMO]\d$/.test(window.location.hash) ? 1 : 0
 
 const phut = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 
@@ -20,11 +29,11 @@ function NutChep({ chu, nhan = 'Chép' }) {
 const Zalo = ({ children }) => <a href={LINK_ZALO} target="_blank" rel="noreferrer">{children}</a>
 
 // Lưu ảnh mã QR để chọn trong ứng dụng ngân hàng, dành cho người trả tiền bằng chính điện thoại đang xem
-function LuuQR({ ma }) {
+function LuuQR({ ma, k }) {
   const [tt, setTt] = useState('')
   const luu = async () => {
     try {
-      const r = await fetch('/api/qr')
+      const r = await fetch('/api/qr?khoa=' + k)
       if (!r.ok) throw new Error()
       const anh = await r.blob(), tep = new File([anh], `TrudieLab-${ma}.png`, { type: 'image/png' })
       if (navigator.canShare?.({ files: [tep] })) await navigator.share({ files: [tep] })
@@ -56,20 +65,21 @@ function CuaVao({ taiLai }) {
   )
 }
 
-function ThanhToan({ taiLai, biKhoa }) {
+function ThanhToan({ taiLai, biKhoa, k }) {
+  const K = KHOA[k]
   const [d, setD] = useState(null), [loi, setLoi] = useState('')
   const [hoiLau, setHoiLau] = useState(false), [kiem, setKiem] = useState('')
   useEffect(() => {
     if (biKhoa) return
-    goi('don-hang', {}).then((x) => x.daTra ? taiLai() : setD(x)).catch((e) => setLoi(e.message))
-  }, [biKhoa, taiLai])
+    goi('don-hang', { khoa: k }).then((x) => x.daTra ? taiLai() : setD(x)).catch((e) => setLoi(e.message))
+  }, [biKhoa, taiLai, k])
   // Tự hỏi máy chủ mỗi 4 giây xem tiền đã vào chưa
   useEffect(() => {
     if (!d?.ma || laXemThu) return
-    const t = setInterval(() => { if (!document.hidden) goi('toi').then((x) => x.daMua && taiLai()).catch(() => {}) }, 4000)
+    const t = setInterval(() => { if (!document.hidden) goi('toi').then((x) => x[K.da] && taiLai()).catch(() => {}) }, 4000)
     const l = setTimeout(() => setHoiLau(true), 180000)
     return () => { clearInterval(t); clearTimeout(l) }
-  }, [d, taiLai])
+  }, [d, taiLai, K])
 
   if (biKhoa) return <main className="cua"><div className="form"><h3>Tài khoản đang bị khóa</h3><p><Zalo>Nhắn Zalo {SDT}</Zalo> để được hỗ trợ.</p></div></main>
   if (loi) return <main className="cua"><div className="form"><h3>Chưa tạo được đơn</h3><p>{loi}</p><p>Cần hỗ trợ thì <Zalo>nhắn Zalo {SDT}</Zalo>.</p></div></main>
@@ -77,8 +87,8 @@ function ThanhToan({ taiLai, biKhoa }) {
   if (d.chuaMoBan) return (
     <main className="cua"><div className="form">
       <h3>Tài khoản đã sẵn sàng</h3>
-      <p>Khóa học tạm chưa nhận thanh toán. <Zalo>Nhắn Zalo {SDT}</Zalo> để TrudieLab báo khi mở lại.</p>
-      <a className="nut phu" href={TRANG.ban}>Xem lại 30 bài học</a>
+      <p>Khóa {K.ten} chưa nhận thanh toán. <Zalo>Nhắn Zalo {SDT}</Zalo> để TrudieLab báo khi mở lại.</p>
+      <a className="nut phu" href={K.trang}>Xem lại các bài học</a>
     </div></main>
   )
   const dong = [['Ngân hàng', d.nganHang], ['Số tài khoản', d.soTaiKhoan, 1], ['Chủ tài khoản', d.chuTaiKhoan], ['Số tiền', tien(d.soTien), String(d.soTien)], ['Nội dung', d.ma, 1]]
@@ -86,27 +96,28 @@ function ThanhToan({ taiLai, biKhoa }) {
     <main className="rong tra">
       <div>
         <h1>Quét mã để mở khóa học</h1>
+        <p className="lon"><b>{K.ten}</b></p>
         <p className="lon">Mở ứng dụng ngân hàng và quét mã. Số tiền và nội dung đã điền sẵn. Anh chị giữ nguyên nội dung chuyển khoản, vì hệ thống dựa vào đó để mở khóa học.</p>
         <table><tbody>{dong.filter((x) => x[1]).map(([n, g, c]) => <tr key={n}><th scope="row">{n}</th><td>{g}</td><td>{c && <NutChep chu={c === 1 ? g : c} />}</td></tr>)}</tbody></table>
         <p className="cho" role="status">Đang chờ tiền vào. Trang tự chuyển sang phần học, không cần tải lại.</p>
-        {!laXemThu && <button type="button" className="nut phu" onClick={() => { setKiem('Đang kiểm tra'); goi('toi').then((x) => x.daMua ? taiLai() : setKiem('Tiền chưa vào. Thường mất dưới 1 phút, anh chị đợi thêm chút nhé.')).catch((e) => setKiem(e.message)) }}>Tôi đã chuyển khoản</button>}
+        {!laXemThu && <button type="button" className="nut phu" onClick={() => { setKiem('Đang kiểm tra'); goi('toi').then((x) => x[K.da] ? taiLai() : setKiem('Tiền chưa vào. Thường mất dưới 1 phút, anh chị đợi thêm chút nhé.')).catch((e) => setKiem(e.message)) }}>Tôi đã chuyển khoản</button>}
         {kiem && <p role="status" className="kiem">{kiem}</p>}
         {hoiLau && <p>Đã chuyển mà vẫn chưa mở? <Zalo>Gửi ảnh giao dịch qua Zalo {SDT}</Zalo> kèm mã {d.ma}, TrudieLab mở giúp ngay khi thấy tin.</p>}
         {laXemThu && <button className="nut chinh" onClick={() => goi('gia-lap-tra-tien', {}).then(taiLai)}>Bản xem thử: giả lập đã chuyển tiền</button>}
       </div>
-      <div className="qr">{d.qr ? <img src={d.qr} width="340" height="340" alt={`Mã QR chuyển ${tien(d.soTien)}, nội dung ${d.ma}`} /> : <p>Mã QR thật hiện ở đây sau khi nối tài khoản ngân hàng</p>}<p className="nhan">Tài khoản nhận: <b>{TEN_NHAN}</b></p>{d.qr && <LuuQR ma={d.ma} />}</div>
+      <div className="qr">{d.qr ? <img src={d.qr} width="340" height="340" alt={`Mã QR chuyển ${tien(d.soTien)}, nội dung ${d.ma}`} /> : <p>Mã QR thật hiện ở đây sau khi nối tài khoản ngân hàng</p>}<p className="nhan">Tài khoản nhận: <b>{TEN_NHAN}</b></p>{d.qr && <LuuQR ma={d.ma} k={k} />}</div>
     </main>
   )
 }
 
-function TrongBai({ ma, xong, datXong, chon, conHoanTien }) {
+function TrongBai({ K, ma, xong, datXong, chon, conHoanTien }) {
   const [b, setB] = useState(null), [loi, setLoi] = useState('')
   useEffect(() => {
     let con = true
     goi('bai?ma=' + ma).then((x) => con && setB(x)).catch((e) => con && setLoi(e.message))
     return () => { con = false }
   }, [ma])
-  const i = BAI.findIndex((x) => x.ma === ma), sau = BAI[i + 1]
+  const i = K.ds.findIndex((x) => x.ma === ma), sau = K.ds[i + 1]
   const nen = import.meta.env.BASE_URL + 'khoa-hoc/'
   if (loi) return <p className="loi" role="alert">{loi}</p>
   if (!b) return <div className="khung cho-video" role="status">Đang mở bài</div>
@@ -126,10 +137,10 @@ function TrongBai({ ma, xong, datXong, chon, conHoanTien }) {
       </div>
       <section>
         <div className="tieu"><h2>Câu lệnh trong bài</h2>
-          {laXemThu ? <span className="nho">Nút tải bộ mẫu hiện ở bản chạy thật</span> : <a className="nut phu" href={'/api/tai?ma=' + ma}>Tải phiếu và file của bài</a>}</div>
-        <p>Chép vào Claude, thay phần trong ngoặc vuông [ ] và số liệu ví dụ bằng thông tin của mình.</p>
+          {laXemThu ? <span className="nho">Nút tải bộ mẫu hiện ở bản chạy thật</span> : <a className="nut phu" href={'/api/tai?ma=' + ma}>{K.phieu}</a>}</div>
+        <p>{K.chep}</p>
         {conHoanTien && <p className="nho">Lưu ý: tải file xuống thì không còn được hoàn tiền.</p>}
-        {b.lenh.map(([t, c]) => <div className="lenh" key={t}><div><h3>{t}</h3><NutChep chu={c} nhan="Chép câu lệnh" /></div><pre>{c}</pre></div>)}
+        {b.lenh.map(([t, c], j) => <div className="lenh" key={j}><div><h3>{t}</h3><NutChep chu={c} nhan="Chép câu lệnh" /></div><pre>{c}</pre></div>)}
       </section>
       <section className="hai-doan">
         <div><h4>Phần đầu</h4><ol>{b.cb.map((x) => <li key={x}>{x}</li>)}</ol></div>
@@ -141,17 +152,18 @@ function TrongBai({ ma, xong, datXong, chon, conHoanTien }) {
   )
 }
 
-const maTuHash = () => { const m = window.location.hash.slice(1); return BAI.some((x) => x.ma === m) ? m : null }
+const maTuHash = (ds) => { const m = window.location.hash.slice(1); return ds.some((x) => x.ma === m) ? m : null }
 
-function PhongHoc({ tienDo, conHoanTien }) {
+function PhongHoc({ K, tienDo, conHoanTien }) {
+  const BAI = K.ds, so = BAI.length
   const [td, setTd] = useState(tienDo), [loi, setLoi] = useState('')
-  const [ma, setMa] = useState(() => maTuHash() || (BAI.find((x) => !tienDo[x.ma]) || BAI[0]).ma)
+  const [ma, setMa] = useState(() => maTuHash(BAI) || (BAI.find((x) => !tienDo[x.ma]) || BAI[0]).ma)
   const [mo, setMo] = useState(false)
   useEffect(() => {
-    const f = () => { const m = maTuHash(); if (m) setMa(m) }
+    const f = () => { const m = maTuHash(BAI); if (m) setMa(m) }
     window.addEventListener('hashchange', f)
     return () => window.removeEventListener('hashchange', f)
-  }, [])
+  }, [BAI])
   const chon = (m) => { setMa(m); setMo(false); window.history.replaceState(null, '', '#' + m); window.scrollTo(0, 0) }
   const datXong = async (m, x) => {
     const cu = td; setLoi(''); setTd({ ...td, [m]: x })
@@ -161,16 +173,16 @@ function PhongHoc({ tienDo, conHoanTien }) {
   return (
     <main className="rong phong">
       <aside>
-        <p className="tien-do"><b>{soXong} trên 30 bài</b> đã xong</p>
-        <div className="vach" aria-hidden="true"><i style={{ width: `${soXong / 0.3}%` }} /></div>
-        {!laXemThu && <a className="ca-bo" href="/api/tai?ma=TatCa">Tải cả bộ mẫu 30 bài</a>}
+        <p className="tien-do"><b>{soXong} trên {so} bài</b> đã xong</p>
+        <div className="vach" aria-hidden="true"><i style={{ width: `${soXong / so * 100}%` }} /></div>
+        {!laXemThu && <a className="ca-bo" href={'/api/tai?ma=' + K.tatCa}>{K.goi}</a>}
         {!laXemThu && conHoanTien && <p className="nho">Tải xuống thì không còn được hoàn tiền.</p>}
         <p className="nho ho-tro">Hỏi đáp khi học: {ZALO ? <a href={`https://zalo.me/${ZALO}`} target="_blank" rel="noreferrer">Zalo {ZALO}</a> : <a href={`mailto:${EMAIL}`}>{EMAIL}</a>}</p>
         <button className="nut phu mo-ds" aria-expanded={mo} onClick={() => setMo(!mo)}>{mo ? 'Đóng danh sách bài' : 'Mở danh sách bài'}</button>
         <nav className={mo ? 'mo-ra' : ''} aria-label="Danh sách bài">
-          {NHOM.map((n) => (
+          {K.nhom.map((n) => (
             <div key={n.ma}><h2>{n.ten}</h2>
-              <ul>{BAI.filter((x) => x.ma[0] === n.ma).map((x) => (
+              <ul>{BAI.filter((x) => K.cua(x) === n.ma).map((x) => (
                 <li key={x.ma}><button aria-current={x.ma === ma ? 'true' : undefined} onClick={() => chon(x.ma)}>
                   <i className={td[x.ma] ? 'da' : ''} role="img" aria-label={td[x.ma] ? 'Đã xong' : 'Chưa xong'} /><span>{x.ten}</span><small>{phut(x.giay)}</small>
                 </button></li>
@@ -180,7 +192,7 @@ function PhongHoc({ tienDo, conHoanTien }) {
       </aside>
       <div>
         {loi && <p className="loi" role="alert">{loi}</p>}
-        <TrongBai key={ma} ma={ma} xong={td[ma]} datXong={datXong} chon={chon} conHoanTien={conHoanTien} />
+        <TrongBai key={ma} K={K} ma={ma} xong={td[ma]} datXong={datXong} chon={chon} conHoanTien={conHoanTien} />
       </div>
     </main>
   )
@@ -189,6 +201,10 @@ function PhongHoc({ tienDo, conHoanTien }) {
 export default function Hoc() {
   const [t, setT] = useState(null), [loi, setLoi] = useState('')
   const [chua, setChua] = useState(false) // phần tài khoản chưa mở
+  const [chonK, setChonK] = useState(khoaTuDiaChi)
+  useEffect(() => { const f = () => { const x = khoaTuDiaChi(); if (x) setChonK(x) }; window.addEventListener('hashchange', f); return () => window.removeEventListener('hashchange', f) }, [])
+  const k = chonK || (t?.daMua2 && !t.daMua ? 2 : 1), K = KHOA[k], daCo = !!t?.[K.da], coMot = !!(t?.daMua || t?.daMua2)
+  const doiKhoa = (x) => { window.history.replaceState(null, '', window.location.pathname + (x === 2 ? '?khoa=video' : '')); setChonK(x); window.scrollTo(0, 0) }
   const taiLai = useCallback(async () => {
     try {
       if (!(await goi('san-sang')).dangKy) return setChua(true)
@@ -200,17 +216,18 @@ export default function Hoc() {
   return (
     <>
       <header className="dau dau-hoc"><div className="rong">
-        <a href={TRANG.ban} aria-label="Về trang giới thiệu khóa học"><span className="logo">TrudieLab<i>.</i></span></a>
+        <a href={K.trang} aria-label="Về trang giới thiệu khóa học"><span className="logo">TrudieLab<i>.</i></span></a>
         {t?.nguoi && <div className="ai"><span>{t.nguoi.ten}</span>{t.quanLy && <a href="/quan-ly/">Quản lý</a>}<button className="chu-nut" onClick={ra}>Đăng xuất</button></div>}
       </div></header>
-      {!t?.daMua && <div className="nen-soi"><Soi sang cao={.55} /></div>}
-      {chua ? <main className="cua"><div className="form"><h3>Phần học đang tạm nghỉ</h3><p>Anh chị quay lại sau ít phút, hoặc <Zalo>nhắn Zalo {SDT}</Zalo>.</p><a className="nut chinh" href={TRANG.ban + '#dang-ky'}>Tới trang đăng ký</a></div></main>
+      {coMot && !t.biKhoa && <div className="rong chon-khoa" role="group" aria-label="Chọn khóa học">{[1, 2].map((x) => <button key={x} type="button" aria-pressed={x === k} onClick={() => doiKhoa(x)}>{KHOA[x].ten}{!t[KHOA[x].da] && <small>Chưa mua</small>}</button>)}</div>}
+      {!daCo && <div className="nen-soi"><Soi sang cao={.55} /></div>}
+      {chua ? <main className="cua"><div className="form"><h3>Phần học đang tạm nghỉ</h3><p>Anh chị quay lại sau ít phút, hoặc <Zalo>nhắn Zalo {SDT}</Zalo>.</p><a className="nut chinh" href={K.trang + '#dang-ky'}>Tới trang đăng ký</a></div></main>
         : loi ? <main className="cua"><div className="form"><h3>Chưa mở được trang</h3><p>{loi}</p><button className="nut chinh" onClick={taiLai}>Thử lại</button></div></main>
         : !t ? <main className="cua"><p role="status">Đang mở</p></main>
           : !t.nguoi ? <CuaVao taiLai={taiLai} />
-            : !t.daMua ? <ThanhToan taiLai={taiLai} biKhoa={t.biKhoa} />
-              : <PhongHoc tienDo={t.tienDo} conHoanTien={t.conHoanTien} />}
-      {!t?.daMua && <HoTro ngay />}
+            : !daCo ? <ThanhToan key={k} k={k} taiLai={taiLai} biKhoa={t.biKhoa} />
+              : <PhongHoc key={k} K={K} tienDo={t.tienDo} conHoanTien={t[K.hoan]} />}
+      {!daCo && <HoTro ngay />}
     </>
   )
 }

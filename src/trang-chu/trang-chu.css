@@ -149,3 +149,6 @@ footer > a { padding: 8px 0 }
   .lien-he dd a { font-size: 21px }
 }
 @media (prefers-reduced-motion: reduce) { .viec li.dang i, .nut.duyet:not(:disabled) { animation: none } }
+
+.khoa-moi { margin-top: 28px; padding-top: 20px; border-top: 1px solid rgb(255 255 255 / .2) }
+.khoa-moi a { color: var(--vang-sang) }

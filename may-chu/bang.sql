@@ -53,3 +53,6 @@ alter table nguoi_hoc add column if not exists hoat_dong_luc timestamptz;
 alter table tien_do add column if not exists xong_luc timestamptz;
 alter table don_hang add column if not exists hoan_luc timestamptz;
 create table if not exists bao_cao_ngay (ngay date primary key, gui_luc timestamptz not null default now());
+-- Khóa 2: Làm video AI với Claude
+alter table nguoi_hoc add column if not exists mo_khoa_2 timestamptz;
+alter table don_hang add column if not exists khoa_hoc smallint not null default 1;

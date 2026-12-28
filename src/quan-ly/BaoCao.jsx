@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import BAI from '../khoa-hoc/bai.json'
 import { NHOM } from '../khoa-hoc/cau-hinh.js'
+import BAI2 from '../khoa-video/bai.json'
+import { NHOM as NHOM2, nhomCua } from '../khoa-video/cau-hinh.js'
 import { goi, tien } from '../chung/goi.js'
 
 const dm = (s) => s.slice(8) + '/' + s.slice(5, 7)
@@ -59,7 +61,7 @@ export default function BaoCao() {
       </section>
 
       <section>
-        <h2>Từ đăng ký tới học xong</h2>
+        <h2>Từ đăng ký tới học xong khóa AI cho người đi làm</h2>
         <ol className="pheu">{PHEU.map(([t, n]) => <li key={t}><span>{t}</span><div><i style={{ width: `${phan(n)}%` }} /></div><b>{n}</b><small>{phan(n)}%</small></li>)}</ol>
         <p className="nho">Phần trăm tính trên số người đăng ký. Người được mở tặng cũng nằm trong số vào học được.</p>
       </section>
@@ -84,6 +86,14 @@ export default function BaoCao() {
             <tr key={x.ma}><td>{x.ten}</td>{[mo, xong].map((n, i) => <td key={i}><div className="thanh"><b>{n}</b><div><i style={{ width: `${p.vao ? n / p.vao * 100 : 0}%` }} /></div></div></td>)}</tr>) })}</tbody>)}
         </table></div>
       </section>
+
+      {p.vao2 > 0 && <section>
+        <h2>Từng bài khóa Làm video AI</h2><p>Trên {p.vao2} người vào học được khóa này.</p>
+        <div className="cuon"><table className="bai-bc"><thead><tr><th>Bài</th><th>Đã mở</th><th>Học xong</th></tr></thead>
+          {NHOM2.map((g) => <tbody key={g.ma}><tr><th colSpan={3} scope="colgroup">{g.ten}</th></tr>{BAI2.filter((x) => nhomCua(x) === g.ma).map((x) => { const [mo, xong] = b.bai[x.ma] || [0, 0]; return (
+            <tr key={x.ma}><td>{x.ten}</td>{[mo, xong].map((n, i) => <td key={i}><div className="thanh"><b>{n}</b><div><i style={{ width: `${n / p.vao2 * 100}%` }} /></div></div></td>)}</tr>) })}</tbody>)}
+        </table></div>
+      </section>}
     </>
   )
 }

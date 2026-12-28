@@ -133,6 +133,7 @@ export default function TrangChu() {
               <p>30 video ngắn, mỗi bài làm xong một việc như báo giá, công văn, đối chiếu công nợ, bài đăng, tính giá bán. Có phiếu bài học, câu lệnh và file mẫu để làm theo.</p>
               <p><s>{GIA_THUONG}</s> <b>{GIA_SOM}</b> cho {SO_SUAT} người đầu tiên. Đang mở bán, chuyển khoản xong vào học ngay.</p>
               <div className="hang"><a className="nut sang" href="/khoa-hoc/#xem-thu">Xem khóa học và 2 bài miễn phí</a></div>
+              <p className="khoa-moi"><b>Khóa mới: Làm video AI với Claude.</b> 24 bài tự làm video bán hàng, không cần máy quay. <a href="/khoa-video/">Xem video mẫu và 2 bài miễn phí</a></p>
             </div>
             <a href="/khoa-hoc/" tabIndex={-1} aria-hidden="true"><img src="/khoa-hoc/ban-gon.webp" alt="" loading="lazy" /></a>
           </div>
@@ -189,7 +190,7 @@ export default function TrangChu() {
 
       <footer className="rong">
         <Logo />
-        <a href="/khoa-hoc/">Khóa học</a><a href="/hoc/">Vào học</a><a href="/chinh-sach/">Điều khoản và bảo mật</a>
+        <a href="/khoa-hoc/">AI cho người đi làm</a><a href="/khoa-video/">Làm video AI</a><a href="/hoc/">Vào học</a><a href="/chinh-sach/">Điều khoản và bảo mật</a>
         <p className="nho">© 2026 TrudieLab</p>
       </footer>
       <HoTro />

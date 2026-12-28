@@ -1,0 +1,400 @@
+[
+ {
+  "ma": "P01",
+  "ten": "Quy trình 6 bước",
+  "giay": 159,
+  "kq": "Video quảng cáo trà 19 giây, làm trọn bằng AI",
+  "cb": [
+   "Chốt một người mua, một việc",
+   "Viết lời bằng Claude",
+   "Thu giọng bằng ElevenLabs",
+   "Tạo cảnh bằng Google Flow",
+   "Ghép trong CapCut",
+   "Soi lại rồi mới đăng"
+  ],
+  "nc": [
+   "Có giọng trước, hình vừa khít từng giây",
+   "Câu cuối nối lại câu đầu",
+   "Tạo dư, rồi bỏ bớt"
+  ],
+  "mau": "tra_sen"
+ },
+ {
+  "ma": "P02",
+  "ten": "Cài bốn công cụ",
+  "giay": 165,
+  "kq": "Bốn công cụ mở sẵn, dùng miễn phí để tập",
+  "cb": [
+   "Claude để viết",
+   "Google Flow để tạo hình",
+   "ElevenLabs để tạo giọng",
+   "CapCut trên máy tính để ghép"
+  ],
+  "nc": [
+   "Gửi cả loạt cảnh trong một tin nhắn",
+   "Cảnh lỗi được hoàn credit",
+   "Tải cả loạt bằng một lần bấm",
+   "Đặt tên file theo số cảnh"
+  ],
+  "mau": ""
+ },
+ {
+  "ma": "P03",
+  "ten": "Kịch bản và 3 giây đầu",
+  "giay": 161,
+  "kq": "Kịch bản 25 giây nghe như người thật nói",
+  "cb": [
+   "Năm câu mở đầu, đọc to rồi chọn",
+   "Kịch bản 25 giây, 6 cảnh",
+   "Lọc mùi máy"
+  ],
+  "nc": [
+   "Đếm tiếng trước, khỏi ép giọng sau",
+   "Đưa ví dụ thật, đừng tả giọng văn"
+  ],
+  "mau": ""
+ },
+ {
+  "ma": "P04",
+  "ten": "Câu lệnh bốn dòng",
+  "giay": 185,
+  "kq": "Cảnh quay ra đúng ý, ít phải tạo lại",
+  "cb": [
+   "Máy quay ở đâu, đi thế nào",
+   "Ai đang làm một việc gì",
+   "Bối cảnh: ở đâu, lúc nào",
+   "Ánh sáng và âm thanh"
+  ],
+  "nc": [
+   "Gắn mốc giây: một lần tạo, ba góc máy",
+   "Tả thứ muốn thấy, đừng viết thứ muốn cấm",
+   "Khóa nhân vật bằng một câu tả cố định"
+  ],
+  "mau": ""
+ },
+ {
+  "ma": "P05",
+  "ten": "Giọng đọc, nhạc và dựng",
+  "giay": 197,
+  "kq": "Giọng liền mạch, nhạc vừa đủ, có phụ đề",
+  "cb": [
+   "Viết đúng như lúc nói",
+   "Chọn bản nào trong hai bản?",
+   "Cắt hình sớm hơn tiếng một chút",
+   "Phụ đề miễn phí bằng file SRT"
+  ],
+  "nc": [
+   "Thu cả bài trong một lần",
+   "Nhạc nhỏ hơn giọng 18 dB",
+   "Giữ lại tiếng gốc của cảnh"
+  ],
+  "mau": ""
+ },
+ {
+  "ma": "P06",
+  "ten": "Quán cà phê",
+  "giay": 131,
+  "kq": "Video 13 giây bán cảm giác ngồi quán ngày mưa",
+  "cb": [
+   "Hỏi Claude một câu ngược",
+   "Năm cảnh, chỉ một cảnh cần ảnh mẫu"
+  ],
+  "nc": [
+   "Cho nghe trước khi nói",
+   "AI lo không khí, món thật thì chụp thật",
+   "Một câu lệnh, ba thời tiết"
+  ],
+  "mau": "hien_mua"
+ },
+ {
+  "ma": "P07",
+  "ten": "Mỹ phẩm, giữ đúng nhãn",
+  "giay": 282,
+  "kq": "Video mỹ phẩm giữ đúng từng chữ trên nhãn",
+  "cb": [
+   "Chuẩn bị ảnh",
+   "Nhờ Claude lên phân cảnh",
+   "Tạo cảnh trong Google Flow",
+   "Làm giọng đọc bằng ElevenLabs",
+   "Ghép trong CapCut"
+  ],
+  "nc": [
+   "Cảnh thấy nhãn thì đưa ảnh, cảnh khác thì tả bằng lời",
+   "Ảnh mẫu có dấu lạ thì video chép theo",
+   "Phóng to, đọc lại từng chữ ở đầu, giữa và cuối đoạn"
+  ],
+  "mau": "nhai_som"
+ },
+ {
+  "ma": "P08",
+  "ten": "Thời trang",
+  "giay": 142,
+  "kq": "Video váy lanh thấy rõ vải, nút và túi",
+  "cb": [
+   "Ảnh mẫu phải đủ từ cổ tới gấu",
+   "Đếm chi tiết, ghi thành số",
+   "Ba kiểu chuyển động là đủ"
+  ],
+  "nc": [
+   "Đếm, đừng ngắm",
+   "Đừng lấy người mẫu AI để nói về dáng mặc"
+  ],
+  "mau": "moc_nhien"
+ },
+ {
+  "ma": "P09",
+  "ten": "Đồ gia dụng",
+  "giay": 123,
+  "kq": "Video đèn bàn, máy quay đi vòng quanh sản phẩm",
+  "cb": [
+   "Hai ảnh: mặt trước và mặt sau",
+   "Câu lệnh xoay",
+   "Người ta mua vì tình huống"
+  ],
+  "nc": [
+   "Không có ảnh mặt sau, AI sẽ tự bịa",
+   "Soi ba điểm trước khi dùng"
+  ],
+  "mau": "dom_dom"
+ },
+ {
+  "ma": "P10",
+  "ten": "Phòng cho thuê",
+  "giay": 134,
+  "kq": "Video phòng trọ từ ảnh thật, ghi rõ giá",
+  "cb": [
+   "Ba tấm ảnh thật",
+   "Câu lệnh chỉ một dòng",
+   "Số ghi bằng CapCut, không để AI viết"
+  ],
+  "nc": [
+   "Tham chiếu và khung hình đầu tiên",
+   "Chỉ lấy khoảng 3 giây đầu"
+  ],
+  "mau": "phong_tro"
+ },
+ {
+  "ma": "P11",
+  "ten": "Homestay",
+  "giay": 130,
+  "kq": "Video homestay kể trọn một ngày",
+  "cb": [
+   "Viết lời theo dòng thời gian trong ngày",
+   "Ghép theo nhịp thở"
+  ],
+  "nc": [
+   "Ánh sáng đi một chiều",
+   "Giữ hai thứ lặp lại: sương và gỗ"
+  ],
+  "mau": "nha_suong"
+ },
+ {
+  "ma": "P12",
+  "ten": "Spa, lời chúc Tết gọi tên khách",
+  "giay": 138,
+  "kq": "Một video, nhiều lời chúc gọi đúng tên khách",
+  "cb": [
+   "Lời chúc nói về khách",
+   "Chọn cảnh có hơi ấm"
+  ],
+  "nc": [
+   "Một video, một trăm lời chúc",
+   "Thu tên một lần, rồi cắt ra",
+   "Lời về làm đẹp phải cẩn thận"
+  ],
+  "mau": "an_yen_1"
+ },
+ {
+  "ma": "P13",
+  "ten": "Trung tâm tiếng Anh",
+  "giay": 137,
+  "kq": "Video dạy một câu tiếng Anh, có người nói khớp môi",
+  "cb": [
+   "Một tình huống, đúng hai câu",
+   "Người dạy nghe lại câu tiếng Anh"
+  ],
+  "nc": [
+   "Google Flow tạo người nói tiếng Anh, khớp môi",
+   "Chừa khoảng lặng hai giây"
+  ],
+  "mau": "go_cua"
+ },
+ {
+  "ma": "P14",
+  "ten": "Giới thiệu công ty",
+  "giay": 132,
+  "kq": "Video công ty kể bằng một chi tiết riêng",
+  "cb": [
+   "Để Claude phỏng vấn mình",
+   "Kể một chi tiết thay cả công ty"
+  ],
+  "nc": [
+   "Phép thử đổi tên",
+   "Phân vai cho hình"
+  ],
+  "mau": "tan_moc"
+ },
+ {
+  "ma": "P15",
+  "ten": "Tuyển dụng",
+  "giay": 126,
+  "kq": "Video tuyển người nói thẳng việc và lương",
+  "cb": [
+   "Hỏi người đang làm hai câu",
+   "Ba dòng, hiện lên hình"
+  ],
+  "nc": [
+   "Lời mời phải dễ làm",
+   "Nói thẳng điều mệt nhất"
+  ],
+  "mau": "banh_mi"
+ },
+ {
+  "ma": "P16",
+  "ten": "Đào tạo nhân viên",
+  "giay": 134,
+  "kq": "Video 30 giây dán ở chỗ nhân viên hay làm sai",
+  "cb": [
+   "Hỏi người làm giỏi nhất",
+   "Claude chia thành từng bước",
+   "Cuối video hỏi một câu"
+  ],
+  "nc": [
+   "Đặt video ở nơi cần nó",
+   "Chỉ quay đúng chỗ hay sai"
+  ],
+  "mau": "ca_sang"
+ },
+ {
+  "ma": "P17",
+  "ten": "Báo cáo số liệu",
+  "giay": 136,
+  "kq": "Bảng số thành một biểu đồ chuyển động",
+  "cb": [
+   "Hỏi một câu thôi",
+   "Biểu đồ: nhờ Claude viết trang web",
+   "Mở trang, bấm phát, quay màn hình"
+  ],
+  "nc": [
+   "Bắt ghi rõ số lấy từ ô nào",
+   "Cho người xem đoán trước",
+   "Chỉ tô màu một cột"
+  ],
+  "mau": "bao_cao"
+ },
+ {
+  "ma": "P18",
+  "ten": "Kênh truyện hoạt hình",
+  "giay": 132,
+  "kq": "Một nhân vật giữ nguyên qua nhiều tập",
+  "cb": [
+   "Tạo ảnh nhân vật trước",
+   "Muốn, nhưng, nên"
+  ],
+  "nc": [
+   "Ba món đồ cố định",
+   "Mỗi tập một câu chuyện riêng",
+   "Cho nhân vật ít nói"
+  ],
+  "mau": "buu_ta_meo"
+ },
+ {
+  "ma": "P19",
+  "ten": "Kênh kiến thức",
+  "giay": 137,
+  "kq": "Video giải thích có hình, không cần lộ mặt",
+  "cb": [
+   "Hỏi Claude hai lần",
+   "Cảnh thật cho đẹp, sơ đồ cho hiểu"
+  ],
+  "nc": [
+   "Mở một khoảng trống",
+   "YouTube không cấm AI",
+   "Thêm một thứ chỉ mình có"
+  ],
+  "mau": "troi_do"
+ },
+ {
+  "ma": "P20",
+  "ten": "Tiếp thị liên kết",
+  "giay": 131,
+  "kq": "Video giúp người xem chọn đúng, công khai hoa hồng",
+  "cb": [
+   "Người mua hay thất vọng vì gì?",
+   "Hình nào được dùng?"
+  ],
+  "nc": [
+   "Chưa mua vẫn làm được video có ích",
+   "Nói cả khi nào không nên mua"
+  ],
+  "mau": "chon_den"
+ },
+ {
+  "ma": "P21",
+  "ten": "Quảng cáo trả tiền",
+  "giay": 135,
+  "kq": "Ba bản mở đầu để so xem bản nào hiệu quả",
+  "cb": [
+   "Một video, ba câu mở đầu",
+   "Đặt tên file để đọc lại được",
+   "Đọc số: ở lại, bấm vào, rồi mua"
+  ],
+  "nc": [
+   "Mỗi lần chỉ đổi một thứ",
+   "Chờ đủ người xem rồi mới so"
+  ],
+  "mau": "ba_mo_dau"
+ },
+ {
+  "ma": "P22",
+  "ten": "Đóng gói thành skill",
+  "giay": 125,
+  "kq": "Lần sau chỉ gõ tên món hàng là ra kịch bản",
+  "cb": [
+   "Nhờ Claude gói lại",
+   "Thử với một món hàng khác hẳn"
+  ],
+  "nc": [
+   "Skill là một tờ giấy dặn việc",
+   "Thêm những điều không được làm",
+   "Dán một ví dụ thật",
+   "Sửa tay hai lần thì viết vào skill"
+  ],
+  "mau": ""
+ },
+ {
+  "ma": "P23",
+  "ten": "Nhãn AI và bản quyền",
+  "giay": 138,
+  "kq": "Bốn câu tự soi trước khi đăng",
+  "cb": [
+   "Có ai nhầm đây là cảnh thật không?",
+   "Có mượn mặt hay giọng của ai không?",
+   "Nhạc có giấy phép không?",
+   "Lời hứa có làm được không?"
+  ],
+  "nc": [
+   "Năm giây cho chắc",
+   "Giữ hồ sơ cho từng video",
+   "Nhạc là chỗ hay bị nhất"
+  ],
+  "mau": ""
+ },
+ {
+  "ma": "P24",
+  "ten": "Lịch đăng và đọc số liệu",
+  "giay": 125,
+  "kq": "Lịch 4 tuần, 16 video, biết đổi điều gì",
+  "cb": [
+   "Bốn nhóm, mười sáu video",
+   "Xin Claude một bảng lịch",
+   "Cuối tuần, 15 phút"
+  ],
+  "nc": [
+   "Gom theo việc, đừng gom theo video",
+   "Video tốt nên dùng lại",
+   "Để ý chữ “một điều”"
+  ],
+  "mau": ""
+ }
+]

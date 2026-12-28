@@ -79,3 +79,9 @@ aside li button { transition: background-color .2s } aside li i { transition: ba
 }
 @keyframes nhip { 50% { opacity: .25; scale: .7 } }
 @keyframes bat { from { scale: .5 } 60% { scale: 1.2 } }
+
+/* Chọn khóa, chỉ hiện khi đã mua ít nhất một khóa */
+.chon-khoa { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 20px; width: min(1320px, 100% - 40px) }
+.chon-khoa button { min-height: 46px; padding: 8px 18px; border: 1.5px solid var(--ke); border-radius: 8px; background: var(--trang); color: var(--navy); font-weight: 600; cursor: pointer }
+.chon-khoa button:hover { border-color: var(--navy) } .chon-khoa [aria-pressed=true] { background: var(--navy); border-color: var(--navy); color: #fff }
+.chon-khoa small { margin-left: 8px; font-size: 15px; font-weight: 400; opacity: .8 }

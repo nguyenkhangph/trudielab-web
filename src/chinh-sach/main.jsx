@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import '../chung/phong-chu.js'
 import '../khoa-hoc/khoa-hoc.css'
 import './chinh-sach.css'
+import * as V from '../khoa-video/cau-hinh.js'
 import { EMAIL, GIA_SOM, GIA_THUONG, LINK_ZALO, SDT, SO_SUAT } from '../khoa-hoc/cau-hinh.js'
 
 const Zalo = () => <a href={LINK_ZALO} target="_blank" rel="noreferrer">Zalo {SDT}</a>
@@ -11,20 +12,22 @@ const ChinhSach = () => (
     <header className="dau"><div className="rong"><a href="/" aria-label="Về trang chủ TrudieLab"><span className="logo">TrudieLab<i>.</i></span></a><nav aria-label="Trong trang"><a href="#hoan-tien">Hoàn tiền</a><a href="#bao-mat">Bảo mật</a></nav><a className="vao" href="/khoa-hoc/">Khóa học</a></div></header>
     <main className="rong doc">
       <h1>Điều khoản và chính sách bảo mật</h1>
-      <p className="nho">Áp dụng từ ngày 24/12/2026, cho khóa học AI cho người đi làm trên trudielab.com.</p>
+      <p className="nho">Áp dụng từ ngày 28/12/2026, cho hai khóa học AI cho người đi làm và Làm video AI với Claude trên trudielab.com.</p>
 
       <h2>Mua khóa học</h2>
       <ul>
-        <li>Học phí {GIA_SOM} cho {SO_SUAT} người mua đầu tiên, sau đó {GIA_THUONG}. Trả một lần, không thu phí hằng tháng.</li>
+        <li>AI cho người đi làm: {GIA_SOM} cho {SO_SUAT} người mua đầu tiên, sau đó {GIA_THUONG}.</li>
+        <li>Làm video AI với Claude: {V.GIA_SOM} cho {V.SO_SUAT} người mua đầu tiên, sau đó {V.GIA_THUONG}. Người đang học khóa AI cho người đi làm được giảm {V.GIAM_KHACH_CU}.</li>
+        <li>Mỗi khóa trả một lần, không thu phí hằng tháng.</li>
         <li>Đơn chưa thanh toán được giữ giá trong 24 giờ.</li>
         <li>Khóa học tự mở khi tiền vào tài khoản. Nếu chuyển thiếu hoặc sai nội dung, nhắn <Zalo /> kèm ảnh giao dịch để được mở tay.</li>
-        <li>Được cập nhật bài học miễn phí trong 12 tháng khi phần mềm Claude thay đổi giao diện.</li>
-        <li>Phí dùng phần mềm Claude, nếu có, trả cho công ty Anthropic và không nằm trong học phí.</li>
+        <li>Khóa AI cho người đi làm được cập nhật bài học miễn phí trong 12 tháng khi phần mềm Claude thay đổi giao diện.</li>
+        <li>Phí dùng các phần mềm như Claude, Google Flow, ElevenLabs, CapCut, nếu có, trả cho công ty cung cấp và không nằm trong học phí.</li>
       </ul>
 
       <h2 id="hoan-tien">Hoàn tiền</h2>
-      <p>TrudieLab hoàn lại toàn bộ học phí khi đủ cả ba điều kiện:</p>
-      <ul><li>Trong 7 ngày kể từ lúc thanh toán.</li><li>Đã mở không quá 5 bài.</li><li>Chưa tải file nào của bộ mẫu.</li></ul>
+      <p>TrudieLab hoàn lại toàn bộ học phí khi đủ cả ba điều kiện, tính riêng cho từng khóa:</p>
+      <ul><li>Trong 7 ngày kể từ lúc thanh toán.</li><li>Đã mở không quá 5 bài.</li><li>Chưa tải file nào của bộ mẫu hoặc phiếu câu lệnh.</li></ul>
       <p>Nhắn <Zalo /> hoặc gửi email tới <a href={`mailto:${EMAIL}`}>{EMAIL}</a> kèm mã đơn.</p>
 
       <h2>Dùng tài khoản</h2>

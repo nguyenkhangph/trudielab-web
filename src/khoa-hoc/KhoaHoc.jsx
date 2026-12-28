@@ -293,6 +293,7 @@ export default function KhoaHoc() {
         <Logo />
         <p><a href={LINK_ZALO} target="_blank" rel="noreferrer">Zalo {SDT}</a></p>
         <p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+        <p><a href="/khoa-video/">Khóa Làm video AI</a></p>
         <p><a href="/chinh-sach/">Điều khoản và bảo mật</a></p>
         <p className="nho">Khóa học độc lập, không liên kết với Anthropic. Claude là thương hiệu của Anthropic.</p>
       </footer>
