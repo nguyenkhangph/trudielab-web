@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-const CHO = [['left', 5, 10], ['right', 6, 72], ['right', 9, 24], ['left', 7, 70], ['left', 26, 46], ['right', 5, 48], ['left', 9, 38], ['right', 24, 78], ['left', 24, 14]]
+const CHO = [['left', 5, 2.5], ['right', 6, 72], ['right', 9, 24], ['left', 7, 70], ['left', 26, 46], ['right', 5, 48], ['left', 9, 38], ['right', 24, 78], ['right', 5, 9]]
 
 // Email người học chạy trên video. Quay màn hình hay chụp lại thì bản đó vẫn mang email này.
 function DauTen({ email }) {
