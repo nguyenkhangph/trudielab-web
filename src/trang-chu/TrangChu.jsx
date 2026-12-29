@@ -86,6 +86,7 @@ export default function TrangChu() {
             <a href="#he-thong">Hệ thống AI</a>
             <a href="#website">Website</a>
             <a href="#nguoi-lam">Về chúng tôi</a>
+            <a href="/bai-viet/">Bài viết</a>
           </nav>
           <MenuKhoa />
           <Ngoai className="nut chinh gon" href={Z}>Nhắn Zalo</Ngoai>
@@ -186,7 +187,7 @@ export default function TrangChu() {
 
       <footer className="rong">
         <Logo />
-        <a href="/khoa-hoc/">AI cho người đi làm</a><a href="/khoa-video/">Làm video AI</a><a href="/khoa-ke-toan/">AI cho kế toán</a><a href="/hoc/">Vào học</a><a href="/chinh-sach/">Điều khoản và bảo mật</a>
+        <a href="/khoa-hoc/">AI cho người đi làm</a><a href="/khoa-video/">Làm video AI</a><a href="/khoa-ke-toan/">AI cho kế toán</a><a href="/bai-viet/">Bài viết</a><a href="/so-tay/">Sổ tay miễn phí</a><a href="/hoc/">Vào học</a><a href="/chinh-sach/">Điều khoản và bảo mật</a>
         <p className="nho">© 2026 TrudieLab</p>
       </footer>
       <HoTro />

@@ -5,6 +5,7 @@ import { EMAIL, LINK_ZALO, SDT } from '../khoa-hoc/cau-hinh.js'
 import { goi, tien } from '../chung/goi.js'
 import ThanhKhoa, { KhoaKhac } from '../chung/ThanhKhoa.jsx'
 import SoTay from '../chung/SoTay.jsx'
+import DocThem from '../chung/DocThem.jsx'
 import Soi from '../chung/Soi.jsx'
 import HoTro from '../chung/HoTro.jsx'
 import { BieuMau } from '../chung/DangNhap.jsx'
@@ -193,6 +194,7 @@ export default function KhoaVideo() {
         </div></section>
 
         <section id="hoi-dap" className="rong hoi"><h2>Hỏi đáp</h2><div>{HOI.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>
+        <DocThem k={2} />
         <KhoaKhac dang={2} />
       </main>
       <footer className="rong">

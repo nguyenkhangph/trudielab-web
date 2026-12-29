@@ -1,0 +1,25 @@
+.bai article { width: min(760px, 100% - 40px); margin: 0 auto; padding: 36px 0 72px }
+.bai h1, .ds-bai h1 { font-size: clamp(32px, 4.4vw, 50px) }
+.vet { display: flex; gap: 10px; font-size: 16px; margin-bottom: 22px }
+.tac-gia { margin: 16px 0 24px; font-size: 16.5px; color: var(--mo) }
+.tra-loi { font-size: 20px; line-height: 1.6; background: var(--vang-nhat); color: var(--navy); border-radius: 10px; padding: 22px 26px }
+.anh-bai { width: 100%; height: auto; margin: 28px 0 12px; border-radius: 10px; border: 1px solid var(--ke) }
+.bai article h2 { font-size: 29px; margin: 46px 0 14px } .bai article h3 { font-size: 20px; margin: 26px 0 8px }
+.than p, .than ul, .than ol { margin: 14px 0 } .than ul, .than ol { padding-left: 24px } .than li { padding: 5px 0 }
+.than pre { margin: 16px 0; padding: 18px 20px; background: var(--trang); border: 1px solid var(--ke); border-radius: 9px; font: 500 16.5px/1.6 'Be Vietnam Pro', system-ui, sans-serif; color: var(--navy); white-space: pre-wrap; overflow-wrap: anywhere }
+.than table { display: block; overflow-x: auto; border-collapse: collapse; margin: 18px 0; font-variant-numeric: tabular-nums }
+.than th, .than td { text-align: left; vertical-align: top; padding: 10px 18px 10px 0; border-bottom: 1px solid var(--ke); min-width: 84px } .than th { color: var(--mo); font-weight: 600 }
+.than .chu-y td { color: #a32a22; font-weight: 700 } .than .ghi { font-size: 16px; color: var(--mo) }
+.than blockquote { margin: 12px 0; padding: 16px 20px; background: var(--trang); border: 1px solid var(--ke); border-radius: 14px 14px 14px 4px }
+.moi { margin-top: 56px; padding: 28px; background: var(--nen2); border-radius: 12px } .bai .moi h2 { margin: 0 0 8px } .moi .hang { margin-top: 18px }
+.ds-bai { padding-block: 48px 88px } .ds-bai .lon { margin-top: 18px; max-width: 62ch }
+.the-bai { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 28px; margin-top: 34px }
+.the-bai a { display: block; text-decoration: none } .the-bai img { width: 100%; height: auto; aspect-ratio: 8/5; object-fit: cover; object-position: top; border: 1px solid var(--ke); border-radius: 9px }
+.the-bai b { display: block; margin: 14px 0 6px; font-size: 19px; line-height: 1.35; color: var(--navy) } .the-bai a:hover b { text-decoration: underline; text-decoration-color: var(--vang) } .the-bai span { font-size: 16.5px; color: var(--mo) }
+.bai > .rong { padding-bottom: 88px }
+.doc-them ul { list-style: none; padding: 0; margin-top: 22px; border-top: 1px solid var(--ke) } .doc-them li { border-bottom: 1px solid var(--ke) } .doc-them li a { display: block; padding: 15px 0; font-weight: 600; text-decoration: none } .doc-them li a:hover { text-decoration: underline }
+.doc-them { padding-bottom: 88px } .doc-them > p { margin-top: 16px }
+@media (max-width: 900px) { .the-bai { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+@media (max-width: 560px) { .the-bai { grid-template-columns: minmax(0, 1fr) } .bai article { padding-top: 22px } .tra-loi { font-size: 18.5px; padding: 18px 20px } .bai article h2 { font-size: 25px } }
+@media (max-width: 960px) { .dau .rong:has(.so) nav { display: none } .dau .so { margin-left: auto } }
+@media (max-width: 560px) { .dau .so::after { content: 'Sổ tay miễn phí' } .than th, .than td { min-width: 0; padding-right: 12px; font-size: 16.5px } }

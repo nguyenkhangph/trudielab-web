@@ -6,6 +6,7 @@ import Ban3D from './Ban3D.jsx'
 import { XEM_THU, xemThu } from './xem-thu.js'
 import ThanhKhoa, { KhoaKhac } from '../chung/ThanhKhoa.jsx'
 import SoTay from '../chung/SoTay.jsx'
+import DocThem from '../chung/DocThem.jsx'
 import Soi from '../chung/Soi.jsx'
 import HoTro from '../chung/HoTro.jsx'
 import { BieuMau } from '../chung/DangNhap.jsx'
@@ -292,6 +293,7 @@ export default function KhoaHoc() {
             {HOI.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
           </div>
         </section>
+        <DocThem k={1} />
         <KhoaKhac dang={1} />
       </main>
 

@@ -1,0 +1,14 @@
+// Danh sách bài viết. Thêm bài: thêm một dòng ở đây, một mục cùng tên trong bai.js và một ảnh public/bai-viet/<duong>.webp
+// khoa: khóa học liên quan (1 người đi làm, 2 video, 3 kế toán)
+export const DS = [
+  { duong: 'bao-cao-lech-so-chia-het-cho-9', ten: 'Báo cáo lệch số chia hết cho 9: cách tìm lỗi gõ đảo số', mo: 'Vì sao số lệch chia hết cho 9 thường do gõ đảo hai chữ số, công thức Excel để thử nhanh và khi nào mẹo này không đúng.', khoa: 3, ngay: '2026-12-29' },
+  { duong: 'doi-chieu-bang-ke-hoa-don-dau-vao', ten: 'Đối chiếu bảng kê hóa đơn đầu vào bằng Excel và AI', mo: 'Tạo khóa ghép, chia bốn nhóm, cộng kiểm tra. Có công thức Excel và câu lệnh cho AI, kèm ví dụ tổng lệch 2 triệu mà sót 5 hóa đơn.', khoa: 3, ngay: '2026-12-29' },
+  { duong: 'quy-tien-mat-am-giua-thang', ten: 'Quỹ tiền mặt âm giữa tháng: cách phát hiện bằng Excel', mo: 'Cuối tháng quỹ còn 540 triệu nhưng ngày 12 lại âm 65 triệu. Cách cộng số dư từng ngày, công thức Excel và bốn chỗ cần xem.', khoa: 3, ngay: '2026-12-29' },
+  { duong: 'ai-co-cong-sai-so-khong', ten: 'AI có cộng sai số không? Cách để Claude tính đúng file Excel', mo: 'Vì sao AI có thể cộng sai, câu dặn để nó tính bằng máy thay vì nhẩm, và ba bước kiểm lại trong Excel.', khoa: 3, ngay: '2026-12-29' },
+  { duong: 'che-du-lieu-truoc-khi-dua-len-ai', ten: 'Che dữ liệu công ty trước khi đưa lên AI: 6 chỗ hay lộ', mo: 'Cách thay tên khách bằng mã trong Excel và 6 chỗ hay bị quên: diễn giải, tên file, tên sheet, sheet ẩn, ghi chú, thông tin tác giả.', khoa: 3, ngay: '2026-12-29' },
+  { duong: 'viet-email-bao-gia-bang-ai', ten: 'Viết email báo giá bằng AI: câu lệnh mẫu tiếng Việt', mo: 'Câu lệnh chép là dùng, cách để AI không tự thêm ưu đãi hay tự đặt giá, và 5 chỗ phải kiểm trước khi gửi khách.', khoa: 1, ngay: '2026-12-29' },
+  { duong: 'cach-tinh-gia-ban-shopee-tiktok-shop', ten: 'Cách tính giá bán trên Shopee, TikTok Shop để không lỗ', mo: 'Công thức giá thấp nhất khi phí sàn tính theo giá bán, ví dụ món 189.000đ, tính cả lúc giảm giá và đơn hoàn. Có công thức Excel.', khoa: 1, ngay: '2026-12-29' },
+  { duong: 'tra-loi-khach-phan-nan-giao-hang-tre', ten: 'Trả lời khách phàn nàn giao hàng trễ: mẫu tin nhắn Zalo', mo: 'Bốn ý cần có theo thứ tự, ba mẫu tin nhắn cho ba tình huống và những câu nên tránh. Kèm câu lệnh để AI soạn giúp.', khoa: 1, ngay: '2026-12-29' },
+  { duong: 'cau-lenh-tao-video-ai', ten: 'Cách viết câu lệnh tạo video AI: công thức 4 dòng', mo: 'Máy quay, hành động, bối cảnh, ánh sáng và âm thanh. Có mẫu tiếng Anh kèm nghĩa cho quán cà phê và ba lỗi làm cảnh bị hỏng.', khoa: 2, ngay: '2026-12-29' },
+  { duong: 'claude-la-gi-dung-o-viet-nam', ten: 'Claude là gì? Dùng ở Việt Nam thế nào, miễn phí tới đâu', mo: 'Claude làm được gì cho người đi làm, dùng tiếng Việt ra sao, bản miễn phí có gì và ba điều nên biết trước khi đưa việc thật vào.', khoa: 1, ngay: '2026-12-29' },
+]

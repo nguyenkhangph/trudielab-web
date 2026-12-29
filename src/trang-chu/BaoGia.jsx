@@ -16,10 +16,10 @@ const tinh1 = () => matchMedia('(prefers-reduced-motion: reduce)').matches // mÃ
 const NHIP = [900, 1500, 1500, 1500]
 
 export default function BaoGia() {
-  const [b, setB] = useState(() => (tinh1() ? 4 : 0)), [ck, setCk] = useState(5), [chay, setChay] = useState(false)
+  const [b, setB] = useState(0), [ck, setCk] = useState(5), [chay, setChay] = useState(false)
   const khung = useRef(null), t = tinh(ck)
   useEffect(() => {
-    if (tinh1()) return
+    if (tinh1()) { const h = setTimeout(() => setB(4)); return () => clearTimeout(h) }
     const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setChay(true); o.disconnect() } }, { threshold: .3 })
     o.observe(khung.current)
     return () => o.disconnect()

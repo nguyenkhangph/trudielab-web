@@ -4,6 +4,7 @@ import { GIA_SOM, GIA_THUONG, GIAM, NHOM, SO_SUAT } from './cau-hinh.js'
 import { EMAIL, LINK_ZALO, SDT } from '../khoa-hoc/cau-hinh.js'
 import ThanhKhoa, { KhoaKhac } from '../chung/ThanhKhoa.jsx'
 import SoTay from '../chung/SoTay.jsx'
+import DocThem from '../chung/DocThem.jsx'
 import Soi from '../chung/Soi.jsx'
 import HoTro from '../chung/HoTro.jsx'
 import { BieuMau } from '../chung/DangNhap.jsx'
@@ -142,6 +143,7 @@ export default function KhoaKeToan() {
         </div></section>
 
         <section id="hoi-dap" className="rong hoi"><h2>Hỏi đáp</h2><div>{HOI.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>
+        <DocThem k={3} />
         <KhoaKhac dang={3} />
       </main>
       <footer className="rong">

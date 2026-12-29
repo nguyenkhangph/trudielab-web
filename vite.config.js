@@ -21,6 +21,7 @@ export default defineConfig({
         hoc: 'hoc/index.html',
         quanly: 'quan-ly/index.html',
         sotay: 'so-tay/index.html',
+        baiviet: 'bai-viet/index.html',
         chinhsach: 'chinh-sach/index.html',
       },
     },

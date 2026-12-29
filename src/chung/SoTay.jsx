@@ -22,7 +22,7 @@ export function NhanSoTay({ nguon, tieuDe = 'Nhận thử 5 bài trong sổ tay'
       <a className="nut chinh" href={link} target="_blank" rel="noreferrer">Mở sổ tay</a><a className="nut phu" href={link} download>Tải về máy</a></div>
   )
   return (
-    <form className="form nhan-so" onSubmit={gui}>
+    <form className="form nhan-so" method="post" onSubmit={gui}>
       <h3>{tieuDe}</h3>
       <p>Miễn phí, file PDF 14 trang. Dùng Claude an toàn, báo giá, làm video, soát báo cáo.</p>
       <label>Tên anh chị<input autoComplete="name" required maxLength="100" {...o('ten')} /></label>

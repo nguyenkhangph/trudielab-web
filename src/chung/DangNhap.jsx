@@ -24,7 +24,7 @@ export function BieuMau({ kieu, tieuDe, nut, ma, xong, cuoi }) {
     catch (x) { setLoi(x.message); setBan(false) }
   }
   return (
-    <form className="form" onSubmit={gui}>
+    <form className="form" method="post" onSubmit={gui}>
       <h3>{tieuDe}</h3>
       {kieu === 'dang-ky' && <O nhan="Họ và tên" autoComplete="name" {...o('ten')} />}
       {kieu !== 'dat-lai' && <O nhan="Email" type="email" inputMode="email" autoCapitalize="none" autoComplete="email" goiY={kieu === 'dang-ky' ? 'Dùng để đăng nhập, ví dụ ten@gmail.com' : ''} {...o('email')} />}
