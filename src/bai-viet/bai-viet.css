@@ -21,5 +21,5 @@
 .doc-them { padding-bottom: 88px } .doc-them > p { margin-top: 16px }
 @media (max-width: 900px) { .the-bai { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
 @media (max-width: 560px) { .the-bai { grid-template-columns: minmax(0, 1fr) } .bai article { padding-top: 22px } .tra-loi { font-size: 18.5px; padding: 18px 20px } .bai article h2 { font-size: 25px } }
-@media (max-width: 960px) { .dau .rong:has(.so) nav { display: none } .dau .so { margin-left: auto } }
-@media (max-width: 560px) { .dau .so::after { content: 'Sổ tay miễn phí' } .than th, .than td { min-width: 0; padding-right: 12px; font-size: 16.5px } }
+@media (max-width: 960px) { .dau .rong:has(.nut-so) nav { display: none } .dau .nut-so { margin-left: auto } }
+@media (max-width: 560px) { .dau .nut-so::after { content: 'Sổ tay miễn phí' } .than th, .than td { min-width: 0; padding-right: 12px; font-size: 16.5px } }

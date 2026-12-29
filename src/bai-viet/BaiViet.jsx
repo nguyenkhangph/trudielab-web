@@ -6,7 +6,7 @@ import { EMAIL, LINK_ZALO, SDT } from '../khoa-hoc/cau-hinh.js'
 const ngay = (x) => x.split('-').reverse().map(Number).join('/')
 const Dau = () => (
   <header className="dau"><div className="rong"><a href="/" aria-label="Về trang chủ TrudieLab"><span className="logo">TrudieLab<i>.</i></span></a>
-    <nav aria-label="Trong trang"><a href="/bai-viet/">Bài viết</a><a href="/#khoa-hoc">Khóa học</a></nav><a className="nut chinh gon so" href="/so-tay/">Sổ tay miễn phí</a></div></header>
+    <nav aria-label="Trong trang"><a href="/bai-viet/">Bài viết</a><a href="/#khoa-hoc">Khóa học</a></nav><a className="nut chinh gon nut-so" href="/so-tay/">Sổ tay miễn phí</a></div></header>
 )
 const Chan = () => (
   <footer className="rong"><span className="logo">TrudieLab<i>.</i></span>{CAC_KHOA.map((k) => <p key={k.ma}><a href={k.trang}>{k.ten}</a></p>)}
