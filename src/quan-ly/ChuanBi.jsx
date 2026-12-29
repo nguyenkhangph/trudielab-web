@@ -12,7 +12,7 @@ const KHOA_MOI = {
 }
 
 export default function ChuanBi({ kho, cai, tai }) {
-  const [tt, setTt] = useState(''), [loi, setLoi] = useState('')
+  const [tt, setTt] = useState(''), [loi, setLoi] = useState(''), [da, setDa] = useState('')
   const nap = async (e) => {
     const ds = [...e.target.files]; e.target.value = ''; setLoi('')
     try {
@@ -64,11 +64,24 @@ export default function ChuanBi({ kho, cai, tai }) {
     ]
   }
   const xong1 = VIEC.slice(0, 4).every((v) => v[0]), con = [2, 3].map((k) => [k, viecKhoa(k)]).filter(([, v]) => !v.every((x) => x[0]))
-  if (xong1 && !con.length) return null
+  // Dùng khi khóa đã bán mà cần thay nội dung hoặc file: chọn thư mục, có gì nạp nấy
+  const capNhat = async (e) => {
+    const ds = [...e.target.files]; e.target.value = ''; setLoi(''); setDa('')
+    try {
+      const nd = ds.filter((f) => /^noi_dung.*\.json$/.test(f.name)), tep = ds.filter((f) => /^(Bo_mau_.*\.zip|So_tay_.*\.pdf)$/.test(f.name))
+      if (!nd.length && !tep.length) throw new Error('Thư mục này không có nội dung bài, bộ mẫu hay sổ tay.')
+      for (const f of nd) { setTt('Đang nạp ' + f.name); await goi('quan-ly/nap-bai', { bai: JSON.parse(await f.text()) }) }
+      for (const [i, f] of tep.entries()) { setTt(`Đang nạp file ${i + 1} trên ${tep.length}`); await goi('quan-ly/nap-tep', { ten: f.name, b64: await doc64(f) }) }
+      await tai(); setDa(`Đã cập nhật ${nd.length} phần nội dung và ${tep.length} file.`)
+    } catch (x) { setLoi(x.message) } finally { setTt('') }
+  }
   return (
     <section>
       {!xong1 && <><h2>Việc cần xong trước khi bán</h2><DS viec={VIEC} /></>}
       {con.map(([k, v]) => <Fragment key={k}><h2>Mở bán khóa {KHOA_MOI[k].ten}</h2><p>Xong hai việc dưới đây thì khóa tự mở bán.</p><DS viec={v} /></Fragment>)}
+      <h2>Cập nhật nội dung khóa học</h2>
+      <ul className="chuan-bi"><li><i role="img" aria-label="Tùy chọn" /><div><b>Thay nội dung bài, bộ mẫu hoặc sổ tay</b><p>Chọn thư mục Cap_nhat_khoa_hoc. Video và tiến độ của học viên giữ nguyên.</p></div><label className="chep">Chọn thư mục<input type="file" webkitdirectory="" multiple hidden onChange={capNhat} disabled={!!tt} /></label></li></ul>
+      {da && <p role="status">{da}</p>}
       {tt && <p className="cho" role="status">{tt}</p>}
       {loi && <p className="loi" role="alert">{loi}</p>}
     </section>

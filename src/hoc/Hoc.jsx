@@ -135,6 +135,17 @@ function ThanhToan({ taiLai, biKhoa, k }) {
   )
 }
 
+// Hai câu hỏi cuối bài: chọn xong biết đúng sai ngay, chọn lại được
+function CauHoi({ x, so }) {
+  const [c, setC] = useState(null)
+  return (
+    <fieldset className="cau-hoi"><legend>{so}. {x.hoi}</legend>
+      {x.chon.map((t, i) => <button key={t} type="button" aria-pressed={c === i} className={c !== i ? '' : i === x.dung ? 'dung' : 'sai'} onClick={() => setC(i)}><b>{'ABC'[i]}</b><span>{t}</span></button>)}
+      <p role="status">{c === null ? '' : c === x.dung ? <><b>Đúng rồi.</b> {x.vi}</> : <><b>Chưa đúng.</b> Anh chị chọn lại thử nhé.</>}</p>
+    </fieldset>
+  )
+}
+
 function TrongBai({ K, email, ma, xong, datXong, chon, conHoanTien }) {
   const [b, setB] = useState(null), [loi, setLoi] = useState('')
   useEffect(() => {
@@ -171,7 +182,10 @@ function TrongBai({ K, email, ma, xong, datXong, chon, conHoanTien }) {
         <div><h4>Phần sau</h4><ul>{b.nc.map((x) => <li key={x}>{x}</li>)}</ul></div>
       </section>
       <section><h2>Lỗi hay gặp</h2><dl>{b.loi.map(([t, m]) => <div key={t}><dt>{t}</dt><dd>{m}</dd></div>)}</dl></section>
-      <section className="tap"><h2>Bài tập</h2><p>{b.baiTap}</p></section>
+      {b.sau && <section><h2>Hiểu sâu hơn</h2><p>{b.sau}</p></section>}
+      <section className="tap"><h2>Bài tập</h2><p>{b.baiTap}</p>{b.dat && <><h3>Làm đạt khi</h3><ul>{b.dat.map((x) => <li key={x}>{x}</li>)}</ul></>}</section>
+      {b.kt && <section><h2>Tự kiểm tra</h2>{b.kt.map((x, j) => <CauHoi key={x.hoi} x={x} so={j + 1} />)}</section>}
+      {b.soTay && <section className="so-tay"><div><h2>Sổ tay cả khóa</h2><p>File PDF để in hoặc xem trên điện thoại: câu lệnh, chỗ hay sai, câu hỏi và đáp án của mọi bài.</p></div><a className="nut phu" href={'/api/tai?ma=' + b.soTay}>Tải sổ tay</a></section>}
     </article>
   )
 }

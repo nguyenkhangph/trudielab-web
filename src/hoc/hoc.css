@@ -102,3 +102,13 @@ aside li button { transition: background-color .2s } aside li i { transition: ba
 .ma-giam > div { display: flex; gap: 10px } .ma-giam input { flex: 1; min-width: 0; max-width: 260px; min-height: 48px; padding: 8px 14px; border: 1.5px solid var(--ke); border-radius: 8px; background: var(--trang); color: var(--navy); font: inherit; text-transform: uppercase }
 .ma-giam .loi { margin-top: 8px } .giam-roi { margin-top: 18px; font-weight: 600; color: var(--navy) }
 .chon-khoa a { display: inline-flex; align-items: center; min-height: 46px; padding: 8px 18px; border: 1.5px dashed var(--ke); border-radius: 8px; font-weight: 600; text-decoration: none } .chon-khoa a:hover { border-color: var(--navy) }
+
+/* Tự kiểm tra cuối bài */
+.cau-hoi { border: 0; padding: 0; margin: 22px 0 0; max-width: 760px }
+.cau-hoi legend { font-weight: 600; color: var(--navy); font-size: 18px; margin-bottom: 10px; padding: 0 }
+.cau-hoi button { display: flex; gap: 12px; align-items: baseline; width: 100%; min-height: 50px; margin-bottom: 8px; padding: 11px 16px; border: 1.5px solid var(--ke); border-radius: 9px; background: var(--trang); color: inherit; font: inherit; font-size: 17px; text-align: left; cursor: pointer }
+.cau-hoi button:hover { border-color: var(--navy) } .cau-hoi button b { color: var(--navy) }
+.cau-hoi .dung { border-color: #2c7a4b; background: #eaf6ee } .cau-hoi .sai { border-color: #b3372f; background: #fcefed }
+.cau-hoi p { min-height: 1.6em } .cau-hoi p b { color: var(--navy) }
+.tap h3 { font-size: 18px; margin: 18px 0 6px } .tap ul { padding-left: 22px }
+.so-tay { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: space-between; border-top: 1px solid var(--ke); padding-top: 24px } .so-tay > div { flex: 1 1 300px } .so-tay p { margin-top: 6px }

@@ -68,7 +68,7 @@ async function maGiamCua(n, tienDo) {
 const tienDoCua = (n) => hoi('select ma, xong from tien_do where nguoi_id=$1', [n.id])
 // Khóa 2 và 3 chỉ nhận tiền khi đủ bài, đủ video và đủ file, để không ai trả tiền mà chưa có gì học
 const sanSang = async (k) => {
-  const x = await mot(`select (select count(video_id)::int from bai_hoc where ${KHOA_CUA('ma')}=$1) video, (select count(*)::int from tep where ${KHOA_CUA('ma')}=$1) tep`, [k])
+  const x = await mot(`select (select count(video_id)::int from bai_hoc where ${KHOA_CUA('ma')}=$1) video, (select count(*)::int from tep where ${KHOA_CUA('ma')}=$1 and ma not like '%SoTay') tep`, [k])
   return x.video >= SO_BAI[k] && (k === 2 || x.tep > SO_BAI[k])
 }
 const khoaBan = async (k, ban) => ({ gia: await giaHienTai(k), suatCon: Math.max(0, KHOA[k].suat - ban), moBan: await sanSang(k) })
@@ -250,7 +250,8 @@ const DUONG = {
     const b = await mot('select noi_dung, video_id from bai_hoc where ma=$1', [ma])
     if (!b) throw new Loi(404, 'Không có bài này.')
     await hoi('insert into tien_do (nguoi_id, ma) values ($1,$2) on conflict do nothing', [n.id, ma])
-    return tra({ ...b.noi_dung, video: diaChiVideo(b.video_id) })
+    const soTay = ['', 'SoTay', 'PSoTay', 'KSoTay'][khoaCuaMa(ma)]
+    return tra({ ...b.noi_dung, video: diaChiVideo(b.video_id), soTay: await mot('select 1 from tep where ma=$1', [soTay]) ? soTay : undefined })
   },
   'POST xong': async (req, b) => {
     const n = await canDaMua(req, chu(b.ma, 4))
@@ -263,7 +264,7 @@ const DUONG = {
     const t = await mot('select ten, du_lieu from tep where ma=$1', [ma])
     if (!t) throw new Loi(404, 'Không có file này.')
     await hoi('insert into luot_tai (nguoi_id, ma) values ($1,$2)', [n.id, ma])
-    return new Response(t.du_lieu, { headers: { 'Content-Type': 'application/zip', 'Content-Disposition': `attachment; filename="${t.ten}"`, 'Cache-Control': 'private, no-store' } })
+    return new Response(t.du_lieu, { headers: { 'Content-Type': t.ten.endsWith('.pdf') ? 'application/pdf' : 'application/zip', 'Content-Disposition': `attachment; filename="${t.ten}"`, 'Cache-Control': 'private, no-store' } })
   },
 
   // ---- Quản lý
@@ -287,7 +288,7 @@ const DUONG = {
       where n.email <> $1 order by n.id desc limit 1000`, [emailQuanLy()])
     const canXem = await hoi("select g.sepay_id::text id, g.so_tien::int so_tien, g.noi_dung, g.ket_qua, g.tao_luc, d.ma ma_don from giao_dich g left join don_hang d on d.id=g.don_id where g.ket_qua <> 'khop' order by g.tao_luc desc limit 100")
     const tong = await mot("select count(*)::int don, coalesce(sum(so_tien),0)::bigint::text tien from don_hang where trang_thai='da_tra'")
-    const kho = await mot('select ' + [["ma !~ '^[PK]'", ''], ["ma like 'P%'", 2], ["ma like 'K%'", 3]].map(([w, i]) => `(select count(*)::int from bai_hoc where ${w}) bai${i}, (select count(*)::int from tep where ${w}) tep${i}, (select count(video_id)::int from bai_hoc where ${w}) video${i}`).join(', '))
+    const kho = await mot('select ' + [["ma !~ '^[PK]'", ''], ["ma like 'P%'", 2], ["ma like 'K%'", 3]].map(([w, i]) => `(select count(*)::int from bai_hoc where ${w}) bai${i}, (select count(*)::int from tep where ${w} and ma not like '%SoTay') tep${i}, (select count(video_id)::int from bai_hoc where ${w}) video${i}`).join(', '))
     const [ban1, ban2, ban3] = [await soDaBan(1), await soDaBan(2), await soDaBan(3)]
     const e = process.env
     return tra({ kho, cai: { nganHang: !!(e.SO_TAI_KHOAN && e.NGAN_HANG), sepay: !!(e.SEPAY_WEBHOOK_SECRET || e.SEPAY_API_KEY), bunny: !!(e.BUNNY_LIBRARY_ID && e.BUNNY_TOKEN_KEY), bunnyApi: !!e.BUNNY_API_KEY, thu: coThu(), moBan: moBan() }, nguoi, canXem, soDon: tong.don, doanhThu: Number(tong.tien), gia: await giaHienTai(1), suatCon: Math.max(0, SO_SUAT - ban1), ban1, khoa2: { ban: ban2, ...await khoaBan(2, ban2) }, khoa3: { ban: ban3, ...await khoaBan(3, ban3) } })
@@ -319,8 +320,9 @@ const DUONG = {
   'POST quan-ly/nap-tep': async (req, b) => {
     canQuanLy(req)
     const ten = chu(b.ten, 80), ma = /^Bo_mau_(?:\w*_)?(PTatCa|P\d\d|KTatCa|K(?:0\d|10)|[NSVMO][1-9]|TatCa)\.zip$/.exec(ten)?.[1], dl = Buffer.from(String(b.b64 || ''), 'base64')
-    if (!ma || dl.subarray(0, 2).toString() !== 'PK') throw new Loi(400, `File ${ten} không thuộc bộ mẫu.`)
-    await hoi('insert into tep (ma, ten, du_lieu) values ($1,$2,$3) on conflict (ma) do update set ten=excluded.ten, du_lieu=excluded.du_lieu', [ma, ten, dl])
+    const soTay = { 'So_tay_AI_cho_nguoi_di_lam.pdf': 'SoTay', 'So_tay_Lam_video_AI.pdf': 'PSoTay', 'So_tay_AI_cho_ke_toan.pdf': 'KSoTay' }[ten]
+    if (soTay ? dl.subarray(0, 4).toString() !== '%PDF' : !ma || dl.subarray(0, 2).toString() !== 'PK') throw new Loi(400, `File ${ten} không thuộc bộ mẫu.`)
+    await hoi('insert into tep (ma, ten, du_lieu) values ($1,$2,$3) on conflict (ma) do update set ten=excluded.ten, du_lieu=excluded.du_lieu', [soTay || ma, ten, dl])
     return tra({ ok: true })
   },
   // Video tải lên Bunny bằng tay với tên N1.mp4, S1.mp4, P01.mp4, K00.mp4...; ở đây lấy mã và gắn vào từng bài
