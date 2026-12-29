@@ -3,6 +3,7 @@ import BAI from './bai.json'
 import { GIA_SOM, GIA_THUONG, GIAM, NHOM, SO_SUAT } from './cau-hinh.js'
 import { EMAIL, LINK_ZALO, SDT } from '../khoa-hoc/cau-hinh.js'
 import ThanhKhoa, { KhoaKhac } from '../chung/ThanhKhoa.jsx'
+import SoTay from '../chung/SoTay.jsx'
 import Soi from '../chung/Soi.jsx'
 import HoTro from '../chung/HoTro.jsx'
 import { BieuMau } from '../chung/DangNhap.jsx'
@@ -121,6 +122,8 @@ export default function KhoaKeToan() {
           </dl>
         </section>
 
+        <SoTay k={3} />
+
         <section id="dang-ky" className="gia"><Soi cao={.55} /><div className="rong">
           <div>
             <h2>Học phí trả một lần</h2>
@@ -130,7 +133,7 @@ export default function KhoaKeToan() {
             <ul>
               <li>Bài chuẩn bị và 10 bài học, có phụ đề</li>
               <li>7 file Excel mẫu, file che dữ liệu, danh sách soát bản Word</li>
-              <li>Câu lệnh của từng bài, chép là dùng</li>
+              <li>Câu lệnh của từng bài và sổ tay PDF 25 trang</li>
               <li>Hỏi đáp miễn phí qua Zalo {SDT}</li>
               <li id="hoan-tien">Hoàn tiền trong 7 ngày, nếu mở chưa quá 5 bài và chưa tải file</li>
             </ul>

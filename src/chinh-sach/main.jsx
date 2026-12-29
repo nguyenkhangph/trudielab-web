@@ -13,7 +13,7 @@ const ChinhSach = () => (
     <header className="dau"><div className="rong"><a href="/" aria-label="Về trang chủ TrudieLab"><span className="logo">TrudieLab<i>.</i></span></a><nav aria-label="Trong trang"><a href="#hoan-tien">Hoàn tiền</a><a href="#bao-mat">Bảo mật</a></nav><a className="vao" href="/khoa-hoc/">Khóa học</a></div></header>
     <main className="rong doc">
       <h1>Điều khoản và chính sách bảo mật</h1>
-      <p className="nho">Áp dụng từ ngày 28/12/2026, cho các khóa học AI cho người đi làm, Làm video AI với Claude và AI cho kế toán trên trudielab.com.</p>
+      <p className="nho">Áp dụng từ ngày 29/12/2026, cho các khóa học AI cho người đi làm, Làm video AI với Claude và AI cho kế toán trên trudielab.com.</p>
 
       <h2>Mua khóa học</h2>
       <ul>
@@ -44,11 +44,12 @@ const ChinhSach = () => (
       <h2 id="bao-mat">Thông tin TrudieLab lưu</h2>
       <ul>
         <li><b>Khi đăng ký:</b> họ tên, email, số Zalo, công việc nếu có điền. Mật khẩu được mã hóa, TrudieLab không đọc được.</li>
+        <li><b>Khi nhận sổ tay miễn phí:</b> tên và số Zalo, dùng để nhắn Zalo hỏi thăm và báo bài mới. Anh chị nhắn một câu là TrudieLab dừng gửi và xóa thông tin này.</li>
         <li><b>Khi thanh toán:</b> số tiền, nội dung chuyển khoản và thời gian do ngân hàng báo về. Web không hỏi số thẻ hay mật khẩu ngân hàng.</li>
         <li><b>Khi học:</b> bài đã mở, bài đã xong, lần học gần nhất, lượt tải file. Dùng để hiện tiến độ, hỗ trợ khi học và xét hoàn tiền.</li>
         <li><b>Khi truy cập:</b> địa chỉ mạng (IP), để chặn đăng nhập dò mật khẩu.</li>
       </ul>
-      <p>Thông tin chỉ dùng để mở khóa học, hỗ trợ người học và xử lý thanh toán. TrudieLab không bán thông tin này cho bên khác.</p>
+      <p>Thông tin chỉ dùng để mở khóa học, hỗ trợ người học, xử lý thanh toán và gửi tin cho người đã nhận sổ tay. TrudieLab không bán thông tin này cho bên khác.</p>
       <p>Web chạy nhờ các dịch vụ: Vercel (máy chủ), Neon (dữ liệu), Bunny (video), SePay (báo tiền vào), Gmail (email xác nhận). Các bên này chỉ xử lý phần cần cho dịch vụ của họ, và có thể đặt máy chủ ngoài Việt Nam. Web dùng cookie để giữ đăng nhập.</p>
       <p>Muốn xem, sửa hoặc xóa thông tin của mình, anh chị nhắn <Zalo /> hoặc gửi email tới <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
 

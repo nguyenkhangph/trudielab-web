@@ -169,6 +169,16 @@ const DUONG = {
     if (!n) throw new Loi(409, 'Email này đã có tài khoản. Anh chị đăng nhập nhé.')
     return tra({ ok: true }, 200, { 'Set-Cookie': await moPhien(n.id) })
   },
+  // Để lại tên và Zalo, nhận sổ tay 5 bài miễn phí. Ô "web" bị ẩn, chỉ máy tự điền mới gõ vào.
+  'POST nhan-so-tay': async (req, b) => {
+    const link = '/so-tay/So_tay_5_bai_TrudieLab.pdf', ten = chu(b.ten, 100), zalo = chu(b.zalo, 20).replace(/[^0-9]/g, '').replace(/^84(?=\d{9}$)/, '0')
+    if (chu(b.web)) return tra({ link })
+    if (!ten) throw new Loi(400, 'Anh chị điền tên giúp nhé.')
+    if (!/^\d{9,12}$/.test(zalo)) throw new Loi(400, 'Số Zalo chưa đúng.')
+    if (!await conDuocThu('st:' + ip(req), 20)) throw new Loi(429, 'Thử quá nhiều lần. Đợi 15 phút rồi thử lại.')
+    await hoi('insert into nhan_so_tay (zalo, ten, nguon) values ($1,$2,$3) on conflict (zalo) do update set lan=nhan_so_tay.lan+1', [zalo, ten, /^(khoa-[123]|trang-so-tay)$/.test(b.nguon) ? b.nguon : ''])
+    return tra({ link })
+  },
   'POST dang-nhap': async (req, b) => {
     const email = chu(b.email).toLowerCase()
     if (!await conDuocThu('dn:' + email, 10) || !await conDuocThu('dn:' + ip(req), 40)) throw new Loi(429, 'Thử quá nhiều lần. Đợi 15 phút rồi thử lại.')
@@ -293,6 +303,13 @@ const DUONG = {
     const e = process.env
     return tra({ kho, cai: { nganHang: !!(e.SO_TAI_KHOAN && e.NGAN_HANG), sepay: !!(e.SEPAY_WEBHOOK_SECRET || e.SEPAY_API_KEY), bunny: !!(e.BUNNY_LIBRARY_ID && e.BUNNY_TOKEN_KEY), bunnyApi: !!e.BUNNY_API_KEY, thu: coThu(), moBan: moBan() }, nguoi, canXem, soDon: tong.don, doanhThu: Number(tong.tien), gia: await giaHienTai(1), suatCon: Math.max(0, SO_SUAT - ban1), ban1, khoa2: { ban: ban2, ...await khoaBan(2, ban2) }, khoa3: { ban: ban3, ...await khoaBan(3, ban3) } })
   },
+  // Danh sách nhận sổ tay, kèm việc người đó đã có tài khoản hay đã mua chưa (so theo số Zalo)
+  'GET quan-ly/so-tay': async (req) => {
+    canQuanLy(req)
+    return tra(await hoi(`select s.id, s.ten, s.zalo, s.nguon, s.lan, s.tao_luc, n.id is not null co_tai_khoan, coalesce(n.mo_khoa_luc, n.mo_khoa_2, n.mo_khoa_3) is not null da_mua
+      from nhan_so_tay s left join lateral (select * from nguoi_hoc where right(regexp_replace(zalo, '\\D', '', 'g'), 9) = right(s.zalo, 9) order by coalesce(mo_khoa_luc, mo_khoa_2, mo_khoa_3) nulls last limit 1) n on true order by s.id desc limit 2000`))
+  },
+  'POST quan-ly/xoa-so-tay': async (req, b) => { canQuanLy(req); await hoi('delete from nhan_so_tay where id=$1', [Number(b.id) || 0]); return tra({ ok: true }) },
   'GET quan-ly/bao-cao': async (req) => { canQuanLy(req); return tra(await baoCao()) },
   'GET quan-ly/nguoi': async (req, _, u) => { canQuanLy(req); return tra(await chiTiet(Number(u.searchParams.get('id')) || 0)) },
   // Vercel gọi mỗi sáng (vercel.json). Ai gọi cũng được vì mỗi ngày chỉ gửi một lần, chỉ tới email của người bán.

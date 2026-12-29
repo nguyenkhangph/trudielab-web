@@ -5,6 +5,7 @@ import { goi, tien, TRANG } from '../chung/goi.js'
 import Ban3D from './Ban3D.jsx'
 import { XEM_THU, xemThu } from './xem-thu.js'
 import ThanhKhoa, { KhoaKhac } from '../chung/ThanhKhoa.jsx'
+import SoTay from '../chung/SoTay.jsx'
 import Soi from '../chung/Soi.jsx'
 import HoTro from '../chung/HoTro.jsx'
 import { BieuMau } from '../chung/DangNhap.jsx'
@@ -250,6 +251,8 @@ export default function KhoaHoc() {
             <img className="phieu" src={`${TEP}phieu.webp`} alt="Phiếu bài học Email báo giá trong 2 phút" loading="lazy" />
           </div>
         </section>
+
+        <SoTay k={1} />
 
         <section className="nen">
           <div className="rong nguoi">

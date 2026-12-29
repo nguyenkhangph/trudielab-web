@@ -7,6 +7,7 @@ import '../hoc/hoc.css'
 import './quan-ly.css'
 import ChuanBi from './ChuanBi.jsx'
 import BaoCao from './BaoCao.jsx'
+import NhanSo from './NhanSo.jsx'
 import BAI from '../khoa-hoc/bai.json'
 import BAI2 from '../khoa-video/bai.json'
 import BAI3 from '../khoa-ke-toan/bai.json'
@@ -74,8 +75,9 @@ function QuanLy() {
       <ChuanBi kho={d.kho} cai={d.cai} tai={tai} />
       {d.canXem.length > 0 && <section><h2>Tiền vào cần anh xem</h2><div className="cuon"><table><thead><tr><th>Lúc</th><th>Số tiền</th><th>Nội dung chuyển khoản</th><th>Vì sao</th></tr></thead>
         <tbody>{d.canXem.map((g) => <tr key={g.id}><td>{ngay(g.tao_luc)}</td><td>{tien(g.so_tien)}</td><td className="rong-chu">{g.noi_dung}</td><td>{LYDO[g.ket_qua]} {g.ma_don}</td></tr>)}</tbody></table></div></section>}
-      <div className="muc" role="group" aria-label="Chọn phần xem">{[['bao-cao', 'Báo cáo'], ['nguoi', `Người học (${d.nguoi.length})`]].map(([m, c]) => <button key={m} type="button" aria-pressed={muc === m} onClick={() => setMuc(m)}>{c}</button>)}</div>
+      <div className="muc" role="group" aria-label="Chọn phần xem">{[['bao-cao', 'Báo cáo'], ['nguoi', `Người học (${d.nguoi.length})`], ['so-tay', 'Nhận sổ tay']].map(([m, c]) => <button key={m} type="button" aria-pressed={muc === m} onClick={() => setMuc(m)}>{c}</button>)}</div>
       {muc === 'bao-cao' && <BaoCao />}
+      {muc === 'so-tay' && <NhanSo />}
       {muc === 'nguoi' && <section>
         <div className="tieu"><h2>Người học</h2><button type="button" className="nut phu gon" onClick={() => taiCSV(ds)}>Tải danh sách (mở bằng Excel)</button><input type="search" aria-label="Tìm người học" placeholder="Tìm tên, email, Zalo, mã đơn" value={tim} onChange={(e) => setTim(e.target.value)} /></div>
         {link && <div className="cho"><p>Gửi đường dẫn này cho {link.ten}, dùng được trong 24 giờ:</p><p className="rong-chu"><b>{link.url}</b></p><button className="chep" onClick={() => navigator.clipboard.writeText(link.url)}>Chép đường dẫn</button> <button className="chep" onClick={() => setLink(null)}>Đóng</button></div>}

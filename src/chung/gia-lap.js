@@ -10,6 +10,7 @@ const MAU = {
 export async function goi(duong, than) {
   const s = doc(), [d, q] = duong.split('?'), ma = new URLSearchParams(q).get('ma')
   if (d === 'dang-ky' || d === 'dang-nhap') { ghi({ ...s, nguoi: { ten: than.ten || 'Người xem thử', email: than.email } }); return { ok: true } }
+  if (d === 'nhan-so-tay') return { link: './so-tay/So_tay_5_bai_TrudieLab.pdf' }
   if (d === 'dang-xuat') { ghi({ nguoi: null, daMua: false, tienDo: {} }); return { ok: true } }
   if (d === 'san-sang') return { dangKy: true, thanhToan: true, gia: 690000, suatCon: 100, khoa2: { gia: 490000, suatCon: 100, moBan: true }, khoa3: { gia: 590000, suatCon: 50, moBan: true } }
   if (d === 'toi') return { ...s, conHoanTien: s.daMua }

@@ -4,6 +4,7 @@ import { GIA_SOM, GIA_THUONG, GIAM, GIAM_KHACH_CU, NHOM, nhomCua, SO_SUAT } from
 import { EMAIL, LINK_ZALO, SDT } from '../khoa-hoc/cau-hinh.js'
 import { goi, tien } from '../chung/goi.js'
 import ThanhKhoa, { KhoaKhac } from '../chung/ThanhKhoa.jsx'
+import SoTay from '../chung/SoTay.jsx'
 import Soi from '../chung/Soi.jsx'
 import HoTro from '../chung/HoTro.jsx'
 import { BieuMau } from '../chung/DangNhap.jsx'
@@ -164,6 +165,8 @@ export default function KhoaVideo() {
             <div><dt>Bốn câu tự soi về nhãn AI và bản quyền</dt><dd>Để biết chỗ mà tra trước khi đăng hoặc chạy quảng cáo. Phần này không thay cho tư vấn pháp lý.</dd></div>
           </dl>
         </section>
+
+        <SoTay k={2} />
 
         <section className="nen"><div className="rong nguoi">
           <img src={`${import.meta.env.BASE_URL}khoa-hoc/khang.webp`} alt="Phạm Nguyên Khang" width="132" height="132" loading="lazy" />

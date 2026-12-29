@@ -22,7 +22,7 @@ export function MenuKhoa() {
   }, [])
   return (
     <details className="menu-khoa" ref={o}><summary>Khóa học</summary>
-      <div>{CAC_KHOA.map((k) => <a key={k.ma} href={k.trang}>{k.ten}{sap(k) && <small>Sắp mở</small>}</a>)}<a className="rieng" href="/hoc/">Vào học</a></div>
+      <div>{CAC_KHOA.map((k) => <a key={k.ma} href={k.trang}>{k.ten}{sap(k) && <small>Sắp mở</small>}</a>)}<a href="/so-tay/">Sổ tay miễn phí</a><a className="rieng" href="/hoc/">Vào học</a></div>
     </details>
   )
 }

@@ -20,6 +20,7 @@ export default defineConfig({
         khoaketoan: 'khoa-ke-toan/index.html',
         hoc: 'hoc/index.html',
         quanly: 'quan-ly/index.html',
+        sotay: 'so-tay/index.html',
         chinhsach: 'chinh-sach/index.html',
       },
     },

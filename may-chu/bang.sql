@@ -65,3 +65,10 @@ create table if not exists ma_giam (
 alter table don_hang add column if not exists ma_giam text;
 -- Khóa 3: AI cho kế toán
 alter table nguoi_hoc add column if not exists mo_khoa_3 timestamptz;
+
+-- Người để lại tên và Zalo để nhận sổ tay miễn phí. Mỗi số Zalo một dòng.
+create table if not exists nhan_so_tay (
+  id bigint generated always as identity primary key,
+  zalo text not null unique, ten text not null, nguon text not null default '',
+  lan int not null default 1, tao_luc timestamptz not null default now()
+);

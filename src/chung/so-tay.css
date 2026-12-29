@@ -1,0 +1,24 @@
+.muc-so { background: var(--trang); padding-block: 88px }
+.muc-so > .rong { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 32px 72px; align-items: center }
+.so-chu .lon { margin: 18px 0; max-width: 54ch }
+.so-chu ul { padding-left: 22px } .so-chu li { padding: 4px 0 }
+.ba-trang { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 30px }
+.ba-trang img { width: 100%; height: auto; border: 1px solid var(--ke); border-radius: 4px; box-shadow: var(--bong) }
+.nhan-so { background: var(--nen) !important }
+.nhan-so .nut + .nut { margin-top: 10px }
+.bay { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden }
+.trang-so .mo-so { padding-block: 56px 88px }
+.trang-so .mo-so .rong { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 32px 72px; align-items: center }
+.trang-so h1 { font-size: clamp(34px, 4.4vw, 56px) }
+.nam-bai { list-style: none; padding: 0; margin-top: 30px }
+.nam-bai li { border-top: 1px solid var(--ke) } .nam-bai li:last-child { border-bottom: 1px solid var(--ke) }
+.nam-bai a { display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; text-decoration: none } .nam-bai a:hover b { text-decoration: underline }
+.nam-bai span { color: var(--mo) }
+@media (max-width: 960px) {
+  .muc-so { padding-block: 60px }
+  .muc-so > .rong, .trang-so .mo-so .rong { grid-template-columns: minmax(0, 1fr) }
+  .ba-trang { gap: 8px }
+  .trang-so .mo-so { padding-block: 32px 60px }
+}
+@media (max-width: 560px) { .ba-trang { grid-template-columns: 1fr 1fr } .ba-trang img:first-child { display: none } .nam-bai a { flex-direction: column; gap: 2px } }
+.trang-so .nhan-so { background: var(--trang) !important; box-shadow: var(--bong) }
