@@ -1,6 +1,6 @@
 import { hoi, mot, giaoTac } from '../may-chu/csdl.js'
 import {
-  bam, bangNhau, conDuocThu, cookie, coQuanLy, diaChiVideo, docCookie, dungMatKhau, dungSePay, emailQuanLy, laQuanLy, maDon, maGiamMoi,
+  bam, bangNhau, conDuocThu, cookie, coQuanLy, diaChiVideo, docCookie, dungMatKhau, dungSePay, emailQuanLy, giuQuyenXem, laQuanLy, maDon, maGiamMoi,
   moPhien, moQuanLy, ngauNhien, nguoiDangNhap, taoMatKhau,
 } from '../may-chu/bao-mat.js'
 import { coThu, guiBao, guiThu } from '../may-chu/thu.js'
@@ -261,8 +261,15 @@ const DUONG = {
     if (!b) throw new Loi(404, 'Không có bài này.')
     await hoi('insert into tien_do (nguoi_id, ma) values ($1,$2) on conflict do nothing', [n.id, ma])
     const soTay = ['', 'SoTay', 'PSoTay', 'KSoTay'][khoaCuaMa(ma)]
-    return tra({ ...b.noi_dung, video: diaChiVideo(b.video_id), soTay: await mot('select 1 from tep where ma=$1', [soTay]) ? soTay : undefined })
+    return tra({ ...b.noi_dung, coVideo: !!diaChiVideo(b.video_id), soTay: await mot('select 1 from tep where ma=$1', [soTay]) ? soTay : undefined })
   },
+  // Xin xem video. Máy khác đang xem thì không trả địa chỉ video, trừ khi người học bấm "Xem ở đây".
+  'POST xem': async (req, b) => {
+    const ma = chu(b.ma, 4), n = await canDaMua(req, ma)
+    if (!await giuQuyenXem(req, n.id, b.gianh === true)) return tra({ mayKhac: true })
+    return tra({ video: diaChiVideo((await mot('select video_id from bai_hoc where ma=$1', [ma]))?.video_id) })
+  },
+  'POST giu-xem': async (req) => { const n = await canNguoi(req); return tra({ con: await giuQuyenXem(req, n.id) }) },
   'POST xong': async (req, b) => {
     const n = await canDaMua(req, chu(b.ma, 4))
     if (!await mot('select 1 from bai_hoc where ma=$1', [chu(b.ma, 4)])) throw new Loi(404, 'Không có bài này.')
@@ -288,6 +295,8 @@ const DUONG = {
       (select count(*)::int from tien_do t where t.nguoi_id=n.id and t.xong and t.ma like 'K%') so_bai_xong3,
       (select count(*)::int from tien_do t where t.nguoi_id=n.id and t.ma like 'K%') so_bai_xem3,
       (select count(*)::int from luot_tai l where l.nguoi_id=n.id) luot_tai,
+      (select count(*)::int from lan_vao v where v.nguoi_id=n.id and v.loai='vao' and v.luc > now() - interval '7 days') lan_vao,
+      (select count(*)::int from lan_vao v where v.nguoi_id=n.id and v.loai='chuyen' and v.luc > now() - interval '7 days') lan_chuyen,
       (d.trang_thai='da_tra' and ${CON_HOAN}) con_hoan,
       d.ma ma_don, d.so_tien::int so_tien, d.trang_thai, d.tra_luc,
       (e.trang_thai='da_tra' and ${CON_HOAN.replace(/\bd\./g, 'e.')}) con_hoan2, e.ma ma_don2, e.so_tien::int so_tien2, e.trang_thai trang_thai2, e.tra_luc tra_luc2,

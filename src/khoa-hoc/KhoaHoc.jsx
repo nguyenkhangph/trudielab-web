@@ -174,7 +174,7 @@ const HOI = [
   ['Khi nào được hoàn tiền?', `Khi đủ cả ba điều kiện: trong 7 ngày từ lúc thanh toán, đã mở không quá 5 bài, và chưa tải file nào của bộ mẫu. Nhắn Zalo ${SDT} hoặc gửi email tới ${EMAIL} kèm mã đơn, TrudieLab chuyển khoản lại toàn bộ học phí.`],
   ['Cần hỏi thêm khi học thì làm sao?', 'Người đã mua được tư vấn, hỏi đáp miễn phí qua Zalo về các bài trong khóa.'],
   ['Người dẫn trong video là ai?', 'Người dẫn và giọng đọc được tạo bằng AI. Nội dung và các bước trong bài do TrudieLab soạn và kiểm tra.'],
-  ['Trả tiền xong thì vào học ở đâu?', 'Khi tiền vào, trang tự chuyển sang phần học. Lần sau mở lại trang này, bấm Vào học rồi đăng nhập bằng email và mật khẩu đã đặt. Dùng được trên 3 thiết bị cùng lúc.'],
+  ['Trả tiền xong thì vào học ở đâu?', 'Khi tiền vào, trang tự chuyển sang phần học. Lần sau mở lại trang này, bấm Vào học rồi đăng nhập bằng email và mật khẩu đã đặt. Đăng nhập được trên 2 thiết bị, video xem trên một thiết bị một lúc.'],
 ]
 
 export default function KhoaHoc() {

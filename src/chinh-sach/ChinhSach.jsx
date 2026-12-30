@@ -8,13 +8,13 @@ export default function ChinhSach() { return (
     <header className="dau"><div className="rong"><a href="/" aria-label="Về trang chủ TrudieLab"><span className="logo">TrudieLab<i>.</i></span></a><nav aria-label="Trong trang"><a href="#hoan-tien">Hoàn tiền</a><a href="#bao-mat">Bảo mật</a></nav><a className="vao" href="/khoa-hoc/">Khóa học</a></div></header>
     <main className="rong doc">
       <h1>Điều khoản và chính sách bảo mật</h1>
-      <p className="nho">Áp dụng từ ngày 29/12/2026, cho các khóa học AI cho người đi làm, Làm video AI với Claude và AI cho kế toán trên trudielab.com.</p>
+      <p className="nho">Áp dụng từ ngày 30/12/2026, cho các khóa học AI cho người đi làm, Làm video AI với Claude và AI cho kế toán trên trudielab.com.</p>
 
       <h2>Mua khóa học</h2>
       <ul>
         <li>AI cho người đi làm: {GIA_SOM} cho {SO_SUAT} người mua đầu tiên, sau đó {GIA_THUONG}.</li>
         <li>Làm video AI với Claude: {V.GIA_SOM} cho {V.SO_SUAT} người mua đầu tiên, sau đó {V.GIA_THUONG}. Người đang học khóa AI cho người đi làm được giảm {V.GIAM_KHACH_CU}.</li>
-        <li>AI cho kế toán: {T.GIA_SOM} cho {T.SO_SUAT} người mua đầu tiên, sau đó {T.GIA_THUONG}. Áp dụng từ khi khóa mở bán.</li>
+        <li>AI cho kế toán: {T.GIA_SOM} cho {T.SO_SUAT} người mua đầu tiên, sau đó {T.GIA_THUONG}.</li>
         <li>Học xong tất cả bài của một khóa, người học nhận một mã giảm 100.000đ cho khóa tiếp theo. Mã dùng một lần, chỉ cho tài khoản đã học, không cộng với ưu đãi học viên cũ và không đổi thành tiền.</li>
         <li>Mỗi khóa trả một lần, không thu phí hằng tháng.</li>
         <li>Đơn chưa thanh toán được giữ giá trong 24 giờ.</li>
@@ -30,7 +30,8 @@ export default function ChinhSach() { return (
 
       <h2>Dùng tài khoản</h2>
       <ul>
-        <li>Mỗi tài khoản dành cho một người học, đăng nhập được trên 3 thiết bị cùng lúc.</li>
+        <li>Mỗi tài khoản dành cho một người học, đăng nhập được trên 2 thiết bị. Vào thêm máy thứ ba thì máy đăng nhập sớm nhất tự đăng xuất.</li>
+        <li>Video xem được trên một thiết bị một lúc. Muốn chuyển sang máy khác thì bấm Xem ở đây trên máy đó. Câu lệnh và file mở được trên cả hai máy.</li>
         <li>Không chia sẻ tài khoản, không tải, quay màn hình, đăng lại hoặc bán lại video và bộ mẫu. Video trong phòng học hiện email của người đang xem. Tài khoản vi phạm có thể bị khóa.</li>
         <li>Bộ mẫu được dùng thoải mái cho công việc của bản thân và nơi làm việc.</li>
         <li>Khóa AI cho kế toán dạy cách tự soát, không thay kiểm toán, tư vấn thuế hay ý kiến của kế toán trưởng. AI có thể trả lời sai. Anh chị luôn kiểm tra lại số liệu, hợp đồng và nội dung trước khi gửi đi.</li>
@@ -41,7 +42,7 @@ export default function ChinhSach() { return (
         <li><b>Khi đăng ký:</b> họ tên, email, số Zalo, công việc nếu có điền. Mật khẩu được mã hóa, TrudieLab không đọc được.</li>
         <li><b>Khi nhận sổ tay miễn phí:</b> tên và số Zalo, dùng để nhắn Zalo hỏi thăm và báo bài mới. Anh chị nhắn một câu là TrudieLab dừng gửi và xóa thông tin này.</li>
         <li><b>Khi thanh toán:</b> số tiền, nội dung chuyển khoản và thời gian do ngân hàng báo về. Web không hỏi số thẻ hay mật khẩu ngân hàng.</li>
-        <li><b>Khi học:</b> bài đã mở, bài đã xong, lần học gần nhất, lượt tải file. Dùng để hiện tiến độ, hỗ trợ khi học và xét hoàn tiền.</li>
+        <li><b>Khi học:</b> bài đã mở, bài đã xong, lần học gần nhất, lượt tải file, số lần đăng nhập và chuyển thiết bị xem trong 30 ngày. Dùng để hiện tiến độ, hỗ trợ khi học, xét hoàn tiền và nhận ra tài khoản bị dùng chung.</li>
         <li><b>Khi truy cập:</b> địa chỉ mạng (IP), để chặn đăng nhập dò mật khẩu.</li>
       </ul>
       <p>Thông tin chỉ dùng để mở khóa học, hỗ trợ người học, xử lý thanh toán và gửi tin cho người đã nhận sổ tay. TrudieLab không bán thông tin này cho bên khác.</p>

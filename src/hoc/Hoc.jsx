@@ -146,6 +146,32 @@ function CauHoi({ x, so }) {
   )
 }
 
+// Xin quyền xem rồi mới có địa chỉ video. Mỗi tài khoản xem trên một thiết bị một lúc.
+function VideoBai({ ma, ten, email }) {
+  const [src, setSrc] = useState(''), [tt, setTt] = useState('cho'), [loi, setLoi] = useState('')
+  const xin = useCallback((gianh) => goi('xem', { ma, gianh }).then((x) => {
+    setLoi(''); if (x.mayKhac) return setTt('may-khac')
+    setSrc(x.video); setTt('xem')
+  }).catch((e) => { setLoi(e.message); setTt('loi') }), [ma])
+  useEffect(() => { xin(false) }, [xin])
+  useEffect(() => {
+    if (tt !== 'xem') return
+    const bao = () => goi('giu-xem', {}).then((x) => { if (!x.con) { setSrc(''); setTt('bi-dung') } }).catch((e) => { if (e.ma === 401) { setSrc(''); setLoi('Tài khoản vừa đăng nhập trên máy khác. Anh chị tải lại trang để đăng nhập lại.'); setTt('loi') } })
+    const t = setInterval(bao, 30000), f = () => { if (!document.hidden) bao() }
+    document.addEventListener('visibilitychange', f)
+    return () => { clearInterval(t); document.removeEventListener('visibilitychange', f) }
+  }, [tt])
+  if (tt === 'xem') return <KhungVideo src={src} ten={ten} email={email} />
+  if (tt === 'cho') return <div className="khung"><div className="cho-video" role="status">Đang mở video</div></div>
+  return (
+    <div className="khung"><div className="cho-video may-khac" role="status"><div>
+      {tt === 'loi' ? <><p>{loi}</p><button type="button" className="nut chinh" onClick={() => loi.includes('tải lại') ? window.location.reload() : xin(false)}>{loi.includes('tải lại') ? 'Tải lại trang' : 'Thử lại'}</button></>
+        : <><h2>{tt === 'bi-dung' ? 'Video đã chuyển sang thiết bị khác' : 'Đang xem trên thiết bị khác'}</h2><p>Mỗi tài khoản xem video trên một thiết bị một lúc. Câu lệnh và file bên dưới vẫn dùng bình thường.</p>
+          <button type="button" className="nut chinh" onClick={() => xin(true)}>Xem ở đây</button></>}
+    </div></div></div>
+  )
+}
+
 function TrongBai({ K, email, ma, xong, datXong, chon, conHoanTien }) {
   const [b, setB] = useState(null), [loi, setLoi] = useState('')
   useEffect(() => {
@@ -159,7 +185,7 @@ function TrongBai({ K, email, ma, xong, datXong, chon, conHoanTien }) {
   if (!b) return <div className="khung cho-video" role="status">Đang mở bài</div>
   return (
     <article>
-      {b.video ? <KhungVideo src={b.video} ten={b.ten} email={email} /> : <div className="khung">
+      {b.coVideo ? <VideoBai ma={ma} ten={b.ten} email={email} /> : <div className="khung">
         {b.videoThu ? <video controls playsInline preload="none" poster={`${nen}bia-${ma}.webp`}><source src={`${nen}xem-thu-${ma}.mp4`} type="video/mp4" /></video>
             : <div className="cho-video">{laXemThu ? "Bản chạy thật phát video của bài ở đây" : "Video đang được cập nhật, anh chị quay lại sau ít phút"}</div>}
       </div>}

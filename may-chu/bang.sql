@@ -72,3 +72,13 @@ create table if not exists nhan_so_tay (
   zalo text not null unique, ten text not null, nguon text not null default '',
   lan int not null default 1, tao_luc timestamptz not null default now()
 );
+
+-- Mỗi tài khoản chỉ xem video trên một thiết bị một lúc: phiên đang giữ quyền xem và lần báo gần nhất
+alter table nguoi_hoc add column if not exists xem_phien text;
+alter table nguoi_hoc add column if not exists xem_luc timestamptz;
+-- vao = đăng nhập, chuyen = giành quyền xem sang máy khác. Chỉ đếm, không lưu tên máy.
+create table if not exists lan_vao (
+  nguoi_id bigint not null references nguoi_hoc(id) on delete cascade,
+  loai text not null, luc timestamptz not null default now()
+);
+create index if not exists lan_vao_i on lan_vao (nguoi_id, luc);

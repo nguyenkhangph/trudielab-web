@@ -112,3 +112,4 @@ aside li button { transition: background-color .2s } aside li i { transition: ba
 .cau-hoi p { min-height: 1.6em } .cau-hoi p b { color: var(--navy) }
 .tap h3 { font-size: 18px; margin: 18px 0 6px } .tap ul { padding-left: 22px }
 .so-tay { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: space-between; border-top: 1px solid var(--ke); padding-top: 24px } .so-tay > div { flex: 1 1 300px } .so-tay p { margin-top: 6px }
+.may-khac { padding: 20px; text-align: center } .may-khac h2 { margin: 0 0 8px; font-size: 24px } .may-khac p { max-width: 46ch; margin: 0 auto 16px }

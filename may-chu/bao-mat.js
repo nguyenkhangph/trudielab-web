@@ -31,18 +31,30 @@ export async function conDuocThu(khoa, toiDa) {
   return true
 }
 
-// ---- Phiên đăng nhập người học: tối đa 3 thiết bị cùng lúc
+// ---- Phiên đăng nhập người học: tối đa 2 thiết bị, vào máy thứ ba thì máy vào sớm nhất bị đăng xuất
 const NGAY = 60
 export async function moPhien(nguoiId) {
   const ma = ngauNhien()
   await hoi(`insert into phien (ma_bam, nguoi_id, het_han) values ($1,$2, now() + interval '${NGAY} days')`, [bam(ma), nguoiId])
-  await hoi('delete from phien where nguoi_id=$1 and ma_bam not in (select ma_bam from phien where nguoi_id=$1 order by tao_luc desc limit 3)', [nguoiId])
+  await hoi('delete from phien where nguoi_id=$1 and ma_bam not in (select ma_bam from phien where nguoi_id=$1 order by tao_luc desc limit 2)', [nguoiId])
+  await hoi("insert into lan_vao (nguoi_id, loai) values ($1,'vao')", [nguoiId])
+  await hoi("delete from lan_vao where luc < now() - interval '30 days'")
   return cookie('tl_phien', ma, NGAY * 86400)
 }
 export const cookie = (ten, gt, giay) => `${ten}=${gt}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${giay}${process.env.VERCEL ? '; Secure' : ''}`
 export function docCookie(req, ten) {
   const m = (req.headers.get('cookie') || '').split(/;\s*/).find((x) => x.startsWith(ten + '='))
   return m ? m.slice(ten.length + 1) : ''
+}
+// ---- Quyền xem video: một thiết bị một lúc. Máy đang xem báo về mỗi 30 giây, im quá 90 giây thì máy khác xem được ngay.
+export async function giuQuyenXem(req, nguoiId, gianh = false) {
+  const phien = bam(docCookie(req, 'tl_phien'))
+  const kq = await mot(`with cu as (select id, xem_phien from nguoi_hoc where id=$1 for update)
+    update nguoi_hoc n set xem_phien=$2, xem_luc=now() from cu where n.id=cu.id and ($3::boolean or n.xem_phien is null or n.xem_phien=$2
+      or n.xem_luc < now() - interval '90 seconds' or not exists (select 1 from phien p where p.ma_bam=n.xem_phien))
+    returning (cu.xem_phien is distinct from $2) doi`, [nguoiId, phien, gianh])
+  if (kq?.doi && gianh) await hoi("insert into lan_vao (nguoi_id, loai) values ($1,'chuyen')", [nguoiId])
+  return !!kq
 }
 export async function nguoiDangNhap(req) {
   const ma = docCookie(req, 'tl_phien')
