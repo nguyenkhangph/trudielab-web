@@ -68,7 +68,7 @@ function DangKy({ mo }) {
 }
 
 export default function KhoaKeToan() {
-  const ban = useKhoa3(), mo = !!ban?.moBan, gia = ban?.gia ? tien(ban.gia) : GIA_SOM, hetSuat = ban?.suatCon === 0
+  const ban = useKhoa3(), mo = ban?.moBan !== false, gia = ban?.gia ? tien(ban.gia) : GIA_SOM, hetSuat = ban?.suatCon === 0
   const NutMua = ({ className }) => mo ? <a className={className} href="#dang-ky">Đăng ký {gia}</a> : <Zalo className={className}>Báo tôi khi mở</Zalo>
   useEffect(() => {
     const cuon = () => location.hash.length > 1 && document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' })

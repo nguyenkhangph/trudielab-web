@@ -80,7 +80,7 @@ writeFileSync(`${RA}/llms.txt`, `# TrudieLab
 Người soạn khóa: Phạm Nguyên Khang. Liên hệ: Zalo 0398 568 035, trudielab.ai@gmail.com.
 
 ## Khóa học
-${CAC_KHOA.map((k) => `- [${k.tenDai}](${W}${k.trang}): ${k.mo} ${k.sapMo ? 'Đang chuẩn bị mở bán, xem miễn phí bài 1.' : `Giá ưu đãi ${k.gia}, giá thường ${k.thuong}. Xem miễn phí 2 bài.`}`).join('\n')}
+${CAC_KHOA.map((k) => `- [${k.tenDai}](${W}${k.trang}): ${k.mo} ${k.sapMo ? 'Đang chuẩn bị mở bán, xem miễn phí bài 1.' : `Giá ưu đãi ${k.gia}, giá thường ${k.thuong}. ${k.ma === 3 ? "Xem miễn phí bài 1." : "Xem miễn phí 2 bài."}`}`).join('\n')}
 
 ## Miễn phí
 - [Sổ tay 5 bài](${W}/so-tay/): PDF 14 trang, câu lệnh chép là dùng và câu hỏi tự kiểm tra.
